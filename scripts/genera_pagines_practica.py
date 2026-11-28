@@ -294,6 +294,82 @@ def trailing_resources(path: Path) -> str:
     return f'!!! note "Recursos per continuar practicant"{tail}'.strip()
 
 
+WEB = "https://albertcid-pa.github.io/Matematiques2BAT-MACS/"
+
+
+def ai_practice_block(block: str, pages: tuple[str, str], topics: list[tuple[str, str]]) -> str:
+    """Requadre final amb un prompt d'IA per a cada tipus d'exercici i un per a problemes tipus PAU.
+
+    El bloc del final d'`exercicis_algebra.md` s'ha generat amb aquesta funció: si canvies el text, regenera-l'hi.
+    """
+    intro = (
+        "Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat "
+        f"a Catalunya. Llegeix els apunts i els exercicis del bloc {block} d'aquest web: "
+        f"{WEB}{pages[0]} i {WEB}{pages[1]}. Si no pots obrir els enllaços, digues-m'ho i et copiaré el contingut."
+    )
+    style = "Fes servir la notació dels apunts i escriu en català, amb coma decimal."
+    help_ = (
+        "Si m'equivoco, assenyala el primer pas incorrecte i dona'm una pista breu; mostra la resolució "
+        "completa només quan l'hagi acabat o te la demani. Revisa els teus càlculs abans de donar-me cap resultat."
+    )
+    prompts = [
+        (
+            title,
+            f"{intro} Vull practicar {what}. Proposa'm exercicis nous d'aquest tipus, del mateix nivell que els "
+            f"del web, amb dades diferents, sense copiar-los i sense continguts que no apareguin als apunts. "
+            f"{style} Proposa una sola pregunta cada vegada i espera el meu procediment. {help_}",
+        )
+        for title, what in topics
+    ]
+    prompts.append(
+        (
+            "Problema tipus PAU",
+            f"{intro} Vull practicar problemes tipus PAU d'aquest bloc. Crea un problema nou, contextualitzat i "
+            "amb diversos apartats, de l'estil dels de l'apartat «Problemes PAU» del web, amb dades diferents, "
+            f"sense copiar-los i sense continguts que no apareguin als apunts. Indica la puntuació de cada apartat. "
+            f"{style} Presenta l'enunciat sencer i, després, ves apartat per apartat: espera el meu procediment "
+            f"de cada apartat abans de passar al següent. {help_}",
+        )
+    )
+    parts = [
+        '!!! tip "Genera exercicis nous amb una IA"',
+        "",
+        "    Tria què vols practicar, obre el desplegable i copia les instruccions amb el botó de la dreta. "
+        "Enganxa-les a l'assistent d'IA que facis servir (ChatGPT, Gemini, Copilot, Claude...): et proposarà "
+        "exercicis nous a partir dels apunts del web i et guiarà pas a pas, sense donar-te la solució de seguida.",
+    ]
+    for title, prompt in prompts:
+        parts += ["", f'    ??? note "{title}"', "", "        ```text", f"        {prompt}", "        ```"]
+    parts += [
+        "",
+        "    La IA es pot equivocar. Comprova els resultats amb les eines del "
+        "[Laboratori de mates](../eines/index.md) i, si tens dubtes, pregunta-ho a classe.",
+    ]
+    return "\n".join(parts)
+
+
+AI_PRACTICE = ai_practice_block(
+    "de càlcul",
+    ("calcul/", "calcul/per-practicar/exercicis_calcul/"),
+    [
+        ("Límits i continuïtat", "exercicis de límits i continuïtat"),
+        ("Derivades", "exercicis de càlcul de derivades"),
+        ("Interpretació de la derivada", "exercicis d'interpretació de la derivada en un context"),
+        (
+            "Derivabilitat i càlcul de coeficients",
+            "exercicis de continuïtat i derivabilitat de funcions a trossos, inclosos els que demanen calcular coeficients",
+        ),
+        ("Creixement i extrems", "exercicis de creixement, decreixement i extrems"),
+        ("Representació de funcions", "exercicis d'estudi i representació de funcions"),
+        (
+            "Optimització",
+            "problemes d'optimització contextualitzats. No em donis la funció que cal optimitzar si es pot deduir "
+            "de l'enunciat: espera que defineixi la variable, construeixi la funció i n'indiqui el domini",
+        ),
+    ],
+)
+
+
 def generate_solution_page() -> str:
     exercise_statements = statement_blocks(CALCUL_SOURCES / "exercicis.md")
     pau_statements = statement_blocks(CALCUL_SOURCES / "problemes-pau.md")
@@ -331,6 +407,8 @@ En aquesta pàgina tens tots els enunciats dels temes 1, 2 i 3 de càlcul i els 
 {pau_solutions}
 
 {continuation_resources}
+
+{AI_PRACTICE}
 """
 
 

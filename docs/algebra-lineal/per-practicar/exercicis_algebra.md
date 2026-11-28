@@ -6555,3 +6555,57 @@ $$
     - [Exámenes de PAU](https://www.examenesdepau.com/): cercador de proves per comunitat, assignatura, any i convocatòria.
 
     Les proves d'altres comunitats són útils per practicar, però els continguts, l'estructura i els criteris de correcció poden diferir dels de les PAU de Catalunya.
+
+!!! tip "Genera exercicis nous amb una IA"
+
+    Tria què vols practicar, obre el desplegable i copia les instruccions amb el botó de la dreta. Enganxa-les a l'assistent d'IA que facis servir (ChatGPT, Gemini, Copilot, Claude...): et proposarà exercicis nous a partir dels apunts del web i et guiarà pas a pas, sense donar-te la solució de seguida.
+
+    ??? note "Classificació de sistemes"
+
+        ```text
+        Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat a Catalunya. Llegeix els apunts i els exercicis del bloc d'àlgebra lineal d'aquest web: https://albertcid-pa.github.io/Matematiques2BAT-MACS/algebra-lineal/ i https://albertcid-pa.github.io/Matematiques2BAT-MACS/algebra-lineal/per-practicar/exercicis_algebra/. Si no pots obrir els enllaços, digues-m'ho i et copiaré el contingut. Vull practicar exercicis d'equacions lineals i de classificació de sistemes (SCD, SCI i SI). Proposa'm exercicis nous d'aquest tipus, del mateix nivell que els del web, amb dades diferents, sense copiar-los i sense continguts que no apareguin als apunts. Fes servir la notació dels apunts i escriu en català, amb coma decimal. Proposa una sola pregunta cada vegada i espera el meu procediment. Si m'equivoco, assenyala el primer pas incorrecte i dona'm una pista breu; mostra la resolució completa només quan l'hagi acabat o te la demani. Revisa els teus càlculs abans de donar-me cap resultat.
+        ```
+
+    ??? note "Mètode de Gauss"
+
+        ```text
+        Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat a Catalunya. Llegeix els apunts i els exercicis del bloc d'àlgebra lineal d'aquest web: https://albertcid-pa.github.io/Matematiques2BAT-MACS/algebra-lineal/ i https://albertcid-pa.github.io/Matematiques2BAT-MACS/algebra-lineal/per-practicar/exercicis_algebra/. Si no pots obrir els enllaços, digues-m'ho i et copiaré el contingut. Vull practicar exercicis de resolució de sistemes pel mètode de Gauss. Proposa'm exercicis nous d'aquest tipus, del mateix nivell que els del web, amb dades diferents, sense copiar-los i sense continguts que no apareguin als apunts. Fes servir la notació dels apunts i escriu en català, amb coma decimal. Proposa una sola pregunta cada vegada i espera el meu procediment. Si m'equivoco, assenyala el primer pas incorrecte i dona'm una pista breu; mostra la resolució completa només quan l'hagi acabat o te la demani. Revisa els teus càlculs abans de donar-me cap resultat.
+        ```
+
+    ??? note "Problemes de sistemes"
+
+        ```text
+        Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat a Catalunya. Llegeix els apunts i els exercicis del bloc d'àlgebra lineal d'aquest web: https://albertcid-pa.github.io/Matematiques2BAT-MACS/algebra-lineal/ i https://albertcid-pa.github.io/Matematiques2BAT-MACS/algebra-lineal/per-practicar/exercicis_algebra/. Si no pots obrir els enllaços, digues-m'ho i et copiaré el contingut. Vull practicar problemes contextualitzats que es resolguin amb un sistema d'equacions. Espera que defineixi les incògnites i plantegi el sistema abans de resoldre'l. Proposa'm exercicis nous d'aquest tipus, del mateix nivell que els del web, amb dades diferents, sense copiar-los i sense continguts que no apareguin als apunts. Fes servir la notació dels apunts i escriu en català, amb coma decimal. Proposa una sola pregunta cada vegada i espera el meu procediment. Si m'equivoco, assenyala el primer pas incorrecte i dona'm una pista breu; mostra la resolució completa només quan l'hagi acabat o te la demani. Revisa els teus càlculs abans de donar-me cap resultat.
+        ```
+
+    ??? note "Operacions amb matrius"
+
+        ```text
+        Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat a Catalunya. Llegeix els apunts i els exercicis del bloc d'àlgebra lineal d'aquest web: https://albertcid-pa.github.io/Matematiques2BAT-MACS/algebra-lineal/ i https://albertcid-pa.github.io/Matematiques2BAT-MACS/algebra-lineal/per-practicar/exercicis_algebra/. Si no pots obrir els enllaços, digues-m'ho i et copiaré el contingut. Vull practicar exercicis de tipus de matrius i d'operacions amb matrius. Proposa'm exercicis nous d'aquest tipus, del mateix nivell que els del web, amb dades diferents, sense copiar-los i sense continguts que no apareguin als apunts. Fes servir la notació dels apunts i escriu en català, amb coma decimal. Proposa una sola pregunta cada vegada i espera el meu procediment. Si m'equivoco, assenyala el primer pas incorrecte i dona'm una pista breu; mostra la resolució completa només quan l'hagi acabat o te la demani. Revisa els teus càlculs abans de donar-me cap resultat.
+        ```
+
+    ??? note "Matriu inversa"
+
+        ```text
+        Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat a Catalunya. Llegeix els apunts i els exercicis del bloc d'àlgebra lineal d'aquest web: https://albertcid-pa.github.io/Matematiques2BAT-MACS/algebra-lineal/ i https://albertcid-pa.github.io/Matematiques2BAT-MACS/algebra-lineal/per-practicar/exercicis_algebra/. Si no pots obrir els enllaços, digues-m'ho i et copiaré el contingut. Vull practicar exercicis de càlcul de la matriu inversa. Proposa'm exercicis nous d'aquest tipus, del mateix nivell que els del web, amb dades diferents, sense copiar-los i sense continguts que no apareguin als apunts. Fes servir la notació dels apunts i escriu en català, amb coma decimal. Proposa una sola pregunta cada vegada i espera el meu procediment. Si m'equivoco, assenyala el primer pas incorrecte i dona'm una pista breu; mostra la resolució completa només quan l'hagi acabat o te la demani. Revisa els teus càlculs abans de donar-me cap resultat.
+        ```
+
+    ??? note "Equacions i sistemes matricials"
+
+        ```text
+        Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat a Catalunya. Llegeix els apunts i els exercicis del bloc d'àlgebra lineal d'aquest web: https://albertcid-pa.github.io/Matematiques2BAT-MACS/algebra-lineal/ i https://albertcid-pa.github.io/Matematiques2BAT-MACS/algebra-lineal/per-practicar/exercicis_algebra/. Si no pots obrir els enllaços, digues-m'ho i et copiaré el contingut. Vull practicar exercicis d'equacions i sistemes matricials. Proposa'm exercicis nous d'aquest tipus, del mateix nivell que els del web, amb dades diferents, sense copiar-los i sense continguts que no apareguin als apunts. Fes servir la notació dels apunts i escriu en català, amb coma decimal. Proposa una sola pregunta cada vegada i espera el meu procediment. Si m'equivoco, assenyala el primer pas incorrecte i dona'm una pista breu; mostra la resolució completa només quan l'hagi acabat o te la demani. Revisa els teus càlculs abans de donar-me cap resultat.
+        ```
+
+    ??? note "Problemes de matrius"
+
+        ```text
+        Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat a Catalunya. Llegeix els apunts i els exercicis del bloc d'àlgebra lineal d'aquest web: https://albertcid-pa.github.io/Matematiques2BAT-MACS/algebra-lineal/ i https://albertcid-pa.github.io/Matematiques2BAT-MACS/algebra-lineal/per-practicar/exercicis_algebra/. Si no pots obrir els enllaços, digues-m'ho i et copiaré el contingut. Vull practicar problemes contextualitzats amb matrius. Espera que construeixi les matrius i expliqui el significat de cada producte. Proposa'm exercicis nous d'aquest tipus, del mateix nivell que els del web, amb dades diferents, sense copiar-los i sense continguts que no apareguin als apunts. Fes servir la notació dels apunts i escriu en català, amb coma decimal. Proposa una sola pregunta cada vegada i espera el meu procediment. Si m'equivoco, assenyala el primer pas incorrecte i dona'm una pista breu; mostra la resolució completa només quan l'hagi acabat o te la demani. Revisa els teus càlculs abans de donar-me cap resultat.
+        ```
+
+    ??? note "Problema tipus PAU"
+
+        ```text
+        Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat a Catalunya. Llegeix els apunts i els exercicis del bloc d'àlgebra lineal d'aquest web: https://albertcid-pa.github.io/Matematiques2BAT-MACS/algebra-lineal/ i https://albertcid-pa.github.io/Matematiques2BAT-MACS/algebra-lineal/per-practicar/exercicis_algebra/. Si no pots obrir els enllaços, digues-m'ho i et copiaré el contingut. Vull practicar problemes tipus PAU d'aquest bloc. Crea un problema nou, contextualitzat i amb diversos apartats, de l'estil dels de l'apartat «Problemes PAU» del web, amb dades diferents, sense copiar-los i sense continguts que no apareguin als apunts. Indica la puntuació de cada apartat. Fes servir la notació dels apunts i escriu en català, amb coma decimal. Presenta l'enunciat sencer i, després, ves apartat per apartat: espera el meu procediment de cada apartat abans de passar al següent. Si m'equivoco, assenyala el primer pas incorrecte i dona'm una pista breu; mostra la resolució completa només quan l'hagi acabat o te la demani. Revisa els teus càlculs abans de donar-me cap resultat.
+        ```
+
+    La IA es pot equivocar. Comprova els resultats amb les eines del [Laboratori de mates](../eines/index.md) i, si tens dubtes, pregunta-ho a classe.
