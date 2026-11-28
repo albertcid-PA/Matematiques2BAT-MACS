@@ -122,6 +122,7 @@ El professor alterna Claude Code i Codex en aquesta mateixa carpeta. Els assiste
 - Escriu les fórmules amb l'editor d'equacions de Google Docs sempre que es pugui, perquè quedin editables.
 - Escriu les funcions a trossos per al complement Auto-LaTeX: codi LaTeX entre `$$` i `$$`, en una sola línia.
 - El professor revisa i retoca cada examen abans de donar-lo per bo.
+- Els exàmens i els seus solucionaris no es versionen: no facis cap commit d'aquesta feina. Les fonts de treball queden a `tmp/` i els PDF, a `output/pdf/`, tots dos ignorats per Git; el resultat final és a Google Drive.
 
 ## Comprovació local
 
