@@ -5,7 +5,7 @@
 
     L'analitzador és una ajuda per revisar una resolució. Cal justificar els passos i saber interpretar la informació obtinguda.
 
-<div id="function-analyzer" class="fa-tool" data-engine-url="../../../javascripts/function-analyzer.js?v=36">
+<div id="function-analyzer" class="fa-tool" data-engine-url="../../../javascripts/function-analyzer.js?v=46">
   <noscript>
     <p class="fa-message fa-message--error">Cal activar el JavaScript del navegador per utilitzar l'analitzador.</p>
   </noscript>
@@ -92,6 +92,9 @@
 
     <p id="fa-syntax-help" class="fa-help">
       Utilitza <code>^</code> per a les potències i <code>*</code> per multiplicar. Pots escriure <code>e^x</code>, <code>sqrt(x)</code>, <code>cbrt(x)</code>, <code>root(5,x)</code> o <code>nroot(5,x)</code>, <code>exp(x)</code>, <code>ln(x)</code>, <code>log(x,3)</code> i <code>abs(x)</code>.
+    </p>
+    <p class="fa-help" data-math-field-help hidden>
+      Escriu com en paper: <kbd>/</kbd> crea una fracció i <kbd>^</kbd> un exponent. En escriure <code>ln</code>, <code>log</code>, <code>sqrt</code> (arrel quadrada), <code>root</code> (arrel d'índex qualsevol) o <code>exp</code>, o en prémer <kbd>(</kbd> o <kbd>|</kbd>, apareixen les caselles per omplir; passa d'una casella a l'altra amb <kbd>Tab</kbd> o amb les fletxes <kbd>←</kbd> <kbd>→</kbd>. El botó del teclat, a la dreta del camp, obre un teclat de calculadora. Pots posar unes funcions dins de les altres per escriure funcions compostes.
     </p>
 
     <div class="fa-actions">

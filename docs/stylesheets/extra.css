@@ -559,6 +559,88 @@
   cursor: pointer;
 }
 
+.md-typeset .fa-live-preview {
+  margin-top: 0.65rem;
+  padding: 0.35rem 0.75rem 0.45rem;
+  border: 1px dashed var(--fa-border);
+  border-radius: 0.4rem;
+  background: var(--md-default-bg-color);
+}
+
+.md-typeset .fa-live-preview-label {
+  display: block;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.md-typeset .fa-live-preview-math {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.md-typeset .fa-live-preview-math .katex-display {
+  margin: 0.3rem 0;
+}
+
+.md-typeset .fa-live-preview.is-stale .fa-live-preview-math {
+  opacity: 0.45;
+}
+
+.md-typeset .fa-live-preview.is-note-only {
+  margin-top: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.md-typeset .fa-live-preview.is-note-only .fa-live-preview-label {
+  display: none;
+}
+
+.md-typeset .fa-tool math-field {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0.25rem 0.6rem;
+  color: var(--md-default-fg-color);
+  font-size: 1.3rem;
+  border: 1px solid var(--fa-border);
+  border-radius: 0.4rem;
+  background: var(--md-default-bg-color);
+  --caret-color: var(--fa-accent);
+  --selection-background-color: var(--fa-accent-soft);
+  --contains-highlight-background-color: transparent;
+}
+
+@media screen and (max-width: 25em) {
+  .md-typeset .fa-input-row:has(math-field) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .md-typeset .fa-tool math-field {
+    font-size: 1.15rem;
+  }
+}
+
+.md-typeset .fa-tool math-field:focus-within {
+  outline: 3px solid color-mix(in srgb, var(--fa-accent) 35%, transparent);
+  outline-offset: 2px;
+}
+
+.md-typeset .fa-tool math-field::part(menu-toggle) {
+  display: none;
+}
+
+.md-typeset .fa-live-preview-note {
+  margin: 0.2rem 0 0;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.86em;
+}
+
 .md-typeset .fa-help {
   margin-top: 0.85rem;
   color: var(--md-default-fg-color--light);

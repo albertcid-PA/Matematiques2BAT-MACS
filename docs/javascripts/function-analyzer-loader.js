@@ -2,6 +2,16 @@
   "use strict";
 
   const MATHJS_URL = "https://cdn.jsdelivr.net/npm/mathjs@14.8.1/lib/browser/math.min.js";
+  // Camp d'escriptura matemàtica i teclat virtual. Si no es carrega, les eines fan servir el camp de text.
+  const MATHLIVE_URL = "https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive.min.js";
+
+  function loadMathLive() {
+    if (window.customElements && window.customElements.get("math-field")) return Promise.resolve();
+    if (!window.customElements) return Promise.resolve();
+    const defined = loadScript(MATHLIVE_URL, "mathlive").then(() => window.customElements.whenDefined("math-field"));
+    const timeout = new Promise((resolve) => { window.setTimeout(resolve, 8000); });
+    return Promise.race([defined, timeout]).catch(() => undefined);
+  }
 
   function loadScript(source, marker) {
     const existing = document.querySelector(`script[data-fa-script="${marker}"]`);
@@ -41,7 +51,7 @@
     const primaryRoot = analyzerRoot || derivativeRoot;
     const engineUrl = new URL(primaryRoot.dataset.engineUrl, document.baseURI).href;
     const mathReady = window.math ? Promise.resolve() : loadScript(MATHJS_URL, "mathjs");
-    mathReady
+    Promise.all([mathReady, loadMathLive()])
       .then(() => window.FunctionAnalyzer ? undefined : loadScript(engineUrl, "engine"))
       .then(() => {
         if (!derivativeRoot || window.DerivativeTool) return undefined;

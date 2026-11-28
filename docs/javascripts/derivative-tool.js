@@ -37,6 +37,23 @@
     const progress = root.querySelector("#dt-progress");
     let study = null;
     let revealedSteps = 0;
+    const mathField = typeof api.enhanceMathInput === "function"
+      ? api.enhanceMathInput(input, {
+        label: "Funció f(x)",
+        labelElement: root.querySelector('label[for="dt-expression"]'),
+        onEnter: () => derive(),
+      })
+      : null;
+    if (mathField) {
+      root.querySelectorAll("[data-math-field-help]").forEach((help) => { help.hidden = false; });
+      root.querySelectorAll("#dt-syntax-help").forEach((help) => { help.hidden = true; });
+    }
+    const updatePreview = typeof api.bindLivePreview === "function"
+      ? api.bindLivePreview(root.querySelector(".fa-input-row"), [input], function () {
+        const tex = api.inputPreviewTex(input, { parameters: true });
+        return tex && `f(x)=${tex}`;
+      }, { noteOnly: Boolean(mathField) })
+      : function () {};
 
     function updateRevealedSteps() {
       const cards = Array.from(stepList.querySelectorAll(".dt-step-card"));
@@ -64,7 +81,9 @@
       results.hidden = true;
       window.setTimeout(function () {
         try {
-          study = api.deriveExpressionStudy(input.value);
+          if (typeof api.assertMathInput === "function") api.assertMathInput(input);
+          // Al derivador, les lletres diferents de x i de e són coeficients constants.
+          study = api.deriveExpressionStudy(input.value, { parameters: true });
           title.innerHTML = `Derivada de ${formula(`f(x)=${study.sourceTex}`, false)}`;
           ruleList.innerHTML = study.rules.map((rule) => `<span class="dt-rule">${rule}</span>`).join("");
           stepList.innerHTML = study.steps.map((step, index) => {
@@ -94,7 +113,10 @@
     }
 
     root.querySelectorAll("[data-derivative-example]").forEach((button) => {
-      button.addEventListener("click", () => { input.value = button.dataset.derivativeExample; });
+      button.addEventListener("click", () => {
+        input.value = button.dataset.derivativeExample;
+        updatePreview();
+      });
     });
     deriveButton.addEventListener("click", derive);
     nextButton.addEventListener("click", revealNextStep);
@@ -105,6 +127,7 @@
     });
     resetButton.addEventListener("click", function () {
       input.value = "2^(x^2+3)";
+      updatePreview();
       study = null;
       revealedSteps = 0;
       results.hidden = true;

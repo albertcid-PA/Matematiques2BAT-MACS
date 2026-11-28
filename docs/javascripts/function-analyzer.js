@@ -142,8 +142,20 @@
     }
   }
 
+  // El derivador admet coeficients literals (a, b, k...): una sola lletra, diferent de x i de e,
+  // que es tracta com una constant. L'analitzador continua treballant només amb x.
+  let allowParameters = false;
+
+  function isParameterName(name) {
+    return /^[a-zA-Z]$/.test(name) && name !== "x" && name !== "e";
+  }
+
   function validateNode(node) {
     node.traverse(function (child) {
+      if (child.isSymbolNode && allowParameters && isParameterName(child.name)) return;
+      if (child.isSymbolNode && allowParameters && /^[a-zA-Z]{2,}$/.test(child.name) && !ALLOWED_FUNCTIONS.has(child.name) && child.name !== "pi") {
+        throw new Error(`No s'ha pogut interpretar «${child.name}». Cada coeficient és una sola lletra i el producte s'escriu amb *: per exemple, a*x.`);
+      }
       if (child.isSymbolNode && !["x", "e", "pi", ...ALLOWED_FUNCTIONS].includes(child.name)) {
         throw new Error(`El símbol «${child.name}» no està admès. Utilitza només la variable x.`);
       }
@@ -715,7 +727,21 @@
     return parts.join("\\cup");
   }
 
-  function toTex(node) {
+  // Com als apunts, el punt de multiplicació només es manté quan el factor següent comença per una
+  // xifra (2·3, x^3·4^x), perquè no es confongui amb un nombre de més xifres. Davant d'una lletra,
+  // d'una funció o d'un parèntesi s'omet: 3x, ax, 2\ln(x), x^2(x+1). Després d'un grup (un exponent,
+  // una fracció o un parèntesi) es deixa un espai fi perquè els factors no quedin enganxats.
+  const COMPACT_NEXT_FACTOR = String.raw`(?=\{?\s*(?:[A-Za-z]|\\(?:ln|log|sqrt|frac|left[(|]|pi(?![A-Za-z]))))`;
+  const COMPACT_AFTER_SYMBOL = new RegExp(String.raw`(?<![\\A-Za-z])(\d|[A-Za-z])\s*\\cdot\s*${COMPACT_NEXT_FACTOR}`, "g");
+  const COMPACT_AFTER_GROUP = new RegExp(String.raw`(\}|\\right[)|])\s*\\cdot\s*${COMPACT_NEXT_FACTOR}`, "g");
+
+  function compactProducts(tex) {
+    return String(tex)
+      .replace(COMPACT_AFTER_SYMBOL, "$1")
+      .replace(COMPACT_AFTER_GROUP, "$1\\,");
+  }
+
+  function toTex(node, parenthesis) {
     try {
       const handler = {
         root: function (current, options) {
@@ -733,7 +759,9 @@
           return `\\left|${current.args[0].toTex(options)}\\right|`;
         },
       };
-      return node.toTex({ parenthesis: "keep", implicit: "show", handler })
+      return compactProducts(node.toTex({ parenthesis: parenthesis || "keep", implicit: "show", handler })
+        // mathjs escriu en rodona les lletres que coincideixen amb unitats (b, m, g...).
+        .replace(/\\mathrm\{([A-Za-z])\}/g, "$1"))
         .replace(/(\d)\.(\d)/g, "$1{,}$2")
         .replace(/\\cdot(?=[A-Za-z])/g, "\\cdot ");
     } catch (_error) {
@@ -947,18 +975,7 @@
     }
     if (count === 3 && !(a < b)) throw new Error("El segon punt de canvi ha de ser més gran que el primer.");
     const parsed = config.expressions.slice(0, count).map(parseExpression);
-    const firstRight = config.owner1 === "right";
-    const secondRight = config.owner2 === "right";
-    const intervals = count === 2
-      ? [
-          { lower: -Infinity, upper: a, lowerClosed: false, upperClosed: !firstRight },
-          { lower: a, upper: Infinity, lowerClosed: firstRight, upperClosed: false },
-        ]
-      : [
-          { lower: -Infinity, upper: a, lowerClosed: false, upperClosed: !firstRight },
-          { lower: a, upper: b, lowerClosed: firstRight, upperClosed: !secondRight },
-          { lower: b, upper: Infinity, lowerClosed: secondRight, upperClosed: false },
-        ];
+    const intervals = piecewiseIntervals(config);
     const branches = parsed.map((entry, index) => makeBranch(entry.node, intervals[index], `f_${index + 1}`));
     const joins = count === 2 ? [a] : [a, b];
     return {
@@ -970,6 +987,23 @@
       preliminary: "",
       joins,
     };
+  }
+
+  function piecewiseIntervals(config) {
+    const a = Number(config.break1);
+    const b = Number(config.break2);
+    const firstRight = config.owner1 === "right";
+    const secondRight = config.owner2 === "right";
+    return config.count === 2
+      ? [
+          { lower: -Infinity, upper: a, lowerClosed: false, upperClosed: !firstRight },
+          { lower: a, upper: Infinity, lowerClosed: firstRight, upperClosed: false },
+        ]
+      : [
+          { lower: -Infinity, upper: a, lowerClosed: false, upperClosed: !firstRight },
+          { lower: a, upper: b, lowerClosed: firstRight, upperClosed: !secondRight },
+          { lower: b, upper: Infinity, lowerClosed: secondRight, upperClosed: false },
+        ];
   }
 
   function collectAbsoluteArguments(node) {
@@ -2559,7 +2593,7 @@
 
   function groupedFactorTex(node, hasLeadingFactor) {
     const current = unwrapParentheses(node);
-    const tex = toTex(current);
+    const tex = cleanDerivativeTex(current);
     if (hasLeadingFactor && current.isOperatorNode && ["+", "-"].includes(current.op)) {
       return `\\left(${tex}\\right)`;
     }
@@ -2618,7 +2652,11 @@
     const radicandTex = groupedFactorTex(radical.radicand, true);
     const exactDenominator = denominatorProductTex(index, [baseLogTex, derivativeDenominatorTex, radicandTex]);
     const reduced = reducedPolynomialNumerator(derivativeNumerator, index);
-    const reducedDenominator = denominatorProductTex(reduced.denominatorFactor, [baseLogTex, derivativeDenominatorTex, radicandTex]);
+    const reducedRadicandTex = groupedFactorTex(
+      radical.radicand,
+      Boolean(reduced.denominatorFactor !== 1 || baseLogTex || derivativeDenominatorTex),
+    );
+    const reducedDenominator = denominatorProductTex(reduced.denominatorFactor, [baseLogTex, derivativeDenominatorTex, reducedRadicandTex]);
     const steps = [
       derivativeStudyStep(
         "Multipliquem les fraccions",
@@ -2686,11 +2724,18 @@
     const baseLogTex = current.args.length > 1 ? `\\ln\\left(${toTex(current.args[1])}\\right)` : "";
     const derivativeFraction = flatFractionParts(innerDerivative);
     if (!derivativeFraction && !isDirectPolynomialSyntax(inner)) return null;
+    // Un monomi com 2x o x^3 permet simplificar: se n'ocupa la simplificació general.
+    const innerPolynomial = derivativeFraction ? null : polynomialCoefficients(inner);
+    if (innerPolynomial && innerPolynomial.filter((coefficient) => Math.abs(coefficient) > EPS).length === 1) return null;
     const derivativeNumerator = derivativeFraction ? derivativeFraction.numerator : innerDerivative;
     const derivativeDenominatorTex = derivativeFraction
       ? groupedFactorTex(derivativeFraction.denominator, true)
       : "";
-    const denominator = denominatorProductTex(1, [baseLogTex, derivativeDenominatorTex, groupedFactorTex(inner, true)]);
+    const denominator = denominatorProductTex(1, [
+      baseLogTex,
+      derivativeDenominatorTex,
+      groupedFactorTex(inner, Boolean(baseLogTex || derivativeDenominatorTex)),
+    ]);
     const finalTex = `\\frac{${cleanDerivativeTex(derivativeNumerator)}}{${denominator}}`;
     return {
       steps: [derivativeStudyStep(
@@ -2823,6 +2868,419 @@
     };
   }
 
+  // Simplificació general: escrivim la derivada com una suma de productes de factors
+  // (nombres, potències de x, polinomis i funcions), els agrupem en una sola fracció
+  // i simplifiquem els factors comuns.
+  function gsRat(numerator, denominator) {
+    let n = numerator;
+    let d = denominator === undefined ? 1 : denominator;
+    if (d < 0) { n = -n; d = -d; }
+    if (n === 0) return { n: 0, d: 1 };
+    const divisor = greatestCommonInteger([n, d]);
+    return { n: n / divisor, d: d / divisor };
+  }
+
+  function gsRatAdd(a, b) {
+    return gsRat(a.n * b.d + b.n * a.d, a.d * b.d);
+  }
+
+  function gsRatMul(a, b) {
+    return gsRat(a.n * b.n, a.d * b.d);
+  }
+
+  function gsIntegerPower(value, exponent) {
+    const power = Math.pow(Math.abs(value), Math.abs(exponent));
+    const sign = value < 0 && Math.abs(exponent) % 2 === 1 ? -1 : 1;
+    return exponent >= 0 ? gsRat(sign * power, 1) : gsRat(sign, power);
+  }
+
+  function gsPrettyNode(node) {
+    const negativePower = (current) => {
+      const unwrapped = unwrapParentheses(current);
+      if (!unwrapped || !unwrapped.isOperatorNode || unwrapped.op !== "^" || isExponentialPower(unwrapped)) return null;
+      const exponent = constantInteger(unwrapped.args[1]);
+      if (exponent === null || exponent >= 0) return null;
+      return exponent === -1
+        ? unwrapped.args[0]
+        : new math.OperatorNode("^", "pow", [unwrapped.args[0], new math.ConstantNode(-exponent)]);
+    };
+    return node.transform(function (child) {
+      if (child.isOperatorNode && child.op === "*" && child.args.length === 2) {
+        const denominator = negativePower(child.args[1]);
+        if (denominator) {
+          const numerator = constantInteger(child.args[0]) === 1 ? new math.ConstantNode(1) : gsPrettyNode(child.args[0]);
+          return new math.OperatorNode("/", "divide", [numerator, gsPrettyNode(denominator)]);
+        }
+      }
+      const denominator = negativePower(child);
+      if (denominator) return new math.OperatorNode("/", "divide", [new math.ConstantNode(1), gsPrettyNode(denominator)]);
+      return child;
+    });
+  }
+
+  function gsEntry(key, tex, exp, options) {
+    return { key, tex, exp, order: 4, ...(options || {}) };
+  }
+
+  function gsPolynomialEntries(entries, coefficients, exp) {
+    const nonZero = coefficients
+      .map((coefficient, degree) => ({ coefficient, degree }))
+      .filter((term) => Math.abs(term.coefficient) > EPS);
+    if (!nonZero.length) return false;
+    const integerCoefficients = nonZero.every((term) => Number.isInteger(term.coefficient));
+    if (nonZero.length === 1) {
+      const { coefficient, degree } = nonZero[0];
+      if (!integerCoefficients) return false;
+      if (coefficient !== 1) {
+        if (exp.d !== 1) return false;
+        entries.push({ numeric: coefficient, exp: exp.n });
+      }
+      if (degree > 0) entries.push(gsEntry("x", "x", gsRatMul(exp, gsRat(degree)), { order: 2, isX: true }));
+      return true;
+    }
+    let reduced = coefficients;
+    if (integerCoefficients && exp.d === 1) {
+      const leading = nonZero[nonZero.length - 1].coefficient;
+      const content = greatestCommonInteger(nonZero.map((term) => term.coefficient)) * (leading < 0 ? -1 : 1);
+      if (content !== 1) {
+        entries.push({ numeric: content, exp: exp.n });
+        reduced = coefficients.map((coefficient) => coefficient / content);
+      }
+    }
+    const trimmed = trimPolynomial(reduced);
+    entries.push(gsEntry(`poly:${trimmed.join(",")}`, polynomialToTex(trimmed), exp, { order: 3, isSum: true }));
+    return true;
+  }
+
+  function gsAddBase(entries, node, exp) {
+    const current = unwrapParentheses(node);
+    if (!current || exp.n === 0) return true;
+    const integer = constantInteger(current);
+    if (integer !== null) {
+      if (integer === 1) return true;
+      if (integer === 0 || exp.d !== 1) return false;
+      entries.push({ numeric: integer, exp: exp.n });
+      return true;
+    }
+    if (isVariableX(current)) {
+      entries.push(gsEntry("x", "x", exp, { order: 2, isX: true }));
+      return true;
+    }
+    if (current.isOperatorNode) {
+      if (current.isUnary()) {
+        if (current.op !== "-") return gsAddBase(entries, current.args[0], exp);
+        if (exp.d !== 1) return false;
+        if (Math.abs(exp.n) % 2 === 1) entries.push({ numeric: -1, exp: 1 });
+        return gsAddBase(entries, current.args[0], exp);
+      }
+      if (current.op === "*") {
+        return gsAddBase(entries, current.args[0], exp) && gsAddBase(entries, current.args[1], exp);
+      }
+      if (current.op === "/") {
+        return gsAddBase(entries, current.args[0], exp) && gsAddBase(entries, current.args[1], gsRat(-exp.n, exp.d));
+      }
+      if (current.op === "^" && !isExponentialPower(current)) {
+        const exponent = constantRationalData(current.args[1]);
+        if (exponent) return gsAddBase(entries, current.args[0], gsRatMul(exp, gsRat(exponent.numerator, exponent.denominator)));
+      }
+    }
+    const radical = radicalParts(current);
+    if (radical) {
+      const inner = [];
+      if (gsAddBase(inner, radical.radicand, gsRat(1, radical.index)) && inner.length && inner.every((entry) => entry.isX)) {
+        inner.forEach((entry) => entries.push({ ...entry, exp: gsRatMul(entry.exp, exp) }));
+        return true;
+      }
+      entries.push(gsEntry(current.toString(), toTex(gsPrettyNode(current)), exp, { radical }));
+      return true;
+    }
+    if (current.isOperatorNode && ["+", "-"].includes(current.op)) {
+      const polynomial = containsSymbolicConstant(current) ? null : polynomialCoefficients(current);
+      if (polynomial) return gsPolynomialEntries(entries, polynomial, exp);
+      entries.push(gsEntry(current.toString(), toTex(gsPrettyNode(current)), exp, { isSum: true }));
+      return true;
+    }
+    entries.push(gsEntry(current.toString(), toTex(gsPrettyNode(current)), exp, { order: dependsOnX(current) ? 4 : 1 }));
+    return true;
+  }
+
+  function gsTermWith(term, node, exp) {
+    const entries = term.entries.slice();
+    return gsAddBase(entries, node, exp) ? { entries } : null;
+  }
+
+  function gsMapTerms(terms, mapper) {
+    if (!terms) return null;
+    const result = terms.map(mapper);
+    return result.every(Boolean) ? result : null;
+  }
+
+  function gsDerivative(node) {
+    const current = unwrapParentheses(node);
+    if (!current || !dependsOnX(current)) return null;
+    if (isVariableX(current)) return [{ entries: [] }];
+    const one = gsRat(1);
+    if (isDirectPolynomialSyntax(current) && !containsSymbolicConstant(current)) {
+      const polynomial = polynomialCoefficients(current);
+      if (!polynomial) return null;
+      const entries = [];
+      return gsPolynomialEntries(entries, trimPolynomial(derivativePolynomial(polynomial)), one) ? [{ entries }] : null;
+    }
+    const innerTerms = (inner) => (isVariableX(inner) ? [{ entries: [] }] : gsDerivative(inner));
+    if (current.isOperatorNode) {
+      if (current.isUnary()) {
+        const terms = gsDerivative(current.args[0]);
+        if (current.op !== "-") return terms;
+        return gsMapTerms(terms, (term) => ({ entries: [...term.entries, { numeric: -1, exp: 1 }] }));
+      }
+      const [left, right] = current.args;
+      const leftDepends = dependsOnX(left);
+      const rightDepends = dependsOnX(right);
+      if (current.op === "+" || current.op === "-") {
+        const leftTerms = leftDepends ? gsDerivative(left) : [];
+        let rightTerms = rightDepends ? gsDerivative(right) : [];
+        if (!leftTerms || !rightTerms) return null;
+        if (current.op === "-") rightTerms = rightTerms.map((term) => ({ entries: [...term.entries, { numeric: -1, exp: 1 }] }));
+        return [...leftTerms, ...rightTerms];
+      }
+      if (current.op === "*") {
+        if (!leftDepends || !rightDepends) {
+          const constant = leftDepends ? right : left;
+          const variable = leftDepends ? left : right;
+          return gsMapTerms(gsDerivative(variable), (term) => gsTermWith(term, constant, one));
+        }
+        const first = gsMapTerms(gsDerivative(left), (term) => gsTermWith(term, right, one));
+        const second = gsMapTerms(gsDerivative(right), (term) => gsTermWith(term, left, one));
+        return first && second ? [...first, ...second] : null;
+      }
+      if (current.op === "/") {
+        if (!rightDepends) return gsMapTerms(gsDerivative(left), (term) => gsTermWith(term, right, gsRat(-1)));
+        if (!leftDepends) {
+          return gsMapTerms(gsDerivative(right), (term) => {
+            const withConstant = gsTermWith({ entries: [...term.entries, { numeric: -1, exp: 1 }] }, left, one);
+            return withConstant ? gsTermWith(withConstant, right, gsRat(-2)) : null;
+          });
+        }
+        return null;
+      }
+      if (current.op === "^") {
+        if (isExponentialPower(current)) {
+          const base = unwrapParentheses(left);
+          const isNatural = base.isSymbolNode && base.name === "e";
+          return gsMapTerms(innerTerms(right), (term) => {
+            const entries = term.entries.slice();
+            if (!isNatural) entries.push(gsEntry(`ln:${base.toString()}`, `\\ln\\left(${toTex(base)}\\right)`, one, { order: 1 }));
+            entries.push(gsEntry(current.toString(), toTex(gsPrettyNode(current)), one));
+            return { entries };
+          });
+        }
+        const exponent = constantRationalData(right);
+        if (!exponent || exponent.numerator === 0) return null;
+        return gsMapTerms(innerTerms(left), (term) => {
+          const entries = [...term.entries, { numeric: exponent.numerator, exp: 1 }];
+          if (exponent.denominator !== 1) entries.push({ numeric: exponent.denominator, exp: -1 });
+          return gsAddBase(entries, left, gsRat(exponent.numerator - exponent.denominator, exponent.denominator))
+            ? { entries }
+            : null;
+        });
+      }
+      return null;
+    }
+    const functionName = nodeFunctionName(current);
+    if (!functionName || !current.args || !current.args.length) return null;
+    const radical = radicalParts(current);
+    if (radical) {
+      return gsMapTerms(innerTerms(radical.radicand), (term) => {
+        const entries = [...term.entries, { numeric: radical.index, exp: -1 }];
+        return gsAddBase(entries, current, gsRat(1 - radical.index)) ? { entries } : null;
+      });
+    }
+    if (functionName === "log") {
+      const inner = current.args[0];
+      return gsMapTerms(innerTerms(inner), (term) => {
+        const entries = term.entries.slice();
+        if (current.args.length > 1) {
+          const base = current.args[1];
+          entries.push(gsEntry(`ln:${base.toString()}`, `\\ln\\left(${toTex(base)}\\right)`, gsRat(-1), { order: 1 }));
+        }
+        return gsAddBase(entries, inner, gsRat(-1)) ? { entries } : null;
+      });
+    }
+    if (functionName === "exp") {
+      return gsMapTerms(innerTerms(current.args[0]), (term) => ({
+        entries: [...term.entries, gsEntry(current.toString(), toTex(gsPrettyNode(current)), one)],
+      }));
+    }
+    return null;
+  }
+
+  function gsMergeTerm(term) {
+    let coefficient = gsRat(1);
+    const merged = new Map();
+    const add = (entry) => {
+      if (entry.numeric !== undefined) {
+        coefficient = gsRatMul(coefficient, gsIntegerPower(entry.numeric, entry.exp));
+        return;
+      }
+      const existing = merged.get(entry.key);
+      if (existing) existing.exp = gsRatAdd(existing.exp, entry.exp);
+      else merged.set(entry.key, { ...entry });
+    };
+    term.entries.forEach(add);
+    // Identitat exacta: (arrel n-èsima de u)^n = u.
+    for (let pass = 0; pass < 3; pass += 1) {
+      let changed = false;
+      for (const [key, entry] of [...merged.entries()]) {
+        if (!entry.radical || entry.exp.d !== 1 || entry.exp.n === 0 || entry.exp.n % entry.radical.index !== 0) continue;
+        const extra = [];
+        if (!gsAddBase(extra, entry.radical.radicand, gsRat(entry.exp.n / entry.radical.index))) continue;
+        merged.delete(key);
+        extra.forEach(add);
+        changed = true;
+      }
+      if (!changed) break;
+    }
+    return {
+      coefficient,
+      entries: [...merged.values()].filter((entry) => entry.exp.n !== 0),
+    };
+  }
+
+  function gsPowerTex(entry, exp, alone) {
+    if (exp.d !== 1) {
+      if (entry.isX) {
+        const radicand = exp.n === 1 ? "x" : `x^{${exp.n}}`;
+        return exp.d === 2 ? `\\sqrt{${radicand}}` : `\\sqrt[${exp.d}]{${radicand}}`;
+      }
+      return `\\left(${entry.tex}\\right)^{\\frac{${exp.n}}{${exp.d}}}`;
+    }
+    if (exp.n === 1) return entry.isSum && !alone ? `\\left(${entry.tex}\\right)` : entry.tex;
+    return `${entry.isX ? "x" : `\\left(${entry.tex}\\right)`}^{${exp.n}}`;
+  }
+
+  function gsSideTex(number, entries) {
+    const parts = [];
+    if (number !== 1) parts.push(String(number));
+    const sorted = entries
+      .map((entry, index) => ({ entry, index }))
+      .sort((a, b) => a.entry.order - b.entry.order || a.index - b.index)
+      .map((item) => item.entry);
+    const alone = parts.length + sorted.length === 1;
+    sorted.forEach((entry) => parts.push(gsPowerTex(entry, entry.sideExp, alone)));
+    if (!parts.length) return "1";
+    return parts.reduce((tex, part, index) => {
+      if (index === 0) return part;
+      return /^\d+$/.test(parts[index - 1]) ? `${tex}${part}` : `${tex}\\,${part}`;
+    }, "");
+  }
+
+  function gsTermTex(sign, numeratorNumber, denominatorNumber, entries) {
+    const numeratorEntries = entries.filter((entry) => entry.exp.n > 0).map((entry) => ({ ...entry, sideExp: entry.exp }));
+    const denominatorEntries = entries
+      .filter((entry) => entry.exp.n < 0)
+      .map((entry) => ({ ...entry, sideExp: gsRat(-entry.exp.n, entry.exp.d) }));
+    const numeratorTex = gsSideTex(numeratorNumber, numeratorEntries);
+    const tex = denominatorNumber === 1 && !denominatorEntries.length
+      ? numeratorTex
+      : `\\frac{${numeratorTex}}{${gsSideTex(denominatorNumber, denominatorEntries)}}`;
+    return `${sign < 0 ? "-" : ""}${tex}`;
+  }
+
+  function gsGroupedTermTex(term) {
+    let sign = 1;
+    let numeratorNumber = 1;
+    let denominatorNumber = 1;
+    const entries = [];
+    term.entries.forEach((entry) => {
+      if (entry.numeric === undefined) {
+        entries.push(entry);
+        return;
+      }
+      if (entry.numeric < 0 && Math.abs(entry.exp) % 2 === 1) sign = -sign;
+      const power = Math.pow(Math.abs(entry.numeric), Math.abs(entry.exp));
+      if (entry.exp > 0) numeratorNumber *= power;
+      else denominatorNumber *= power;
+    });
+    return gsTermTex(sign, numeratorNumber, denominatorNumber, entries);
+  }
+
+  function gsMergedTermTex(term) {
+    const { coefficient, entries } = term;
+    return gsTermTex(coefficient.n < 0 ? -1 : 1, Math.abs(coefficient.n), coefficient.d, entries);
+  }
+
+  function gsSumTex(termTexs) {
+    return termTexs.reduce((tex, termTex, index) => {
+      if (index === 0) return termTex;
+      return termTex.startsWith("-") ? `${tex}${termTex}` : `${tex}+${termTex}`;
+    }, "");
+  }
+
+  function gsBracedGroup(tex, start) {
+    let depth = 0;
+    for (let index = start; index < tex.length; index += 1) {
+      if (tex[index] === "{") depth += 1;
+      else if (tex[index] === "}") {
+        depth -= 1;
+        if (depth === 0) return { content: tex.slice(start + 1, index), end: index + 1 };
+      }
+    }
+    return null;
+  }
+
+  // Detecta resultats que encara no estan simplificats: una fracció dins d'una altra,
+  // potències d'exponent negatiu o factors multiplicats per zero.
+  function isUnsimplifiedDerivativeTex(tex) {
+    if (!tex) return false;
+    // També un factor numèric al final d'un terme: les constants van al davant.
+    if (/\^\{-|\^\{\\frac\{-|(^|[{(+\-=])0\\,|\\,\d+(?=$|[+\-}])/.test(tex)) return true;
+    for (let index = tex.indexOf("\\frac{"); index !== -1; index = tex.indexOf("\\frac{", index + 1)) {
+      const numerator = gsBracedGroup(tex, index + 5);
+      const denominator = numerator && gsBracedGroup(tex, numerator.end);
+      if (!denominator) break;
+      if (numerator.content.includes("\\frac") || denominator.content.includes("\\frac")) return true;
+    }
+    return false;
+  }
+
+  function genericDerivativeSimplification(node, force) {
+    let terms;
+    try {
+      terms = gsDerivative(node);
+    } catch (_error) {
+      return null;
+    }
+    if (!terms || !terms.length) return null;
+    const merged = terms.map(gsMergeTerm);
+    if (merged.some((term) => term.coefficient.n === 0)) return null;
+    const before = terms.reduce((total, term) => total + term.entries.length, 0);
+    const after = merged.reduce(
+      (total, term) => total + term.entries.length + (term.coefficient.n === 1 && term.coefficient.d === 1 ? 0 : 1),
+      0,
+    );
+    // Només la fem servir quan realment simplifica alguna cosa.
+    if (!force && after >= before) return null;
+    const groupedTex = gsSumTex(terms.map(gsGroupedTermTex));
+    const finalTex = gsSumTex(merged.map(gsMergedTermTex));
+    const severalTerms = terms.length > 1;
+    const steps = [];
+    if (groupedTex !== finalTex) {
+      steps.push(derivativeStudyStep(
+        severalTerms ? "Agrupem els factors de cada terme" : "Agrupem els factors en una sola fracció",
+        severalTerms
+          ? "En cada terme escrivim les potències d’exponent negatiu com a fraccions i multipliquem els factors: els numeradors van al numerador i els denominadors, al denominador."
+          : "Escrivim les potències d’exponent negatiu com a fraccions i multipliquem tots els factors: els numeradors van al numerador i els denominadors, al denominador.",
+        `f'(x)=${groupedTex}`,
+      ));
+    }
+    steps.push(derivativeStudyStep(
+      groupedTex !== finalTex ? "Simplifiquem els factors comuns" : "Simplifiquem el resultat",
+      "Simplifiquem els nombres i les potències de la mateixa base que apareixen al numerador i al denominador.",
+      `f'(x)=${finalTex}`,
+    ));
+    return { steps, finalTex };
+  }
+
   function derivativeSimplificationStudy(node, fallbackFinalTex) {
     const special = logRadicalSimplification(node)
       || directRadicalSimplification(node)
@@ -2830,8 +3288,358 @@
       || logarithmSimplification(node)
       || exponentialQuotientSimplification(node)
       || exponentialProductSimplification(node);
+    if (special && !isUnsimplifiedDerivativeTex(special.finalTex)) return special;
+    const generic = genericDerivativeSimplification(
+      node,
+      special ? true : isUnsimplifiedDerivativeTex(fallbackFinalTex),
+    );
+    if (generic) return generic;
     if (special) return special;
     return { steps: [], finalTex: fallbackFinalTex };
+  }
+
+  // Simplificació final amb coeficients literals. L'expressió es reescriu com una fracció:
+  // el numerador és una suma de monomis (coeficient racional per potències de x, de les lletres
+  // i de funcions com e^{kx} o \sqrt{...}) i el denominador, una llista de polinomis amb exponent.
+  // Així es poden ajuntar termes semblants i operar el numerador sense desenvolupar el denominador.
+  function hasParameters(node) {
+    return containsNode(node, (child) => child.isSymbolNode && isParameterName(child.name));
+  }
+
+  function parameterRational(value) {
+    if (Number.isInteger(value)) return gsRat(value, 1);
+    for (let denominator = 2; denominator <= 1000; denominator += 1) {
+      const numerator = Math.round(value * denominator);
+      if (Math.abs(numerator / denominator - value) < 1e-10) return gsRat(numerator, denominator);
+    }
+    throw new Error("Coeficient no racional");
+  }
+
+  function createParameterAlgebra() {
+    const atoms = new Map();
+
+    function atom(key, tex, kind) {
+      if (!atoms.has(key)) atoms.set(key, { key, tex, kind });
+      return key;
+    }
+
+    const monomialKey = (factors) => Array.from(factors.entries())
+      .filter(([, exponent]) => exponent !== 0)
+      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+      .map(([key, exponent]) => `${key}^${exponent}`)
+      .join("*");
+
+    function poly(terms) {
+      const result = new Map();
+      terms.forEach((term) => {
+        const factors = new Map(Array.from(term.factors.entries()).filter(([, exponent]) => exponent !== 0));
+        const key = monomialKey(factors);
+        const previous = result.get(key);
+        const coefficient = previous ? gsRatAdd(previous.coefficient, term.coefficient) : term.coefficient;
+        if (coefficient.n === 0) result.delete(key);
+        else result.set(key, { coefficient, factors });
+      });
+      return result;
+    }
+
+    const constantPoly = (rational) => poly([{ coefficient: rational, factors: new Map() }]);
+    const atomPoly = (key) => poly([{ coefficient: gsRat(1, 1), factors: new Map([[key, 1]]) }]);
+    const polyTerms = (p) => Array.from(p.values());
+    const polyAdd = (p, q, sign) => poly([
+      ...polyTerms(p),
+      ...polyTerms(q).map((term) => ({ ...term, coefficient: gsRatMul(term.coefficient, gsRat(sign || 1, 1)) })),
+    ]);
+
+    function polyMul(p, q) {
+      const terms = [];
+      polyTerms(p).forEach((left) => polyTerms(q).forEach((right) => {
+        const factors = new Map(left.factors);
+        right.factors.forEach((exponent, key) => factors.set(key, (factors.get(key) || 0) + exponent));
+        terms.push({ coefficient: gsRatMul(left.coefficient, right.coefficient), factors });
+      }));
+      return poly(terms);
+    }
+
+    const polyKey = (p) => Array.from(p.entries())
+      .map(([key, term]) => `${term.coefficient.n}/${term.coefficient.d}:${key}`)
+      .sort()
+      .join("+");
+
+    // Fracció: numerador `num` i denominador com a factors { key, poly, power }.
+    // `asFactor` recorda una potència sense desenvolupar, per si acaba al denominador.
+    const fraction = (num, den, asFactor) => ({ num, den: den || [], asFactor: asFactor || null });
+
+    function denominatorProduct(factors) {
+      return factors.reduce((product, factor) => {
+        let result = product;
+        for (let index = 0; index < factor.power; index += 1) result = polyMul(result, factor.poly);
+        return result;
+      }, constantPoly(gsRat(1, 1)));
+    }
+
+    function mergeDenominators(first, second) {
+      const merged = new Map();
+      [...first, ...second].forEach((factor) => {
+        const previous = merged.get(factor.key);
+        merged.set(factor.key, previous ? { ...previous, power: previous.power + factor.power } : { ...factor });
+      });
+      return Array.from(merged.values());
+    }
+
+    function add(left, right, sign) {
+      const keys = new Map();
+      [...left.den, ...right.den].forEach((factor) => {
+        const previous = keys.get(factor.key);
+        if (!previous || previous.power < factor.power) keys.set(factor.key, factor);
+      });
+      const common = Array.from(keys.values());
+      const missing = (den) => common.map((factor) => {
+        const own = den.find((item) => item.key === factor.key);
+        return { ...factor, power: factor.power - (own ? own.power : 0) };
+      }).filter((factor) => factor.power > 0);
+      const leftNum = polyMul(left.num, denominatorProduct(missing(left.den)));
+      const rightNum = polyMul(right.num, denominatorProduct(missing(right.den)));
+      return fraction(polyAdd(leftNum, rightNum, sign), common);
+    }
+
+    const multiply = (left, right) => fraction(polyMul(left.num, right.num), mergeDenominators(left.den, right.den));
+
+    function invertMonomial(p) {
+      const [term] = polyTerms(p);
+      const factors = new Map(Array.from(term.factors.entries()).map(([key, exponent]) => [key, -exponent]));
+      return poly([{ coefficient: gsRat(term.coefficient.d, term.coefficient.n), factors }]);
+    }
+
+    function divide(left, right) {
+      const rightTerms = polyTerms(right.num);
+      if (!rightTerms.length) throw new Error("Divisió per zero");
+      const numerator = polyMul(left.num, denominatorProduct(right.den));
+      if (right.asFactor) return fraction(numerator, mergeDenominators(left.den, [right.asFactor]));
+      if (rightTerms.length === 1) return fraction(polyMul(numerator, invertMonomial(right.num)), left.den);
+      return fraction(numerator, mergeDenominators(left.den, [{ key: polyKey(right.num), poly: right.num, power: 1 }]));
+    }
+
+    function power(base, exponent) {
+      if (exponent === 0) return fraction(constantPoly(gsRat(1, 1)));
+      if (exponent < 0) return divide(fraction(constantPoly(gsRat(1, 1))), power(base, -exponent));
+      let result = base;
+      for (let index = 1; index < exponent; index += 1) result = multiply(result, base);
+      if (!base.den.length && polyTerms(base.num).length > 1) {
+        result = { ...result, asFactor: { key: polyKey(base.num), poly: base.num, power: exponent } };
+      }
+      return result;
+    }
+
+    return { atoms, atom, poly, constantPoly, atomPoly, polyTerms, polyKey, fraction, add, multiply, divide, power };
+  }
+
+  function parameterExpressionTex(rootNode) {
+    const algebra = createParameterAlgebra();
+    const { atoms, atom, constantPoly, atomPoly, polyTerms, fraction } = algebra;
+
+    function opaque(key, tex, dependsOnVariable) {
+      return fraction(atomPoly(atom(key, tex, dependsOnVariable ? "function" : "constant-function")));
+    }
+
+    function convert(node) {
+      const current = unwrapParentheses(node);
+      if (current.isConstantNode) return fraction(constantPoly(parameterRational(Number(current.value))));
+      if (current.isSymbolNode) {
+        if (current.name === "x") return fraction(atomPoly(atom("x", "x", "x")));
+        if (current.name === "e") return fraction(atomPoly(atom("~e", "e", "constant")));
+        if (current.name === "pi") return fraction(atomPoly(atom("~pi", "\\pi", "constant")));
+        return fraction(atomPoly(atom(current.name, current.name, "parameter")));
+      }
+      if (current.isOperatorNode) {
+        if (current.isUnary()) {
+          const inner = convert(current.args[0]);
+          return current.op === "-" ? algebra.multiply(fraction(constantPoly(gsRat(-1, 1))), inner) : inner;
+        }
+        const [left, right] = current.args;
+        if (current.op === "+" || current.op === "-") {
+          return current.args.slice(1).reduce(
+            (sum, argument) => algebra.add(sum, convert(argument), current.op === "-" ? -1 : 1),
+            convert(left),
+          );
+        }
+        if (current.op === "*") return current.args.slice(1).reduce((product, argument) => algebra.multiply(product, convert(argument)), convert(left));
+        if (current.op === "/") return algebra.divide(convert(left), convert(right));
+        if (current.op === "^") {
+          const exponent = constantInteger(right);
+          if (exponent !== null && !dependsOnX(right) && !hasParameters(right)) return algebra.power(convert(left), exponent);
+          const base = unwrapParentheses(left);
+          // Exponent fraccionari p/q: arrel d'índex q elevada a p (x^{-1/2} és 1/\sqrt{x}).
+          if (!dependsOnX(right) && !hasParameters(right) && !containsNode(right, (child) => child.isSymbolNode)) {
+            const value = Number(math.evaluate(right.toString()));
+            const rational = Number.isFinite(value) ? parameterRational(value) : null;
+            if (rational && rational.d > 1) {
+              const radicand = format(left);
+              const tex = rational.d === 2 ? `\\sqrt{${radicand}}` : `\\sqrt[${rational.d}]{${radicand}}`;
+              return algebra.power(opaque(`root${rational.d}(${radicand})`, tex, dependsOnX(left)), rational.n);
+            }
+          }
+          const baseTex = base.isSymbolNode || base.isConstantNode ? format(left) : `\\left(${format(left)}\\right)`;
+          const tex = `${baseTex}^{${format(right)}}`;
+          return opaque(`pow(${tex})`, tex, dependsOnX(current));
+        }
+      }
+      if (current.isFunctionNode) {
+        const name = nodeFunctionName(current);
+        const variable = dependsOnX(current);
+        if (name === "sqrt") return opaque(`sqrt(${format(current.args[0])})`, `\\sqrt{${format(current.args[0])}}`, variable);
+        if (name === "cbrt") return opaque(`root3(${format(current.args[0])})`, `\\sqrt[3]{${format(current.args[0])}}`, variable);
+        if (name === "root") {
+          const tex = `\\sqrt[${format(current.args[0])}]{${format(current.args[1])}}`;
+          return opaque(`root(${tex})`, tex, variable);
+        }
+        if (name === "exp") return opaque(`pow(e^${format(current.args[0])})`, `e^{${format(current.args[0])}}`, variable);
+        if (name === "abs") return opaque(`abs(${format(current.args[0])})`, `\\left|${format(current.args[0])}\\right|`, variable);
+        if (name === "log") {
+          const tex = current.args.length > 1
+            ? `\\log_{${format(current.args[1])}}\\left(${format(current.args[0])}\\right)`
+            : `\\ln\\left(${format(current.args[0])}\\right)`;
+          return opaque(`log(${tex})`, tex, variable);
+        }
+      }
+      throw new Error("Expressió no admesa per a la simplificació amb paràmetres");
+    }
+
+    // Ordre dins d'un monomi: coeficient, lletres, potència de x, funcions de x i constants com ln(a).
+    const kindOrder = { constant: 0, parameter: 1, x: 2, function: 3, "constant-function": 4 };
+
+    function factorTex(entries) {
+      const sorted = entries.slice().sort(([a], [b]) => {
+        const left = atoms.get(a);
+        const right = atoms.get(b);
+        return (kindOrder[left.kind] - kindOrder[right.kind]) || (a < b ? -1 : a > b ? 1 : 0);
+      });
+      let tex = "";
+      sorted.forEach(([key, exponent]) => {
+        const info = atoms.get(key);
+        let piece = info.tex;
+        if (exponent !== 1) {
+          const simple = /^[A-Za-z]$|^\\pi$/.test(info.tex);
+          piece = `${simple ? info.tex : `\\left(${info.tex}\\right)`}^{${exponent}}`;
+        }
+        const needsSpace = tex && (info.kind === "function" || info.kind === "constant-function" || /^\\/.test(piece));
+        tex += needsSpace ? `\\,${piece}` : piece;
+      });
+      return tex;
+    }
+
+    // Grau en x, per ordenar els termes de més gran a més petit.
+    const xDegree = (term) => term.factors.get("x") || 0;
+
+    function termTex(term, first) {
+      const positive = Array.from(term.factors.entries()).filter(([, exponent]) => exponent > 0);
+      const negative = Array.from(term.factors.entries()).filter(([, exponent]) => exponent < 0).map(([key, exponent]) => [key, -exponent]);
+      const sign = term.coefficient.n < 0 ? "-" : (first ? "" : "+");
+      const numeratorValue = Math.abs(term.coefficient.n);
+      const numeratorFactors = factorTex(positive);
+      const denominatorFactors = factorTex(negative);
+      const denominatorValue = term.coefficient.d;
+      const numeratorTex = numeratorFactors
+        ? `${numeratorValue === 1 ? "" : numeratorValue}${numeratorFactors}`
+        : String(numeratorValue);
+      if (!denominatorFactors && denominatorValue === 1) return `${sign}${numeratorTex}`;
+      const denominatorTex = `${denominatorValue === 1 ? "" : denominatorValue}${denominatorFactors}`;
+      return `${sign}\\frac{${numeratorTex}}{${denominatorTex}}`;
+    }
+
+    function sortedTerms(p) {
+      return polyTerms(p).sort((a, b) => (xDegree(b) - xDegree(a))
+        || (monomialSize(b) - monomialSize(a)));
+    }
+
+    function monomialSize(term) {
+      return Array.from(term.factors.values()).reduce((total, exponent) => total + Math.abs(exponent), 0);
+    }
+
+    function sumTex(p) {
+      const terms = sortedTerms(p);
+      if (!terms.length) return "0";
+      return terms.map((term, index) => termTex(term, index === 0)).join("");
+    }
+
+    // Traiem factor comú quan tots els termes comparteixen una funció de x, com e^{ax}.
+    function factoredNumeratorTex(p) {
+      const terms = sortedTerms(p);
+      if (terms.length < 2) return { tex: sumTex(p), grouped: false };
+      const common = new Map();
+      Array.from(terms[0].factors.entries()).forEach(([key, exponent]) => {
+        if (exponent <= 0) return;
+        const minimum = Math.min(...terms.map((term) => Math.max(0, term.factors.get(key) || 0)));
+        if (minimum > 0) common.set(key, minimum);
+      });
+      const hasFunction = Array.from(common.keys()).some((key) => atoms.get(key).kind === "function");
+      if (!hasFunction) return { tex: sumTex(p), grouped: false };
+      const rest = algebra.poly(terms.map((term) => {
+        const factors = new Map(term.factors);
+        common.forEach((exponent, key) => factors.set(key, factors.get(key) - exponent));
+        return { coefficient: term.coefficient, factors };
+      }));
+      return { tex: `${factorTex(Array.from(common.entries()))}\\left(${sumTex(rest)}\\right)`, grouped: true };
+    }
+
+    function denominatorFactorTex(factor, alone) {
+      const tex = sumTex(factor.poly);
+      if (factor.power === 1) return alone ? tex : `\\left(${tex}\\right)`;
+      return `\\left(${tex}\\right)^{${factor.power}}`;
+    }
+
+    // Si tots els termes tenen una mateixa funció de x al denominador (per exemple e^{x/a}),
+    // els escrivim en una sola fracció amb el denominador comú.
+    function commonDenominatorTex(p) {
+      const terms = sortedTerms(p);
+      if (terms.length < 2) return null;
+      const sharedFunction = Array.from(terms[0].factors.entries()).some(([key, exponent]) => exponent < 0
+        && atoms.get(key).kind === "function"
+        && terms.every((term) => (term.factors.get(key) || 0) < 0));
+      if (!sharedFunction) return null;
+      const denominator = new Map();
+      let denominatorValue = 1;
+      terms.forEach((term) => {
+        term.factors.forEach((exponent, key) => {
+          if (exponent < 0) denominator.set(key, Math.max(denominator.get(key) || 0, -exponent));
+        });
+        denominatorValue = denominatorValue * term.coefficient.d / greatestCommonInteger([denominatorValue, term.coefficient.d]);
+      });
+      const numerator = algebra.poly(terms.map((term) => {
+        const factors = new Map(term.factors);
+        denominator.forEach((exponent, key) => factors.set(key, (factors.get(key) || 0) + exponent));
+        return { coefficient: gsRatMul(term.coefficient, gsRat(denominatorValue, 1)), factors };
+      }));
+      const denominatorTex = `${denominatorValue === 1 ? "" : denominatorValue}${factorTex(Array.from(denominator.entries()))}`;
+      return `\\frac{${sumTex(numerator)}}{${denominatorTex}}`;
+    }
+
+    function format(node) {
+      const value = convert(node);
+      if (!value.den.length) return commonDenominatorTex(value.num) || factoredNumeratorTex(value.num).tex;
+      const alone = value.den.length === 1;
+      const denominator = value.den.map((factor) => denominatorFactorTex(factor, alone)).join("\\,");
+      return `\\frac{${sumTex(value.num)}}{${denominator}}`;
+    }
+
+    return format(rootNode);
+  }
+
+  function parameterSimplificationStudy(node, fallbackFinalTex) {
+    try {
+      const derivative = derivativeNode(node);
+      if (!derivative) throw new Error("Sense derivada");
+      const finalTex = parameterExpressionTex(derivative);
+      return {
+        steps: [derivativeStudyStep(
+          "Simplifiquem el resultat",
+          "Les lletres són constants. Fem les operacions, ajuntem els termes semblants i escrivim cada terme amb el coeficient al davant.",
+          `f'(x)=${finalTex}`,
+        )],
+        finalTex,
+      };
+    } catch (_error) {
+      return derivativeSimplificationStudy(node, fallbackFinalTex);
+    }
   }
 
   function detailedDerivativeStudy(node, fallbackFinalTex) {
@@ -2911,7 +3719,9 @@
       currentExpansion = nextExpansion;
     }
 
-    const simplification = derivativeSimplificationStudy(node, fallbackFinalTex);
+    const simplification = allowParameters && hasParameters(node)
+      ? parameterSimplificationStudy(node, fallbackFinalTex)
+      : derivativeSimplificationStudy(node, fallbackFinalTex);
     steps.push(...simplification.steps);
     const lastExpression = steps.length ? steps[steps.length - 1].tex : "";
     const finalEquation = `f'(x)=${simplification.finalTex}`;
@@ -3512,7 +4322,17 @@
     };
   }
 
-  function deriveExpressionStudy(value) {
+  function deriveExpressionStudy(value, options) {
+    const previous = allowParameters;
+    allowParameters = Boolean(options && options.parameters);
+    try {
+      return deriveExpressionStudyCore(value);
+    } finally {
+      allowParameters = previous;
+    }
+  }
+
+  function deriveExpressionStudyCore(value) {
     const parsed = parseExpression(value);
     if (containsNode(parsed.node, (current) => nodeFunctionName(current) === "abs")) {
       throw new Error("Per derivar una funció amb valor absolut, transforma-la primer en una funció a trossos i deriva cada tram.");
@@ -4216,6 +5036,567 @@
     return { xMin: center - span / 2, xMax: center + span / 2 };
   }
 
+  // Vista prèvia en notació matemàtica de l'expressió que s'escriu, abans d'analitzar-la.
+  // Treu els parèntesis sobrers; el punt de multiplicació ja el compacta `toTex`.
+  function previewNodeTex(node) {
+    return toTex(node, "auto");
+  }
+
+  function expressionPreviewTex(value, options) {
+    if (!String(value || "").trim()) return "";
+    const previous = allowParameters;
+    allowParameters = Boolean(options && options.parameters);
+    try {
+      return previewNodeTex(parseExpression(value).node);
+    } finally {
+      allowParameters = previous;
+    }
+  }
+
+  function piecewisePreviewTex(config) {
+    const count = config.count;
+    const a = Number(config.break1);
+    const b = Number(config.break2);
+    if (String(config.break1).trim() === "" || !Number.isFinite(a) || (count === 3 && (String(config.break2).trim() === "" || !Number.isFinite(b)))) {
+      throw new Error("Els punts de canvi han de ser nombres reals.");
+    }
+    if (count === 3 && !(a < b)) throw new Error("El segon punt de canvi ha de ser més gran que el primer.");
+    const intervals = piecewiseIntervals(config);
+    const rows = config.expressions.slice(0, count).map((expression, index) => {
+      if (!String(expression || "").trim()) throw new Error(`Falta l'expressió del tram ${index + 1}.`);
+      let tex;
+      try {
+        tex = previewNodeTex(parseExpression(expression).node);
+      } catch (error) {
+        throw new Error(`Tram ${index + 1}: ${error.message}`);
+      }
+      return `${tex},& ${intervalConditionTex(intervals[index])}`;
+    });
+    return `\\begin{dcases}${rows.join("\\\\[3pt]")}\\end{dcases}`;
+  }
+
+  function renderPreviewMath(element, tex) {
+    if (window.katex && typeof window.katex.render === "function") {
+      window.katex.render(tex, element, { displayMode: true, throwOnError: false });
+      return;
+    }
+    element.textContent = `\\[${tex}\\]`;
+    if (typeof window.renderMathInElement === "function") {
+      window.renderMathInElement(element, { delimiters: [{ left: "\\[", right: "\\]", display: true }], throwOnError: false });
+    }
+  }
+
+  // Crea la vista prèvia després de `anchor` i l'actualitza cada vegada que canvia una de les entrades.
+  // Retorna la funció d'actualització, perquè es pugui cridar quan l'entrada es modifica des del codi.
+  // Amb `noteOnly`, el camp ja es veu en notació matemàtica i només cal avisar dels errors.
+  function bindLivePreview(anchor, inputs, buildTex, options) {
+    if (!anchor) return function () {};
+    const noteOnly = Boolean(options && options.noteOnly);
+    const container = document.createElement("div");
+    container.className = noteOnly ? "fa-live-preview is-note-only" : "fa-live-preview";
+    container.setAttribute("aria-live", "polite");
+    container.innerHTML = '<span class="fa-live-preview-label">Vista prèvia</span><div class="fa-live-preview-math"></div><p class="fa-live-preview-note" hidden></p>';
+    anchor.insertAdjacentElement("afterend", container);
+    const mathElement = container.querySelector(".fa-live-preview-math");
+    const note = container.querySelector(".fa-live-preview-note");
+    let hasFormula = false;
+    let timer = null;
+
+    function update() {
+      window.clearTimeout(timer);
+      let tex = "";
+      let problem = "";
+      try {
+        tex = buildTex();
+      } catch (error) {
+        problem = error && error.message ? error.message : "Expressió incompleta.";
+      }
+      if (noteOnly) {
+        container.hidden = !problem;
+        note.textContent = problem;
+        note.hidden = !problem;
+        return;
+      }
+      if (problem) {
+        container.classList.toggle("is-stale", hasFormula);
+        note.textContent = hasFormula ? `Expressió incompleta o no vàlida: ${problem}` : problem;
+        note.hidden = false;
+        return;
+      }
+      container.classList.remove("is-stale");
+      if (!tex) {
+        mathElement.innerHTML = "";
+        hasFormula = false;
+        note.textContent = "Escriu una funció per veure-la en notació matemàtica.";
+        note.hidden = false;
+        return;
+      }
+      renderPreviewMath(mathElement, tex);
+      hasFormula = true;
+      note.hidden = true;
+    }
+
+    function schedule() {
+      window.clearTimeout(timer);
+      // En el camp matemàtic els errors apareixen mentre s'omplen les caselles: esperem una mica més.
+      timer = window.setTimeout(update, noteOnly ? 700 : 120);
+    }
+
+    inputs.filter(Boolean).forEach((input) => {
+      input.addEventListener("input", schedule);
+      input.addEventListener("change", schedule);
+    });
+    update();
+    return update;
+  }
+
+  // Entrada en notació matemàtica (MathLive). El camp matemàtic escriu LaTeX; aquí el traduïm a la
+  // sintaxi que entén el motor, amb els parèntesis mínims perquè els passos de l'estudi quedin nets.
+  // Cada fragment porta la prioritat: 0 suma, 1 producte o quocient, 2 signe, 3 potència, 4 àtom.
+  const INCOMPLETE_INPUT = "Expressió incompleta: omple totes les caselles.";
+  const LATEX_SKIPPED_COMMANDS = new Set([",", ";", ":", "!", " ", "quad", "qquad", "displaystyle", "textstyle", "left", "right", "mleft", "mright", "bigl", "bigr", "Bigl", "Bigr", "big", "Big"]);
+  const LATEX_BAR_COMMANDS = new Set(["vert", "lvert", "rvert", "mid", "|"]);
+
+  function latexTokens(latex) {
+    const source = String(latex || "");
+    const tokens = [];
+    let index = 0;
+    while (index < source.length) {
+      const character = source[index];
+      if (/\s|~/.test(character)) {
+        index += 1;
+        continue;
+      }
+      if (character === "\\") {
+        const match = source.slice(index + 1).match(/^([A-Za-z]+|.)/);
+        if (!match) break;
+        index += 1 + match[1].length;
+        const name = match[1];
+        if (["left", "right", "mleft", "mright", "bigl", "bigr", "Bigl", "Bigr", "big", "Big"].includes(name) && source[index] === ".") {
+          index += 1;
+          continue;
+        }
+        if (LATEX_SKIPPED_COMMANDS.has(name)) continue;
+        if (LATEX_BAR_COMMANDS.has(name)) tokens.push({ type: "bar" });
+        else if (name === "{" || name === "}") tokens.push({ type: "sym", value: name === "{" ? "(" : ")" });
+        else tokens.push({ type: "cmd", value: name });
+        continue;
+      }
+      const number = source.slice(index).match(/^\d+(?:(?:\.|\{,\}|,)\d+)?/);
+      if (number) {
+        tokens.push({ type: "num", value: number[0].replace(/\{,\}|,/, ".") });
+        index += number[0].length;
+        continue;
+      }
+      if (/[A-Za-z]/.test(character)) tokens.push({ type: "letter", value: character });
+      else if (character === "|") tokens.push({ type: "bar" });
+      else tokens.push({ type: "sym", value: character });
+      index += 1;
+    }
+    return tokens;
+  }
+
+  function latexToExpression(latex) {
+    if (!String(latex || "").trim()) return "";
+    const tokens = latexTokens(latex);
+    let position = 0;
+    const peek = () => tokens[position];
+    const isSym = (token, value) => Boolean(token && token.type === "sym" && token.value === value);
+    const isCmd = (token, names) => Boolean(token && token.type === "cmd" && names.includes(token.value));
+    const wrap = (fragment, minimum) => (fragment.p >= minimum ? fragment.s : `(${fragment.s})`);
+
+    function expectSym(value) {
+      if (!isSym(peek(), value)) throw new Error(INCOMPLETE_INPUT);
+      position += 1;
+    }
+
+    function readName() {
+      expectSym("{");
+      let name = "";
+      while (peek() && !isSym(peek(), "}")) {
+        const token = tokens[position];
+        name += token.value || "";
+        position += 1;
+      }
+      expectSym("}");
+      return name;
+    }
+
+    function parseSequence(isStop) {
+      const parts = [];
+      let pendingFactor = false;
+      let hasSum = false;
+      let hasProduct = false;
+      let leadingSign = false;
+      let factors = 0;
+      let lastFragment = null;
+      while (position < tokens.length && !isStop(peek())) {
+        const token = peek();
+        if (isSym(token, "+") || isSym(token, "-")) {
+          if (!parts.length) leadingSign = true;
+          else if (!["+", "-", "*", "/"].includes(parts[parts.length - 1])) hasSum = true;
+          parts.push(token.value);
+          position += 1;
+          pendingFactor = false;
+          continue;
+        }
+        if (isSym(token, "*") || isCmd(token, ["cdot", "times", "ast"])) {
+          parts.push("*");
+          hasProduct = true;
+          position += 1;
+          pendingFactor = false;
+          continue;
+        }
+        if (isSym(token, "/") || isCmd(token, ["div"])) {
+          parts.push("/");
+          hasProduct = true;
+          position += 1;
+          pendingFactor = false;
+          continue;
+        }
+        let fragment = parsePostfix(parseAtom());
+        if (pendingFactor) {
+          parts.push("*");
+          hasProduct = true;
+        }
+        if (fragment.p < 1 && (pendingFactor || hasProduct)) fragment = { s: `(${fragment.s})`, p: 4 };
+        if (fragment.p < 3 && parts[parts.length - 1] === "/") fragment = { s: `(${fragment.s})`, p: 4 };
+        parts.push(fragment.s);
+        factors += 1;
+        lastFragment = fragment;
+        pendingFactor = true;
+      }
+      if (!parts.length || ["+", "-", "*", "/"].includes(parts[parts.length - 1])) throw new Error(INCOMPLETE_INPUT);
+      let precedence;
+      if (hasSum) precedence = 0;
+      else if (hasProduct) precedence = 1;
+      else if (leadingSign) precedence = 2;
+      else precedence = factors === 1 ? lastFragment.p : 1;
+      return { s: parts.join(""), p: precedence };
+    }
+
+    function parseGroup() {
+      expectSym("{");
+      if (isSym(peek(), "}")) throw new Error(INCOMPLETE_INPUT);
+      const inner = parseSequence((token) => isSym(token, "}"));
+      expectSym("}");
+      return inner;
+    }
+
+    function parseArgument() {
+      if (isSym(peek(), "{")) return parseGroup();
+      if (!peek()) throw new Error(INCOMPLETE_INPUT);
+      return parseAtom();
+    }
+
+    function parsePostfix(base) {
+      let fragment = base;
+      while (isSym(peek(), "^")) {
+        position += 1;
+        const exponent = parseArgument();
+        fragment = { s: `${wrap(fragment, 4)}^${wrap(exponent, 2)}`, p: 3 };
+      }
+      if (isSym(peek(), "_") || isSym(peek(), "'")) {
+        throw new Error("Els subíndexs i les primes no formen part d'una funció d'una variable.");
+      }
+      return fragment;
+    }
+
+    function parseFunctionArgument() {
+      const token = peek();
+      if (!token) throw new Error(INCOMPLETE_INPUT);
+      if (isSym(token, "(") || isSym(token, "[")) {
+        const close = token.value === "(" ? ")" : "]";
+        position += 1;
+        if (isSym(peek(), close)) throw new Error(INCOMPLETE_INPUT);
+        const inner = parseSequence((current) => isSym(current, close));
+        expectSym(close);
+        return inner.s;
+      }
+      if (isSym(token, "{")) return parseGroup().s;
+      return parsePostfix(parseAtom()).s;
+    }
+
+    function applyFunction(name) {
+      let power = null;
+      let base = null;
+      if (name === "log" && isSym(peek(), "_")) {
+        position += 1;
+        base = parseArgument().s;
+      }
+      if (isSym(peek(), "^")) {
+        position += 1;
+        power = parseArgument();
+      }
+      const argument = parseFunctionArgument();
+      let call;
+      if (name === "ln") call = `log(${argument})`;
+      else if (name === "log") call = `log(${argument},${base || 10})`;
+      else if (name === "exp") call = `exp(${argument})`;
+      else if (name === "abs") call = `abs(${argument})`;
+      else if (name === "sqrt") call = `sqrt(${argument})`;
+      else throw new Error(`La funció «${name}» queda fora de l'abast de l'eina.`);
+      return power ? { s: `${call}^${wrap(power, 2)}`, p: 3 } : { s: call, p: 4 };
+    }
+
+    function parseAtom() {
+      const token = peek();
+      if (!token) throw new Error(INCOMPLETE_INPUT);
+      if (token.type === "num") {
+        position += 1;
+        return { s: token.value, p: 4 };
+      }
+      if (token.type === "letter") {
+        position += 1;
+        return { s: token.value, p: 4 };
+      }
+      if (token.type === "bar") {
+        position += 1;
+        if (peek() && peek().type === "bar") throw new Error(INCOMPLETE_INPUT);
+        const inner = parseSequence((current) => current.type === "bar");
+        if (!peek()) throw new Error(INCOMPLETE_INPUT);
+        position += 1;
+        return { s: `abs(${inner.s})`, p: 4 };
+      }
+      if (isSym(token, "(") || isSym(token, "[")) {
+        const close = token.value === "(" ? ")" : "]";
+        position += 1;
+        if (isSym(peek(), close)) throw new Error(INCOMPLETE_INPUT);
+        const inner = parseSequence((current) => isSym(current, close));
+        expectSym(close);
+        return { s: `(${inner.s})`, p: 4 };
+      }
+      if (isSym(token, "{")) {
+        const inner = parseGroup();
+        return inner.p >= 3 ? inner : { s: `(${inner.s})`, p: 4 };
+      }
+      if (token.type === "cmd") {
+        position += 1;
+        const name = token.value;
+        if (name === "pi") return { s: "pi", p: 4 };
+        if (name === "exponentialE") return { s: "e", p: 4 };
+        if (name === "placeholder") throw new Error(INCOMPLETE_INPUT);
+        if (["frac", "dfrac", "tfrac", "cfrac"].includes(name)) {
+          const numerator = parseArgument();
+          const denominator = parseArgument();
+          return { s: `${wrap(numerator, 1)}/${wrap(denominator, 3)}`, p: 1 };
+        }
+        if (name === "sqrt") {
+          if (isSym(peek(), "[")) {
+            position += 1;
+            if (isSym(peek(), "]")) throw new Error(INCOMPLETE_INPUT);
+            const rootIndex = parseSequence((current) => isSym(current, "]"));
+            expectSym("]");
+            const radicand = parseArgument();
+            return rootIndex.s === "2"
+              ? { s: `sqrt(${radicand.s})`, p: 4 }
+              : { s: `root(${rootIndex.s},${radicand.s})`, p: 4 };
+          }
+          return { s: `sqrt(${parseArgument().s})`, p: 4 };
+        }
+        if (["ln", "log", "exp"].includes(name)) return applyFunction(name);
+        if (name === "lg") return applyFunction("log");
+        if (["mathrm", "operatorname", "text", "mathit", "textrm", "mathbf"].includes(name)) {
+          const word = readName().trim();
+          if (word === "e") return { s: "e", p: 4 };
+          if (["ln", "log", "exp", "abs", "sqrt"].includes(word)) return applyFunction(word);
+          throw new Error(`No es pot interpretar «${word}».`);
+        }
+        throw new Error(`No es pot interpretar l'ordre «\\${name}».`);
+      }
+      throw new Error(`No es pot interpretar el símbol «${token.value}».`);
+    }
+
+    const result = parseSequence(() => false);
+    if (position < tokens.length) throw new Error("Revisa els parèntesis: n'hi ha algun sense parella.");
+    return result.s;
+  }
+
+  // Traducció inversa per mostrar al camp matemàtic els exemples i les expressions escrites com a text.
+  function expressionToLatex(value) {
+    if (!String(value || "").trim()) return "";
+    try {
+      return expressionPreviewTex(value, { parameters: true })
+        // Treu les claus de {x}^{2}, però deixa un espai si davant hi ha una ordre: \cdot e^{x}, no \cdote^{x}.
+        .replace(/(\\[A-Za-z]+)?\{\s*([A-Za-z0-9]+)\s*\}(?=\^)/g, (_match, command, base) => (command ? `${command} ${base}` : base))
+        .replace(/\{\s+/g, "{")
+        .replace(/\s+/g, " ");
+    } catch (_error) {
+      return "";
+    }
+  }
+
+  // Plantilles comunes del teclat virtual i del teclat físic. #0 és la selecció (o una casella buida)
+  // i #? una casella: així una funció es pot posar dins d'una altra.
+  const MATH_TEMPLATES = {
+    paren: "\\left(#0\\right)",
+    abs: "\\left|#0\\right|",
+    sqrt: "\\sqrt{#0}",
+    root: "\\sqrt[#?]{#0}",
+    ln: "\\ln\\left(#0\\right)",
+    log: "\\log_{#?}\\left(#0\\right)",
+    exp: "e^{#?}",
+  };
+
+  // Teclat de calculadora científica compartit per tots els camps matemàtics de la pàgina.
+  let mathKeyboardConfigured = false;
+
+  function configureMathKeyboard() {
+    if (mathKeyboardConfigured) return;
+    mathKeyboardConfigured = true;
+    const Field = window.customElements.get("math-field");
+    try {
+      Field.decimalSeparator = ",";
+      Field.soundsDirectory = null;
+    } catch (_error) {
+      // Les opcions globals són opcionals.
+    }
+    const keyboard = window.mathVirtualKeyboard;
+    if (!keyboard) return;
+    const key = (latex, tooltip, extra) => ({ latex, tooltip, ...(extra || {}) });
+    keyboard.layouts = [{
+      label: "f(x)",
+      tooltip: "Funcions",
+      // Quatre files de nou tecles: x i e, el bloc numèric, les quatre operacions en una columna,
+      // les funcions i la navegació. Cada funció deixa una casella on se'n pot niar una altra.
+      rows: [
+        [
+          key("x", "Variable x"), "7", "8", "9",
+          key("\\frac{a}{b}", "Fracció", { insert: "\\frac{#@}{#?}" }),
+          key("(", "Parèntesis", { insert: MATH_TEMPLATES.paren }), key(")", "Tanca parèntesi"),
+          // Després del quadrat, el cursor surt de l'exponent per continuar escrivint.
+          key("a^{2}", "Al quadrat", { command: ["insert", "#@^{2}", { selectionMode: "after" }] }),
+          "[backspace]",
+        ],
+        [
+          key("e", "Nombre e"), "4", "5", "6",
+          key("\\cdot", "Multiplica"),
+          // A les tecles de funció es mostra una forma curta (`latex`) i s'insereix la plantilla (`insert`).
+          key("a^{b}", "Potència: base i exponent", { insert: "#@^{#?}" }),
+          key("e^{x}", "Exponencial de base e", { insert: MATH_TEMPLATES.exp }),
+          key("\\sqrt{x}", "Arrel quadrada", { insert: MATH_TEMPLATES.sqrt }),
+          key("\\sqrt[n]{x}", "Arrel d'índex n", { insert: MATH_TEMPLATES.root }),
+        ],
+        [
+          "[left]", "1", "2", "3",
+          key("-", "Resta"),
+          key("|x|", "Valor absolut", { insert: MATH_TEMPLATES.abs }),
+          key("\\ln", "Logaritme neperià", { insert: MATH_TEMPLATES.ln }),
+          key("\\log_{b}", "Logaritme en base b", { insert: MATH_TEMPLATES.log }),
+          "[right]",
+        ],
+        [
+          "[hide-keyboard]", "0", { label: ",", insert: "{,}", tooltip: "Coma decimal" }, "[separator]",
+          key("+", "Suma"),
+          "[separator]", "[separator]", "[separator]",
+          "[return]",
+        ],
+      ],
+    }];
+  }
+
+  // Substitueix un camp de text per un camp matemàtic. El camp de text queda amagat i sincronitzat,
+  // de manera que la resta del codi el continua llegint i modificant igual que abans.
+  function enhanceMathInput(input, options) {
+    const settings = options || {};
+    if (!input || input.dataset.mathField === "true") return null;
+    if (!window.customElements || !window.customElements.get("math-field")) return null;
+    configureMathKeyboard();
+    let field;
+    try {
+      const Field = window.customElements.get("math-field");
+      field = new Field();
+    } catch (_error) {
+      return null;
+    }
+    field.className = "fa-math-field";
+    field.setAttribute("aria-label", settings.label || "Funció");
+    // MathLive reinicia les opcions en afegir el camp a la pàgina: cal configurar-lo després.
+    input.insertAdjacentElement("afterend", field);
+    try {
+      field.mathVirtualKeyboardPolicy = "auto";
+      field.smartFence = true;
+      // Les mateixes plantilles que el teclat virtual: en escriure el nom, apareixen les caselles.
+      field.inlineShortcuts = {
+        ...(field.inlineShortcuts || {}),
+        sqrt: MATH_TEMPLATES.sqrt.replace("#0", "#?"),
+        root: MATH_TEMPLATES.root.replace("#0", "#?"),
+        nroot: MATH_TEMPLATES.root.replace("#0", "#?"),
+        cbrt: "\\sqrt[3]{#?}",
+        abs: MATH_TEMPLATES.abs.replace("#0", "#?"),
+        ln: MATH_TEMPLATES.ln.replace("#0", "#?"),
+        log: MATH_TEMPLATES.log.replace("#0", "#?"),
+        exp: MATH_TEMPLATES.exp,
+      };
+      field.menuItems = [];
+    } catch (_error) {
+      // Algunes opcions poden no existir en versions futures de MathLive.
+    }
+    input.hidden = true;
+    input.dataset.mathField = "true";
+    const descriptor = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+    let syncing = false;
+    const writeInput = (value) => {
+      syncing = true;
+      descriptor.set.call(input, value);
+      syncing = false;
+    };
+    Object.defineProperty(input, "value", {
+      configurable: true,
+      get() { return descriptor.get.call(input); },
+      set(value) {
+        descriptor.set.call(input, value);
+        if (syncing) return;
+        delete input.dataset.mathError;
+        field.setValue(expressionToLatex(value), { silenceNotifications: true });
+      },
+    });
+    field.setValue(expressionToLatex(descriptor.get.call(input)), { silenceNotifications: true });
+    field.addEventListener("input", function () {
+      const latex = field.getValue("latex");
+      try {
+        writeInput(latexToExpression(latex));
+        delete input.dataset.mathError;
+      } catch (error) {
+        writeInput(latex);
+        input.dataset.mathError = error.message;
+      }
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    // En obrir un parèntesi o un valor absolut amb el teclat físic, es posa també el de tancar,
+    // amb una casella al mig, igual que al teclat virtual. Cal capturar la tecla abans que MathLive.
+    field.addEventListener("keydown", function (event) {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      const template = event.key === "(" ? MATH_TEMPLATES.paren : (event.key === "|" ? MATH_TEMPLATES.abs : null);
+      if (!template) return;
+      event.preventDefault();
+      event.stopPropagation();
+      field.executeCommand(["insert", template, { selectionMode: "placeholder" }]);
+    }, true);
+    field.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" && typeof settings.onEnter === "function") {
+        event.preventDefault();
+        settings.onEnter();
+      }
+    });
+    if (settings.labelElement) {
+      settings.labelElement.addEventListener("click", function (event) {
+        event.preventDefault();
+        field.focus();
+      });
+    }
+    return field;
+  }
+
+  function assertMathInput(input, prefix) {
+    if (input && input.dataset.mathError) throw new Error(`${prefix || ""}${input.dataset.mathError}`);
+  }
+
+  function inputPreviewTex(input, options) {
+    assertMathInput(input);
+    return expressionPreviewTex(input.value, options);
+  }
+
   function initTool(root) {
     if (!root || root.dataset.initialized === "true") return;
     root.dataset.initialized = "true";
@@ -4251,11 +5632,39 @@
 
     tabs.forEach((tab) => tab.addEventListener("click", () => setMode(tab.dataset.mode)));
 
+    const standardInput = root.querySelector("#fa-expression");
+    const absoluteInput = root.querySelector("#fa-absolute-expression");
+    const pieceInputs = ["#fa-piece-1", "#fa-piece-2", "#fa-piece-3"].map((selector) => root.querySelector(selector));
+    const labelFor = (input) => root.querySelector(`label[for="${input.id}"]`);
+    const mathFields = [standardInput, absoluteInput, ...pieceInputs].map((input, index) => enhanceMathInput(input, {
+      label: index === 0 || index === 1 ? "Funció f(x)" : `Tram ${index - 1} de la funció`,
+      labelElement: labelFor(input),
+      onEnter: () => analyze(),
+    }));
+    const hasMathFields = mathFields.some(Boolean);
+    root.querySelectorAll("[data-math-field-help]").forEach((help) => { help.hidden = !hasMathFields; });
+    if (hasMathFields) root.querySelectorAll("#fa-syntax-help").forEach((help) => { help.hidden = true; });
+    const updateStandardPreview = bindLivePreview(
+      root.querySelector("#fa-panel-standard .fa-input-row"),
+      [standardInput],
+      () => { const tex = inputPreviewTex(standardInput); return tex && `f(x)=${tex}`; },
+      { noteOnly: Boolean(mathFields[0]) },
+    );
+    const updateAbsolutePreview = bindLivePreview(
+      root.querySelector("#fa-panel-absolute .fa-input-row"),
+      [absoluteInput],
+      () => { const tex = inputPreviewTex(absoluteInput); return tex && `f(x)=${tex}`; },
+      { noteOnly: Boolean(mathFields[1]) },
+    );
+    let updatePiecewisePreview = function () {};
+
     root.querySelectorAll("[data-example]").forEach((button) => button.addEventListener("click", () => {
-      root.querySelector("#fa-expression").value = button.dataset.example;
+      standardInput.value = button.dataset.example;
+      updateStandardPreview();
     }));
     root.querySelectorAll("[data-absolute-example]").forEach((button) => button.addEventListener("click", () => {
-      root.querySelector("#fa-absolute-expression").value = button.dataset.absoluteExample;
+      absoluteInput.value = button.dataset.absoluteExample;
+      updateAbsolutePreview();
     }));
 
     const pieceExamples = {
@@ -4284,6 +5693,7 @@
         root.querySelector("#fa-break-2").value = example.break2;
         root.querySelector("#fa-owner-2").value = example.owner2;
       }
+      updatePiecewisePreview();
     }));
 
     function readPiecewiseConfig() {
@@ -4297,6 +5707,16 @@
         owner2: root.querySelector("#fa-owner-2").value,
       };
     }
+
+    updatePiecewisePreview = bindLivePreview(
+      root.querySelector(".fa-piece-grid"),
+      Array.from(root.querySelectorAll("#fa-panel-piecewise input, #fa-panel-piecewise select")),
+      () => {
+        const config = readPiecewiseConfig();
+        pieceInputs.slice(0, config.count).forEach((input, index) => assertMathInput(input, `Tram ${index + 1}: `));
+        return `f(x)=${piecewisePreviewTex(config)}`;
+      },
+    );
 
     function redraw() {
       if (!currentAnalysis) return;
@@ -4517,9 +5937,17 @@
       window.setTimeout(function () {
         try {
           let model;
-          if (activeMode === "standard") model = makeStandardModel(root.querySelector("#fa-expression").value);
-          else if (activeMode === "piecewise") model = makePiecewiseModel(readPiecewiseConfig());
-          else model = makeAbsoluteModel(root.querySelector("#fa-absolute-expression").value);
+          if (activeMode === "standard") {
+            assertMathInput(standardInput);
+            model = makeStandardModel(standardInput.value);
+          } else if (activeMode === "piecewise") {
+            const config = readPiecewiseConfig();
+            pieceInputs.slice(0, config.count).forEach((input, index) => assertMathInput(input, `Tram ${index + 1}: `));
+            model = makePiecewiseModel(config);
+          } else {
+            assertMathInput(absoluteInput);
+            model = makeAbsoluteModel(absoluteInput.value);
+          }
           currentAnalysis = createAnalysis(model);
           graphView = { ...initialGraphXWindow(currentAnalysis), yMin: null, yMax: null };
           root.querySelector("#fa-result-title").innerHTML = `Estudi de ${formula(`f(x)=${model.sourceTex}`, false)}`;
@@ -4586,6 +6014,8 @@
       root.querySelector('input[name="fa-piece-count"][value="2"]').checked = true;
       updatePieceCount(2);
       root.querySelector("[data-piece-example='exercise-a']").click();
+      updateStandardPreview();
+      updateAbsolutePreview();
       graphView = { xMin: -10, xMax: 10, yMin: null, yMax: null };
       graphDrag = null;
       graphTouches.clear();
@@ -4625,6 +6055,13 @@
     makePiecewiseModel,
     makeAbsoluteModel,
     createAnalysis,
+    expressionPreviewTex,
+    bindLivePreview,
+    latexToExpression,
+    expressionToLatex,
+    enhanceMathInput,
+    assertMathInput,
+    inputPreviewTex,
   };
   window.FunctionAnalyzer = publicApi;
   initTool(document.getElementById("function-analyzer"));
