@@ -1,6 +1,6 @@
 # Exercicis de càlcul {.pdf-exercise-collection}
 
-<p class="download-pdf"><a href="../assets/exercicis/recull_enunciats_calcul.pdf?v=12" target="_blank" rel="noopener">Descarrega el recull d'enunciats en PDF</a></p>
+<p class="download-pdf"><a href="../assets/exercicis/recull_enunciats_calcul.pdf?v=13" target="_blank" rel="noopener">Descarrega el recull d'enunciats en PDF</a></p>
 
 ---
 

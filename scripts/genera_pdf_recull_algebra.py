@@ -3,7 +3,7 @@
 Font: docs/algebra-lineal/per-practicar/exercicis_algebra.md, la pàgina de pràctica amb enunciats i
 solucions desplegables. L'script en fa una còpia només amb els enunciats
 (sources/generated/recull-enunciats-algebra.md): treu les solucions (`??? example`), el requadre que
-remet a una eina del web i els recursos finals, i fa començar els problemes PAU en una pàgina nova.
+remet a una eina del web i els blocs finals (prompts d'IA i recursos), i fa començar els problemes PAU en una pàgina nova.
 
 Després segueix el mateix procediment que el recull de càlcul: crea una pàgina temporal al costat de la
 pàgina de pràctica, compila el web, la imprimeix amb Edge i la munta amb scripts/munta_recull_pdf.py
@@ -80,6 +80,10 @@ EDICIONS = {
 }
 
 
+# Blocs del final de la pàgina que no van al recull: a partir del primer, es deixa de copiar.
+BLOCS_FINALS = ('!!! tip "Genera exercicis nous amb una IA"', '!!! note "Recursos per continuar practicant"')
+
+
 def pagina_recull(text: str | None = None) -> str:
     """El Markdown del recull: els enunciats de la pàgina de pràctica, sense solucions."""
     text = FONT.read_text(encoding="utf-8") if text is None else text
@@ -91,7 +95,7 @@ def pagina_recull(text: str | None = None) -> str:
         if linia.startswith("??? ") or linia.startswith('!!! tip "Comprova-ho"'):
             saltant = True
             continue
-        if linia.startswith('!!! note "Recursos per continuar practicant"'):
+        if linia.startswith(BLOCS_FINALS):
             break
         if saltant:
             if linia.startswith("    ") or not linia.strip():

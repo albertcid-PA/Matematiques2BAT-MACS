@@ -4,7 +4,7 @@ En aquesta pàgina tens els enunciats del bloc d'àlgebra lineal i els problemes
 
 <div class="practice-actions" markdown="1">
 
-[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_algebra.pdf?v=1){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_algebra_lletra_gran.pdf?v=1){ target="_blank" rel="noopener" }
+[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_algebra.pdf?v=2){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_algebra_lletra_gran.pdf?v=2){ target="_blank" rel="noopener" }
 
 </div>
 
@@ -6541,21 +6541,6 @@ $$
 
 ---
 
-!!! note "Recursos per continuar practicant"
-
-    **PAU de Catalunya**
-
-    - [Examenselectivitat — Matemàtiques CC.SS.](https://examenselectivitat.cat/selectivitat/Matem%C3%A0tiques%20CC.SS./): problemes classificats per temes.
-    - [Selecat](https://www.selecat.cat/): exàmens classificats per anys i convocatòries.
-    - [Canal Universitats](https://universitats.gencat.cat/ca/pau/models-examen-anys-anteriors/matematiques-aplicades-cc/): models d'examen i criteris de correcció oficials.
-
-    **Proves d'altres comunitats**
-
-    - [Toomates](https://www.toomates.net/): recopilatoris de proves PAU de diferents comunitats.
-    - [Exámenes de PAU](https://www.examenesdepau.com/): cercador de proves per comunitat, assignatura, any i convocatòria.
-
-    Les proves d'altres comunitats són útils per practicar, però els continguts, l'estructura i els criteris de correcció poden diferir dels de les PAU de Catalunya.
-
 !!! tip "Genera exercicis nous amb una IA"
 
     Tria què vols practicar, obre el desplegable i copia les instruccions amb el botó de la dreta. Enganxa-les a l'assistent d'IA que facis servir (ChatGPT, Gemini, Copilot, Claude...): et proposarà exercicis nous a partir dels apunts del web i et guiarà pas a pas, sense donar-te la solució de seguida.
@@ -6609,3 +6594,18 @@ $$
         ```
 
     La IA es pot equivocar. Comprova els resultats amb les eines del [Laboratori de mates](../eines/index.md) i, si tens dubtes, pregunta-ho a classe.
+
+!!! note "Recursos per continuar practicant"
+
+    **PAU de Catalunya**
+
+    - [Examenselectivitat — Matemàtiques CC.SS.](https://examenselectivitat.cat/selectivitat/Matem%C3%A0tiques%20CC.SS./): problemes classificats per temes.
+    - [Selecat](https://www.selecat.cat/): exàmens classificats per anys i convocatòries.
+    - [Canal Universitats](https://universitats.gencat.cat/ca/pau/models-examen-anys-anteriors/matematiques-aplicades-cc/): models d'examen i criteris de correcció oficials.
+
+    **Proves d'altres comunitats**
+
+    - [Toomates](https://www.toomates.net/): recopilatoris de proves PAU de diferents comunitats.
+    - [Exámenes de PAU](https://www.examenesdepau.com/): cercador de proves per comunitat, assignatura, any i convocatòria.
+
+    Les proves d'altres comunitats són útils per practicar, però els continguts, l'estructura i els criteris de correcció poden diferir dels de les PAU de Catalunya.
