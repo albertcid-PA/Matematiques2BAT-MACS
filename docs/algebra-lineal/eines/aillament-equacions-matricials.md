@@ -5,7 +5,7 @@
 
     La resolució és **simbòlica**: les lletres majúscules representen matrius i no cal introduir-ne els elements.
 
-<div id="matrix-equation-isolator" class="fa-tool mc-tool me-tool" data-tool-url="../../../javascripts/matrix-equation-isolator.js?v=2">
+<div id="matrix-equation-isolator" class="fa-tool mc-tool me-tool" data-tool-url="../../../javascripts/matrix-equation-isolator.js?v=3">
   <noscript>
     <p class="fa-message fa-message--error">Cal activar el JavaScript del navegador per utilitzar aquesta eina.</p>
   </noscript>
@@ -24,6 +24,7 @@
       <button type="button" data-me-example="combined">$AX-X+B=-C+D$</button>
       <button type="button" data-me-example="parentheses">$A(X+B)=C$</button>
       <button type="button" data-me-example="bothMembers">$AX+B=CX+D$</button>
+      <button type="button" data-me-example="scalar">$kX-X+B=-3C+D$</button>
     </div>
 
     <div class="fa-actions">

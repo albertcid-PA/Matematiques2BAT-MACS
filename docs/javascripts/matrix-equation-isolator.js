@@ -9,6 +9,7 @@
     combined: "AX-X+B=-C+D",
     parentheses: "A(X+B)=C",
     bothMembers: "AX+B=CX+D",
+    scalar: "kX-X+B=-3C+D",
   };
 
   function theoryError(message, theory) {
@@ -21,17 +22,50 @@
     return String(source).trim().replace(/\s+/g, "").replace(/[·⋅*]/g, "").replace(/−/g, "-");
   }
 
-  function atomTex(value) {
-    if (/^\d+(?:[.,]\d+)?\/\d+(?:[.,]\d+)?$/.test(value)) {
-      const [numerator, denominator] = value.split("/");
-      return `\\frac{${numerator.replace(",", "{,}")}}{${denominator.replace(",", "{,}")}}`;
-    }
-    return value.replace(",", "{,}");
+  // Nombres racionals per als coeficients numèrics.
+  function gcd(a, b) {
+    let x = Math.abs(a);
+    let y = Math.abs(b);
+    while (y) [x, y] = [y, x % y];
+    return x || 1;
+  }
+
+  function rational(numerator, denominator = 1) {
+    if (denominator === 0) throw new Error("No es pot dividir per zero.");
+    const sign = denominator < 0 ? -1 : 1;
+    const divisor = gcd(numerator, denominator);
+    return { n: (sign * numerator) / divisor, d: Math.abs(denominator) / divisor };
+  }
+
+  const ONE = rational(1);
+
+  function rMul(a, b) { return rational(a.n * b.n, a.d * b.d); }
+  function rAdd(a, b) { return rational(a.n * b.d + b.n * a.d, a.d * b.d); }
+  function rInv(a) { return rational(a.d, a.n); }
+  function rNeg(a) { return rational(-a.n, a.d); }
+  function rIsOne(a) { return a.n === 1 && a.d === 1; }
+
+  function parseDecimal(text) {
+    const [integer, fraction = ""] = text.split(/[.,]/);
+    return rational(Number(integer + fraction), 10 ** fraction.length);
+  }
+
+  function parseNumber(text) {
+    const [numerator, denominator] = text.split("/");
+    const value = parseDecimal(numerator);
+    return denominator === undefined ? value : rMul(value, rInv(parseDecimal(denominator)));
+  }
+
+  function rationalTex(value) {
+    const sign = value.n < 0 ? "-" : "";
+    const magnitude = Math.abs(value.n);
+    return value.d === 1 ? `${sign}${magnitude}` : `${sign}\\frac{${magnitude}}{${value.d}}`;
   }
 
   function rawTex(source) {
     return source
       .replace(/(\d+(?:[.,]\d+)?)\/(\d+(?:[.,]\d+)?)/g, (_, numerator, denominator) => `\\frac{${numerator.replace(",", "{,}")}}{${denominator.replace(",", "{,}")}}`)
+      .replace(/(\d),(\d)/g, "$1{,}$2")
       .replace(/\^-1/g, "^{-1}")
       .replace(/\(/g, "\\left(")
       .replace(/\)/g, "\\right)");
@@ -52,14 +86,19 @@
         index += 3;
         continue;
       }
-      if (/[A-Za-z]/.test(character)) {
-        tokens.push({ type: "atom", value: character });
+      if (/[A-Z]/.test(character)) {
+        tokens.push({ type: "atom", kind: "matrix", value: character });
+        index += 1;
+        continue;
+      }
+      if (/[a-z]/.test(character)) {
+        tokens.push({ type: "atom", kind: "scalar", value: character });
         index += 1;
         continue;
       }
       if (/\d/.test(character)) {
         const match = source.slice(index).match(/^\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?/);
-        tokens.push({ type: "atom", value: match[0] });
+        tokens.push({ type: "atom", kind: "number", value: match[0] });
         index += match[0].length;
         continue;
       }
@@ -68,32 +107,101 @@
     return tokens;
   }
 
-  function normalizeFactors(factors) {
-    if (factors.length <= 1) return factors;
-    const withoutIdentities = factors.filter((factor) => factor.key !== "I" && factor.key !== "1");
-    return withoutIdentities.length ? withoutIdentities : [factors[0]];
+  // Cada terme és coeficient numèric · escalars (minúscules) · producte ordenat de matrius.
+  // Els escalars commuten amb tot; les matrius conserven l'ordre.
+  function compareKeys(a, b) {
+    if (a.key === b.key) return 0;
+    return a.key < b.key ? -1 : 1;
+  }
+
+  function makeTerm(coef, scalars, matrices) {
+    const remaining = scalars.slice();
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (let i = 0; i < remaining.length && !changed; i += 1) {
+        const j = remaining.findIndex((other) => other.inverseOf && other.inverseOf.key === remaining[i].key);
+        if (j !== -1) {
+          remaining.splice(Math.max(i, j), 1);
+          remaining.splice(Math.min(i, j), 1);
+          changed = true;
+        }
+      }
+    }
+    return {
+      coef,
+      scalars: remaining.sort(compareKeys),
+      matrices: matrices.filter((factor) => factor.key !== "I"),
+    };
+  }
+
+  function matrixFactor(letter) {
+    return {
+      key: letter,
+      tex: letter,
+      containsX: letter === "X",
+      simpleMatrix: /^[A-WYZ]$/.test(letter),
+      inverseBaseTex: "",
+    };
+  }
+
+  function invertScalar(scalar) {
+    if (scalar.inverseOf) return scalar.inverseOf;
+    return { key: `inv(${scalar.key})`, tex: `${scalar.tex}^{-1}`, inverseOf: scalar };
+  }
+
+  function invertMatrix(factor) {
+    if (factor.inverseOf) return factor.inverseOf;
+    const baseTex = factor.simpleMatrix ? factor.tex : `\\left(${factor.tex}\\right)`;
+    return {
+      key: `inv(${factor.key})`,
+      tex: `${baseTex}^{-1}`,
+      containsX: false,
+      simpleMatrix: false,
+      inverseBaseTex: baseTex,
+      inverseOf: factor,
+    };
+  }
+
+  function scalarsKey(term) {
+    return term.scalars.map((scalar) => scalar.key).join("·");
+  }
+
+  function scalarsTex(term) {
+    return term.scalars.map((scalar) => scalar.tex).join("");
+  }
+
+  function matricesKey(factors) {
+    return factors.length ? factors.map((factor) => factor.key).join("·") : "I";
+  }
+
+  function matricesTex(factors) {
+    return factors.map((factor) => factor.tex).join("");
+  }
+
+  function termKey(term) {
+    return `${scalarsKey(term)}|${matricesKey(term.matrices)}`;
+  }
+
+  function matrixTermBody(term) {
+    const matrices = matricesTex(term.matrices);
+    return `${scalarsTex(term)}${matrices || "I"}`;
   }
 
   function multiplyPolynomials(left, right) {
     const result = [];
     left.forEach((leftTerm) => right.forEach((rightTerm) => {
-      result.push({ sign: leftTerm.sign * rightTerm.sign, factors: normalizeFactors(leftTerm.factors.concat(rightTerm.factors)) });
+      result.push(makeTerm(
+        rMul(leftTerm.coef, rightTerm.coef),
+        leftTerm.scalars.concat(rightTerm.scalars),
+        leftTerm.matrices.concat(rightTerm.matrices),
+      ));
     }));
     return result;
   }
 
   function negatePolynomial(polynomial) {
-    return polynomial.map((term) => ({ ...term, sign: -term.sign }));
-  }
-
-  function factorSequenceKey(factors) {
-    const normalized = normalizeFactors(factors);
-    return normalized.length ? normalized.map((factor) => factor.key).join("·") : "I";
-  }
-
-  function factorSequenceTex(factors) {
-    const normalized = normalizeFactors(factors);
-    return normalized.length ? normalized.map((factor) => factor.tex).join("") : "I";
+    return polynomial.map((term) => ({ ...term, coef: rNeg(term.coef) }));
   }
 
   function simplifyTerms(terms, keyFunction) {
@@ -103,20 +211,21 @@
       const key = keyFunction(term);
       if (!positions.has(key)) {
         positions.set(key, entries.length);
-        entries.push({ key, coefficient: 0, term });
+        entries.push({ key, coefficient: rational(0), term });
       }
-      entries[positions.get(key)].coefficient += term.sign;
+      const entry = entries[positions.get(key)];
+      entry.coefficient = rAdd(entry.coefficient, term.coef);
     });
-    return entries.filter((entry) => entry.coefficient !== 0);
+    return entries.filter((entry) => entry.coefficient.n !== 0);
   }
 
   function signedSumTex(entries, formatter) {
     if (!entries.length) return "0";
     return entries.map((entry, index) => {
-      const negative = entry.coefficient < 0;
-      const magnitude = Math.abs(entry.coefficient);
+      const negative = entry.coefficient.n < 0;
+      const magnitude = rational(Math.abs(entry.coefficient.n), entry.coefficient.d);
       const body = formatter(entry.term);
-      const coefficient = magnitude === 1 ? "" : String(magnitude);
+      const coefficient = rIsOne(magnitude) && body ? "" : rationalTex(magnitude);
       const value = `${coefficient}${body}`;
       if (index === 0) return negative ? `-${value}` : value;
       return negative ? `-${value}` : `+${value}`;
@@ -124,20 +233,20 @@
   }
 
   function polynomialEntries(polynomial) {
-    return simplifyTerms(polynomial, (term) => factorSequenceKey(term.factors));
+    return simplifyTerms(polynomial, termKey);
   }
 
   function polynomialTex(polynomial) {
-    return signedSumTex(polynomialEntries(polynomial), (term) => factorSequenceTex(term.factors));
+    return signedSumTex(polynomialEntries(polynomial), matrixTermBody);
   }
 
   function polynomialContainsX(polynomial) {
-    return polynomial.some((term) => term.factors.some((factor) => factor.containsX));
+    return polynomial.some((term) => term.matrices.some((factor) => factor.containsX));
   }
 
   function polynomialKey(polynomial) {
     return polynomialEntries(polynomial)
-      .map((entry) => `${entry.coefficient}:${entry.key}`)
+      .map((entry) => `${rationalTex(entry.coefficient)}:${entry.key}`)
       .sort()
       .join("|");
   }
@@ -159,21 +268,30 @@
         );
       }
       const entries = polynomialEntries(polynomial);
+      if (!entries.length) throw new Error("No es pot invertir una expressió nul·la.");
+      const single = entries.length === 1 ? entries[0] : null;
+      const scalarOnly = entries.every((entry) => !entry.term.matrices.length);
+
+      if (single && single.term.matrices.length <= 1) {
+        return [makeTerm(
+          rInv(single.coefficient),
+          single.term.scalars.map(invertScalar),
+          single.term.matrices.map(invertMatrix),
+        )];
+      }
+      if (scalarOnly) {
+        const innerTex = signedSumTex(entries, scalarsTex);
+        const base = { key: `(${polynomialKey(polynomial)})`, tex: `\\left(${innerTex}\\right)` };
+        return [makeTerm(ONE, [invertScalar(base)], [])];
+      }
       const innerTex = polynomialTex(polynomial);
-      const simpleAtom = entries.length === 1
-        && entries[0].coefficient === 1
-        && entries[0].term.factors.length === 1;
-      const baseTex = simpleAtom ? innerTex : `\\left(${innerTex}\\right)`;
-      return [{
-        sign: 1,
-        factors: [{
-          key: `inv(${polynomialKey(polynomial)})`,
-          tex: `${baseTex}^{-1}`,
-          containsX: false,
-          simpleMatrix: false,
-          inverseBaseTex: baseTex,
-        }],
-      }];
+      return [makeTerm(ONE, [], [{
+        key: `inv(${polynomialKey(polynomial)})`,
+        tex: `\\left(${innerTex}\\right)^{-1}`,
+        containsX: false,
+        simpleMatrix: false,
+        inverseBaseTex: `\\left(${innerTex}\\right)`,
+      }])];
     }
 
     function parseFactor() {
@@ -182,15 +300,9 @@
       let polynomial;
       if (token.type === "atom") {
         position += 1;
-        polynomial = [{
-          sign: 1,
-          factors: [{
-            key: token.value,
-            tex: atomTex(token.value),
-            containsX: token.value === "X",
-            simpleMatrix: /^[A-WYZ]$/.test(token.value),
-          }],
-        }];
+        if (token.kind === "number") polynomial = [makeTerm(parseNumber(token.value), [], [])];
+        else if (token.kind === "scalar") polynomial = [makeTerm(ONE, [{ key: token.value, tex: token.value }], [])];
+        else polynomial = [makeTerm(ONE, [], [matrixFactor(token.value)])];
       } else if (token.type === "(") {
         position += 1;
         polynomial = parseSum();
@@ -242,33 +354,23 @@
   }
 
   function sequenceFactor(factors) {
-    const normalized = normalizeFactors(factors);
-    const identity = normalized.length === 0
-      || (normalized.length === 1 && (normalized[0].key === "I" || normalized[0].key === "1"));
+    const identity = factors.length === 0;
     return {
-      key: identity ? "I" : factorSequenceKey(normalized),
-      tex: identity ? "I" : factorSequenceTex(normalized),
+      key: matricesKey(factors),
+      tex: identity ? "I" : matricesTex(factors),
       identity,
-      simple: !identity && normalized.length === 1 && normalized[0].simpleMatrix,
-      inverseBaseTex: !identity && normalized.length === 1 ? normalized[0].inverseBaseTex : "",
+      simple: factors.length === 1,
+      inverseBaseTex: factors.length === 1 ? factors[0].inverseBaseTex : "",
     };
   }
 
-  function combinedFactor(terms, side) {
-    const entries = simplifyTerms(terms, (term) => term[side].key);
-    if (!entries.length) {
-      throw theoryError(
-        "Els termes que contenen X s'anul·len entre si.",
-        "En aquest cas l'equació ja no determina X; caldria estudiar la igualtat que queda.",
-      );
-    }
-    const tex = signedSumTex(entries, (term) => term[side].tex);
-    const identity = entries.length === 1 && entries[0].term[side].identity && entries[0].coefficient === 1;
-    const simple = entries.length === 1 && entries[0].coefficient === 1 && entries[0].term[side].simple;
-    const inverseBaseTex = entries.length === 1 && entries[0].coefficient === 1
-      ? entries[0].term[side].inverseBaseTex
-      : "";
-    return { key: tex, tex, identity, simple, inverseBaseTex };
+  function combinedFactor(groups, side) {
+    const entries = [];
+    groups.forEach((group) => group.scalar.forEach((entry) => {
+      entries.push({ coefficient: entry.coefficient, term: { scalars: entry.term.scalars, sequence: group[side] } });
+    }));
+    const tex = signedSumTex(entries, (term) => `${scalarsTex(term)}${term.sequence.tex}`);
+    return { key: tex, tex, identity: false, simple: false, inverseBaseTex: "" };
   }
 
   function displayedFactor(factor) {
@@ -283,27 +385,103 @@
   }
 
   function constantSum(terms) {
-    const entries = simplifyTerms(terms, (term) => factorSequenceKey(term.factors));
+    const entries = simplifyTerms(terms, termKey);
     return {
       entries,
-      tex: signedSumTex(entries, (term) => factorSequenceTex(term.factors)),
-      needsParentheses: entries.length > 1 || (entries[0] && entries[0].coefficient < 0),
+      tex: signedSumTex(entries, matrixTermBody),
+      needsParentheses: entries.length > 1 || (entries[0] && entries[0].coefficient.n < 0),
     };
   }
 
-  function xTermSumTex(terms) {
-    const entries = simplifyTerms(terms, (term) => `${term.left.key}|${term.right.key}`);
-    return signedSumTex(entries, (term) => `${displayedFactor(term.left)}X${displayedFactor(term.right)}`);
+  // Coeficient escalar que acompanya X després de treure-la com a factor comú.
+  function scalarInfo(entries) {
+    const tex = signedSumTex(entries, scalarsTex);
+    const numeric = entries.length === 1 && !entries[0].term.scalars.length;
+    let prefix;
+    if (numeric && rIsOne(entries[0].coefficient)) prefix = "";
+    else if (numeric && entries[0].coefficient.n === -1 && entries[0].coefficient.d === 1) prefix = "-";
+    else prefix = entries.length > 1 ? `\\left(${tex}\\right)` : tex;
+    const positive = entries[0].coefficient.n < 0
+      ? entries.map((entry) => ({ ...entry, coefficient: rNeg(entry.coefficient) }))
+      : entries;
+    const conditionTex = signedSumTex(positive, scalarsTex);
+    return { entries, tex, conditionTex, numeric, prefix, value: numeric ? entries[0].coefficient : null };
   }
 
-  function resultTex(leftFactor, rightFactor, constants) {
+  function removeScalars(term, keys) {
+    const remaining = term.scalars.slice();
+    for (const key of keys) {
+      const index = remaining.findIndex((scalar) => scalar.key === key);
+      if (index === -1) return null;
+      remaining.splice(index, 1);
+    }
+    return { ...term, scalars: remaining };
+  }
+
+  function rAbs(value) { return rational(Math.abs(value.n), value.d); }
+
+  // Quocient c/s entre un nombre c i el coeficient escalar s: signe i valor absolut en TeX.
+  function quotientTex(numerator, scalar) {
+    if (scalar.numeric) {
+      const total = rMul(numerator, rInv(scalar.value));
+      const magnitude = rAbs(total);
+      return { negative: total.n < 0, tex: rIsOne(magnitude) ? "" : rationalTex(magnitude) };
+    }
+    if (scalar.entries.length === 1) {
+      const entry = scalar.entries[0];
+      const total = rMul(numerator, rInv(entry.coefficient));
+      const magnitude = rAbs(total);
+      return {
+        negative: total.n < 0,
+        tex: `\\frac{${magnitude.n}}{${magnitude.d === 1 ? "" : magnitude.d}${scalarsTex(entry.term)}}`,
+      };
+    }
+    const magnitude = rAbs(numerator);
+    const denominator = magnitude.d === 1 ? scalar.conditionTex : `${magnitude.d}\\left(${scalar.conditionTex}\\right)`;
+    return {
+      negative: (numerator.n < 0) !== (scalar.entries[0].coefficient.n < 0),
+      tex: `\\frac{${magnitude.n}}{${denominator}}`,
+    };
+  }
+
+  function resultTex(scalar, leftFactor, rightFactor, constants) {
     if (constants.tex === "0") return "X=0";
     const leftInverse = inverseOfFactor(leftFactor);
     const rightInverse = inverseOfFactor(rightFactor);
-    const middle = constants.needsParentheses && (leftInverse || rightInverse)
-      ? `\\left(${constants.tex}\\right)`
-      : constants.tex;
-    return `X=${leftInverse}${middle}${rightInverse}`;
+    let entries = constants.entries;
+    let negative = false;
+    let factorTex = "";
+
+    // Si totes les constants contenen les lletres del coeficient, les simplifiquem.
+    if (!scalar.numeric && scalar.entries.length === 1) {
+      const keys = scalar.entries[0].term.scalars.map((item) => item.key);
+      const reduced = entries.map((entry) => removeScalars(entry.term, keys));
+      if (reduced.every(Boolean)) {
+        entries = entries.map((entry, index) => ({ ...entry, term: reduced[index] }));
+        scalar = scalarInfo([{ coefficient: scalar.entries[0].coefficient, term: { scalars: [] } }]);
+      }
+    }
+
+    if (entries.length === 1) {
+      // Un sol terme: el seu coeficient numèric i l'invers de l'escalar formen un únic factor inicial.
+      const quotient = quotientTex(entries[0].coefficient, scalar);
+      negative = quotient.negative;
+      factorTex = quotient.tex;
+      entries = [{ ...entries[0], coefficient: ONE }];
+    } else if (scalar.prefix === "-" && !leftInverse && !rightInverse) {
+      entries = entries.map((entry) => ({ ...entry, coefficient: rNeg(entry.coefficient) }));
+    } else if (scalar.prefix) {
+      const quotient = quotientTex(ONE, scalar);
+      negative = quotient.negative;
+      factorTex = quotient.tex;
+    }
+
+    const sumTex = signedSumTex(entries, matrixTermBody);
+    const needsParentheses = entries.length > 1 || entries[0].coefficient.n < 0;
+    const wrapped = needsParentheses && (leftInverse || rightInverse || factorTex || negative)
+      ? `\\left(${sumTex}\\right)`
+      : sumTex;
+    return `X=${negative ? "-" : ""}${factorTex}${leftInverse}${wrapped}${rightInverse}`;
   }
 
   function analyze(source) {
@@ -319,9 +497,10 @@
     const leftTerms = leftAnalysis.polynomial;
     const rightTerms = rightAnalysis.polynomial;
     const parsedTerms = leftTerms.concat(rightTerms);
+    const hasX = (term) => term.matrices.some((factor) => factor.key === "X");
 
     parsedTerms.forEach((term) => {
-      const xCount = term.factors.filter((factor) => factor.key === "X").length;
+      const xCount = term.matrices.filter((factor) => factor.key === "X").length;
       if (xCount > 1) {
         throw theoryError(
           "La incògnita X apareix més d'una vegada en un mateix producte.",
@@ -331,32 +510,61 @@
     });
 
     function makeXTerm(term, multiplier) {
-      const position = term.factors.findIndex((factor) => factor.key === "X");
+      const position = term.matrices.findIndex((factor) => factor.key === "X");
       return {
-        sign: term.sign * multiplier,
-        left: sequenceFactor(term.factors.slice(0, position)),
-        right: sequenceFactor(term.factors.slice(position + 1)),
+        coef: rMul(term.coef, rational(multiplier)),
+        scalars: term.scalars,
+        left: sequenceFactor(term.matrices.slice(0, position)),
+        right: sequenceFactor(term.matrices.slice(position + 1)),
       };
     }
 
-    const xTerms = leftTerms.filter((term) => term.factors.some((factor) => factor.key === "X")).map((term) => makeXTerm(term, 1))
-      .concat(rightTerms.filter((term) => term.factors.some((factor) => factor.key === "X")).map((term) => makeXTerm(term, -1)));
+    const xTerms = leftTerms.filter(hasX).map((term) => makeXTerm(term, 1))
+      .concat(rightTerms.filter(hasX).map((term) => makeXTerm(term, -1)));
     if (!xTerms.length) throw new Error("L'equació no conté la incògnita X.");
 
-    const constantTerms = rightTerms.filter((term) => !term.factors.some((factor) => factor.key === "X"))
-      .concat(leftTerms.filter((term) => !term.factors.some((factor) => factor.key === "X")).map((term) => ({ ...term, sign: -term.sign })));
+    const constantTerms = rightTerms.filter((term) => !hasX(term))
+      .concat(negatePolynomial(leftTerms.filter((term) => !hasX(term))));
     const constants = constantSum(constantTerms);
-    const commonRight = xTerms.every((term) => term.right.key === xTerms[0].right.key);
-    const commonLeft = xTerms.every((term) => term.left.key === xTerms[0].left.key);
+
+    // Agrupem els termes amb X que tenen els mateixos factors matricials a cada costat.
+    const groups = [];
+    const groupPositions = new Map();
+    xTerms.forEach((term) => {
+      const key = `${term.left.key}|${term.right.key}`;
+      if (!groupPositions.has(key)) {
+        groupPositions.set(key, groups.length);
+        groups.push({ left: term.left, right: term.right, terms: [] });
+      }
+      groups[groupPositions.get(key)].terms.push(term);
+    });
+    groups.forEach((group) => { group.scalar = simplifyTerms(group.terms, scalarsKey); });
+    const activeGroups = groups.filter((group) => group.scalar.length);
+    if (!activeGroups.length) {
+      throw theoryError(
+        "Els termes que contenen X s'anul·len entre si.",
+        "En aquest cas l'equació ja no determina X; caldria estudiar la igualtat que queda.",
+      );
+    }
+
+    const commonRight = activeGroups.every((group) => group.right.key === activeGroups[0].right.key);
+    const commonLeft = activeGroups.every((group) => group.left.key === activeGroups[0].left.key);
+    let scalar;
     let leftFactor;
     let rightFactor;
 
-    if (commonRight) {
-      leftFactor = combinedFactor(xTerms, "left");
-      rightFactor = xTerms[0].right;
+    if (activeGroups.length === 1) {
+      scalar = scalarInfo(activeGroups[0].scalar);
+      leftFactor = activeGroups[0].left;
+      rightFactor = activeGroups[0].right;
+    } else if (commonRight) {
+      scalar = scalarInfo([{ coefficient: ONE, term: { scalars: [] } }]);
+      leftFactor = combinedFactor(activeGroups, "left");
+      rightFactor = activeGroups[0].right;
     } else if (commonLeft) {
-      leftFactor = xTerms[0].left;
-      rightFactor = combinedFactor(xTerms, "right");
+      scalar = scalarInfo([{ coefficient: ONE, term: { scalars: [] } }]);
+      leftFactor = activeGroups[0].left;
+      rightFactor = combinedFactor(activeGroups, "right");
     } else {
       throw theoryError(
         "No es pot treure X com a factor comú perquè ocupa posicions diferents.",
@@ -366,19 +574,21 @@
 
     const steps = [{
       title: "Escrivim l'equació",
-      explanation: "Identifiquem els termes que contenen la matriu incògnita X.",
+      explanation: "Identifiquem els termes que contenen la matriu incògnita X. Les lletres minúscules i els nombres són coeficients escalars.",
       tex: `${rawTex(equalityParts[0])}=${rawTex(equalityParts[1])}`,
     }];
 
     if (leftAnalysis.expandedParentheses || rightAnalysis.expandedParentheses) {
       steps.push({
         title: "Desenvolupem els parèntesis",
-        explanation: "Apliquem la propietat distributiva mantenint l'ordre dels factors.",
+        explanation: "Apliquem la propietat distributiva mantenint l'ordre dels factors matricials.",
         tex: `${polynomialTex(leftTerms)}=${polynomialTex(rightTerms)}`,
       });
     }
 
-    const gatheredTex = `${xTermSumTex(xTerms)}=${constants.tex}`;
+    const xEntries = simplifyTerms(xTerms, (term) => `${scalarsKey(term)}|${term.left.key}|${term.right.key}`);
+    const xSumTex = signedSumTex(xEntries, (term) => `${scalarsTex(term)}${displayedFactor(term.left)}X${displayedFactor(term.right)}`);
+    const gatheredTex = `${xSumTex}=${constants.tex}`;
     const previousTex = steps[steps.length - 1].tex;
     if (gatheredTex !== previousTex) {
       steps.push({
@@ -388,29 +598,38 @@
       });
     }
 
-    const factoredTex = `${displayedFactor(leftFactor)}X${displayedFactor(rightFactor)}=${constants.tex}`;
-    if (xTerms.length > 1 || factoredTex !== gatheredTex) {
-      const side = commonRight ? "l'esquerra" : "la dreta";
-      steps.push({
-        title: "Traiem X com a factor comú",
-        explanation: `X ocupa la mateixa posició en tots els termes i la podem treure com a factor comú per ${side}.`,
-        tex: factoredTex,
-      });
+    const factoredTex = `${scalar.prefix}${displayedFactor(leftFactor)}X${displayedFactor(rightFactor)}=${constants.tex}`;
+    if (xEntries.length > 1 || factoredTex !== gatheredTex) {
+      let factorExplanation;
+      if (activeGroups.length === 1) {
+        factorExplanation = "Els termes amb X tenen els mateixos factors matricials. Com que els escalars commuten amb les matrius, en sumem els coeficients.";
+      } else {
+        const side = commonRight ? "l'esquerra" : "la dreta";
+        factorExplanation = `X ocupa la mateixa posició en tots els termes i la podem treure com a factor comú per ${side}.`;
+      }
+      steps.push({ title: "Traiem X com a factor comú", explanation: factorExplanation, tex: factoredTex });
     }
 
-    let explanation;
+    const sentences = [];
+    if (scalar.prefix === "-") {
+      sentences.push("Canviem el signe dels dos membres.");
+    } else if (scalar.prefix) {
+      const inverse = quotientTex(ONE, scalar);
+      const inverseTex = `${inverse.negative ? "-" : ""}${inverse.tex || "1"}`;
+      const condition = scalar.numeric ? "" : `, suposant que $${scalar.conditionTex}\\neq 0$`;
+      sentences.push(`Multipliquem els dos membres per $${inverseTex}$, l'invers del coeficient escalar${condition}.`);
+    }
     if (!leftFactor.identity && !rightFactor.identity) {
-      explanation = "Multipliquem per la inversa del factor esquerre a l'esquerra i per la inversa del factor dret a la dreta.";
+      sentences.push("Multipliquem per la inversa del factor esquerre a l'esquerra i per la inversa del factor dret a la dreta.");
     } else if (!leftFactor.identity) {
-      explanation = "Multipliquem els dos membres per l'esquerra per la inversa del factor que acompanya X.";
+      sentences.push("Multipliquem els dos membres per l'esquerra per la inversa del factor que acompanya X.");
     } else if (!rightFactor.identity) {
-      explanation = "Multipliquem els dos membres per la dreta per la inversa del factor que acompanya X.";
-    } else {
-      explanation = "La matriu X ja ha quedat aïllada.";
+      sentences.push("Multipliquem els dos membres per la dreta per la inversa del factor que acompanya X.");
     }
-    if (!leftFactor.identity || !rightFactor.identity) explanation += " Suposem que les matrius que invertim són invertibles.";
+    if (!leftFactor.identity || !rightFactor.identity) sentences.push("Suposem que les matrius que invertim són invertibles.");
+    if (!sentences.length) sentences.push("La matriu X ja ha quedat aïllada.");
 
-    steps.push({ title: "Aïllem X", explanation, tex: `\\boxed{${resultTex(leftFactor, rightFactor, constants)}}` });
+    steps.push({ title: "Aïllem X", explanation: sentences.join(" "), tex: `\\boxed{${resultTex(scalar, leftFactor, rightFactor, constants)}}` });
     return { normalized, steps };
   }
 
