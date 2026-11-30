@@ -16,6 +16,7 @@ Totes verificades al web públic. Les anteriors al 19 de novembre de 2026 conste
 
 | Data | Commit | Canvi |
 |:--|:--|:--|
+| 30/11/2026 | `17a8f37` | Requadre «Recursos per continuar practicant» al final dels dos reculls d'enunciats d'àlgebra en PDF (`?v=3`). Comprovat a `algebra-lineal/per-practicar/exercicis_algebra/` i als PDF públics. |
 | 30/11/2026 | `c3aa9a5` | PAU.C.13 (ingressos i costos) a «Comparació de dos models», amb la figura PAU.C.5; renumeració de PAU.C.14–17 i de les figures PAU.C.6–8; reculls de càlcul regenerats. Comprovat a `calcul/per-practicar/exercicis_calcul/`. |
 | 28/11/2026 | `a9ed58f` | Camps MathLive, teclat de calculadora i coeficients literals a l'analitzador i al derivador (`calcul/eines/`). |
 | 28/11/2026 | `636bb91` | *Prompts* d'IA abans dels recursos a les pàgines de pràctica; portades dels quatre reculls actualitzades. |
