@@ -16,12 +16,13 @@ Totes verificades al web públic. Les anteriors al 19 de novembre de 2026 conste
 
 | Data | Commit | Canvi |
 |:--|:--|:--|
+| 30/11/2026 | `c3aa9a5` | PAU.C.13 (ingressos i costos) a «Comparació de dos models», amb la figura PAU.C.5; renumeració de PAU.C.14–17 i de les figures PAU.C.6–8; reculls de càlcul regenerats. Comprovat a `calcul/per-practicar/exercicis_calcul/`. |
 | 28/11/2026 | `a9ed58f` | Camps MathLive, teclat de calculadora i coeficients literals a l'analitzador i al derivador (`calcul/eines/`). |
 | 28/11/2026 | `636bb91` | *Prompts* d'IA abans dels recursos a les pàgines de pràctica; portades dels quatre reculls actualitzades. |
 | 28/11/2026 | `5496e8f` | Coeficients escalars a l'aïllament d'equacions matricials (`algebra-lineal/eines/aillament-equacions-matricials/`). |
 | 28/11/2026 | `29eaa22` | Requadre «Genera exercicis nous amb una IA» a la pràctica de càlcul i d'àlgebra. |
 | 28/11/2026 | `8a3d959` | «Preparació de les proves» a l'índex de càlcul, amb `pp1-1`, `pp1-2` i `pt1`. |
-| 27/11/2026 | `f514007` | Context dels apunts de càlcul: interpretació en context, extrems en interval tancat, exercicis 1.22, 1.23, 2.29, 2.30, 3.11 i PAU.C.16. |
+| 27/11/2026 | `f514007` | Context dels apunts de càlcul: interpretació en context, extrems en interval tancat, exercicis 1.22, 1.23, 2.29, 2.30, 3.11 i PAU.C.16 (ara PAU.C.17). |
 | 23/11/2026 | `c863513` | $I_3$ a la taula de tipus de matrius; PDF dels temes 1–5 regenerats. |
 | 22/11/2026 | `333de8e`, `1a94b7f` | Revisió dels exercicis de matrius (5.1–5.27, PAU.AL.1–27), etiquetes alineades a la teoria del tema 5 i recull d'enunciats d'àlgebra en PDF. |
 | 19/11/2026 | `8134203`, `c479952`, `6be8dee`, `6b324a9` | Divisió del tema 2 en «Representació de funcions» i «Optimització», renumeració dels temes 3–8, PAU.C.12 i ajustos de `pt1.md`. |
