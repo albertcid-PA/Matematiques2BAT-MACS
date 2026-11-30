@@ -5,10 +5,10 @@ Punt de continuació del treball. Reflecteix l'estat actual, no la història: el
 ## Traspàs
 
 - **Darrer torn:** Claude Code, 30 de novembre de 2026.
-- **Canvis sense commit:** revisió de les instruccions (`AGENTS.md`, `CLAUDE.md`, `GUIA_MANTENIMENT.md`, `GUIA_GRAFIQUES.md`) per evitar redundàncies, i aquest fitxer, resumit amb el format nou. Cap canvi a `docs/`.
-- **Tasca en curs:** cap més enllà de la revisió anterior, pendent que el professor la doni per bona i en demani el commit.
+- **Canvis sense commit:** cap.
+- **Tasca en curs:** cap. Els recursos finals als reculls d'àlgebra en PDF són publicats i verificats (`17a8f37`).
 - **Decisions pendents del professor:** vegeu «Decisions pendents».
-- **Pròxim pas:** revisió del professor de les instruccions i, si hi està d'acord, commit dels cinc fitxers.
+- **Pròxim pas:** el que indiqui el professor.
 
 ## Darreres publicacions
 
