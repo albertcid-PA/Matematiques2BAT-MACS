@@ -977,3 +977,18 @@ $$
 
 - **a)** Calculeu per a quin valor de $a$ les dues matrius commuten, és a dir, per a quin valor de $a$ es compleix que $A\cdot B=B\cdot A$. Comproveu que per a aquest valor de $a$ se satisfà que $A\cdot B=2\cdot I$, en què $I$ és la matriu identitat d'ordre dos. *[1,25 punts]*
 - **b)** Per al valor de $a$ trobat a l'apartat anterior, calculeu les matrius inverses de les matrius $A$ i $B$. Podeu aplicar la relació $A\cdot B=2\cdot I$. *[1,25 punts]*
+
+!!! note "Recursos per continuar practicant"
+
+    **PAU de Catalunya**
+
+    - [Examenselectivitat — Matemàtiques CC.SS.](https://examenselectivitat.cat/selectivitat/Matem%C3%A0tiques%20CC.SS./): problemes classificats per temes.
+    - [Selecat](https://www.selecat.cat/): exàmens classificats per anys i convocatòries.
+    - [Canal Universitats](https://universitats.gencat.cat/ca/pau/models-examen-anys-anteriors/matematiques-aplicades-cc/): models d'examen i criteris de correcció oficials.
+
+    **Proves d'altres comunitats**
+
+    - [Toomates](https://www.toomates.net/): recopilatoris de proves PAU de diferents comunitats.
+    - [Exámenes de PAU](https://www.examenesdepau.com/): cercador de proves per comunitat, assignatura, any i convocatòria.
+
+    Les proves d'altres comunitats són útils per practicar, però els continguts, l'estructura i els criteris de correcció poden diferir dels de les PAU de Catalunya.

@@ -3,7 +3,8 @@
 Font: docs/algebra-lineal/per-practicar/exercicis_algebra.md, la pàgina de pràctica amb enunciats i
 solucions desplegables. L'script en fa una còpia només amb els enunciats
 (sources/generated/recull-enunciats-algebra.md): treu les solucions (`??? example`), el requadre que
-remet a una eina del web i els blocs finals (prompts d'IA i recursos), i fa començar els problemes PAU en una pàgina nova.
+remet a una eina del web i el bloc final de prompts d'IA, i fa començar els problemes PAU en una pàgina nova.
+Conserva el requadre final de recursos, com el recull de càlcul.
 
 Després segueix el mateix procediment que el recull de càlcul: crea una pàgina temporal al costat de la
 pàgina de pràctica, compila el web, la imprimeix amb Edge i la munta amb scripts/munta_recull_pdf.py
@@ -80,8 +81,9 @@ EDICIONS = {
 }
 
 
-# Blocs del final de la pàgina que no van al recull: a partir del primer, es deixa de copiar.
-BLOCS_FINALS = ('!!! tip "Genera exercicis nous amb una IA"', '!!! note "Recursos per continuar practicant"')
+# Requadres que no van al recull: el que remet a una eina del web i el dels prompts d'IA del final.
+# El requadre final de recursos sí que hi va, com al recull de càlcul.
+BLOCS_EXCLOSOS = ('!!! tip "Comprova-ho"', '!!! tip "Genera exercicis nous amb una IA"')
 
 
 def pagina_recull(text: str | None = None) -> str:
@@ -92,11 +94,9 @@ def pagina_recull(text: str | None = None) -> str:
     sortida: list[str] = []
     saltant = False
     for linia in linies[inici:]:
-        if linia.startswith("??? ") or linia.startswith('!!! tip "Comprova-ho"'):
+        if linia.startswith("??? ") or linia.startswith(BLOCS_EXCLOSOS):
             saltant = True
             continue
-        if linia.startswith(BLOCS_FINALS):
-            break
         if saltant:
             if linia.startswith("    ") or not linia.strip():
                 continue
