@@ -114,9 +114,22 @@ Comprova els resultats després d'haver resolt cada problema i d'haver-ne justif
 - **d)** Les dues impremtes coincideixen amb $3.000$ exemplars ($x=30$), amb un cost de $\frac{14}{3}\approx4{,}67\,€$ per exemplar.
 - **e)** Amb menys de $3.000$ exemplars convé la impremta B; amb més de $3.000$, la impremta A.
 
+**PAU.C.13. Ingressos i costos d'un fabricant d'altaveus**
+
+- **a)** Amb $500$ altaveus, $I(5)=41{,}25$ i $C(5)=31{,}5$: benefici de $9.750\,€$. Amb $2.000$ altaveus, $I(20)=120$ i $C(20)=129$: pèrdues de $9.000\,€$. Només hi ha beneficis en el primer cas.
+- **b)** $C(0)=9$: l'empresa té uns costos fixos de $9.000\,€$ mensuals. Si no ven cap altaveu, perd $9.000\,€$.
+- **c)** Els ingressos i els costos coincideixen amb $200$ i amb $1.800$ altaveus. Hi ha beneficis si en ven més de $200$ i menys de $1.800$.
+- **d)** El benefici és màxim amb $1.000$ altaveus ($x=10$) i és de $16.000\,€$ mensuals.
+- **e)** Els ingressos són màxims amb $3.000$ altaveus ($x=30$) i són de $135.000\,€$, però llavors l'empresa perd $84.000\,€$. A partir de $1.000$ altaveus, els costos augmenten més de pressa que els ingressos.
+
+<figure markdown="span" class="pau-solution-figure">
+  ![A dalt, gràfiques dels ingressos i dels costos amb els punts de tall i el màxim dels ingressos; a sota, gràfica del benefici amb els zeros i el màxim](../img/calcul/fig_pau_c_5_ingressos_costos.svg?v=1){ width="620" }
+  <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/calcul/fig_pau_c_5_ingressos_costos.tex">Figura PAU.C.5.</a></strong> A dalt, ingressos i costos mensuals; a sota, benefici $B(x)=I(x)-C(x)$. A la zona ombrejada, entre $200$ i $1.800$ altaveus, els ingressos superen els costos.</figcaption>
+</figure>
+
 ## Funcions a trossos
 
-**PAU.C.13. Tarifa d'una empresa de paqueteria**
+**PAU.C.14. Tarifa d'una empresa de paqueteria**
 
 - **a)** Un paquet de $9{,}5\,\text{kg}$ costa $120\,€$ i un de $13\,\text{kg}$, $173\,€$.
 - **b)**
@@ -135,11 +148,11 @@ $$
 - **e)** El paquet pesa $\displaystyle\frac{184}{15}\approx12{,}27\,\text{kg}$, valor que pertany al tercer tram.
 
 <figure markdown="span" class="pau-solution-figure">
-  ![Tarifa de paqueteria amb la discontinuïtat de salt finit](../img/calcul/fig_pau_c_5_tarifa_paqueteria.svg?v=4){ width="560" }
-  <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/calcul/fig_pau_c_5_tarifa_paqueteria.tex">Figura PAU.C.5.</a></strong> Tarifa de l'empresa de paqueteria.</figcaption>
+  ![Tarifa de paqueteria amb la discontinuïtat de salt finit](../img/calcul/fig_pau_c_6_tarifa_paqueteria.svg?v=4){ width="560" }
+  <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/calcul/fig_pau_c_6_tarifa_paqueteria.tex">Figura PAU.C.6.</a></strong> Tarifa de l'empresa de paqueteria.</figcaption>
 </figure>
 
-**PAU.C.14. Cost de neteja d'una empresa**
+**PAU.C.15. Cost de neteja d'una empresa**
 
 - **a)** $C(0)=10$, $C(10)=20$ i $C(20)=10$ centenars d'euros: $1.000\,€$, $2.000\,€$ i $1.000\,€$, respectivament.
 - **b)** $C(10)=20$ i $\displaystyle\lim_{t\to10^+}C(t)=20$; és contínua a $t=10$.
@@ -147,11 +160,11 @@ $$
 - **d)** El cost màxim es produeix al cap de $14$ anys i és de $28$ centenars d'euros, és a dir, $2.800\,€$.
 
 <figure markdown="span" class="pau-solution-figure">
-  ![Cost de neteja amb el màxim assenyalat](../img/calcul/fig_pau_c_6_cost_neteja.svg?v=3){ width="560" }
-  <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/calcul/fig_pau_c_6_cost_neteja.tex">Figura PAU.C.6.</a></strong> Evolució del cost de neteja.</figcaption>
+  ![Cost de neteja amb el màxim assenyalat](../img/calcul/fig_pau_c_7_cost_neteja.svg?v=3){ width="560" }
+  <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/calcul/fig_pau_c_7_cost_neteja.tex">Figura PAU.C.7.</a></strong> Evolució del cost de neteja.</figcaption>
 </figure>
 
-**PAU.C.15. Evolució del preu d'un producte**
+**PAU.C.16. Evolució del preu d'un producte**
 
 - **a)** $P(2)=40$ i $\displaystyle\lim_{t\to2^+}P(t)=40$; és contínua a $t=2$.
 - **b)** Creix a $[0,2]$ i decreix a $(2,10]$.
@@ -160,13 +173,13 @@ $$
 - **e)** La gràfica uneix el tram parabòlic de $(0,0)$ a $(2,40)$ amb el tram lineal decreixent de $(2,40)$ a $(10,8)$.
 
 <figure markdown="span" class="pau-solution-figure">
-  ![Evolució del preu del producte amb el màxim assenyalat](../img/calcul/fig_pau_c_7_preu_producte.svg?v=3){ width="560" }
-  <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/calcul/fig_pau_c_7_preu_producte.tex">Figura PAU.C.7.</a></strong> Evolució del preu del producte.</figcaption>
+  ![Evolució del preu del producte amb el màxim assenyalat](../img/calcul/fig_pau_c_8_preu_producte.svg?v=3){ width="560" }
+  <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/calcul/fig_pau_c_8_preu_producte.tex">Figura PAU.C.8.</a></strong> Evolució del preu del producte.</figcaption>
 </figure>
 
 ## Costos de transport
 
-**PAU.C.16. Trasllat d'un tractor**
+**PAU.C.17. Trasllat d'un tractor**
 
 - **a)** El viatge dura $7{,}5$ hores i costa $423{,}75\,€$.
 - **b)** $C(x)=G(x)\cdot\frac{300}{x}\cdot1{,}96+\frac{300}{x}\cdot14{,}70=\frac{7\,350}{x}+6x$.

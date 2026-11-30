@@ -4,7 +4,7 @@ En aquesta pàgina tens tots els enunciats dels temes 1, 2 i 3 de càlcul i els 
 
 <div class="practice-actions" markdown="1">
 
-[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_calcul.pdf?v=13){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_calcul_lletra_gran.pdf?v=6){ target="_blank" rel="noopener" }
+[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_calcul.pdf?v=14){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_calcul_lletra_gran.pdf?v=7){ target="_blank" rel="noopener" }
 
 </div>
 
@@ -4166,9 +4166,97 @@ $$
 
 ---
 
+**PAU.C.13.**
+**Ingressos i costos d'un fabricant d'altaveus**
+
+*(problema d'entrenament de tipus PAU)*. Una empresa fabrica i ven altaveus portàtils. Si $x$ és el nombre d'altaveus que fabrica i ven en un mes, en centenars, els ingressos i els costos mensuals, en milers d'euros, són
+
+$$
+I(x)=9x-0{,}15x^2,
+\qquad
+C(x)=0{,}1x^2+4x+9,
+\qquad 0\leq x\leq40.
+$$
+
+- **a)** Calcula els ingressos i els costos mensuals si l'empresa ven $500$ altaveus i si en ven $2.000$. En quin dels dos casos té beneficis?
+- **b)** Interpreta el valor $C(0)$. Quin és el resultat de l'empresa un mes en què no ven cap altaveu?
+- **c)** Per a quines quantitats d'altaveus venuts els ingressos i els costos són iguals? Entre quines quantitats té beneficis l'empresa?
+- **d)** Quants altaveus ha de vendre l'empresa perquè el benefici mensual sigui màxim? Quin és aquest benefici?
+- **e)** Amb quants altaveus són màxims els ingressos? Compara aquesta quantitat amb la de l'apartat d) i explica per què a l'empresa no li convé vendre'n tants.
+
+??? example "Mostra la solució pas a pas del problema PAU.C.13"
+    **Resolució pas a pas**
+
+    - **a)** $500$ altaveus corresponen a $x=5$ i $2.000$ altaveus, a $x=20$:
+
+        $$I(5)=45-3{,}75=41{,}25,\qquad C(5)=2{,}5+20+9=31{,}5,$$
+
+        $$I(20)=180-60=120,\qquad C(20)=40+80+9=129.$$
+
+        Amb $500$ altaveus, els ingressos són de $41.250\,€$ i els costos, de $31.500\,€$: l'empresa té un benefici de $9.750\,€$. Amb $2.000$ altaveus, els ingressos ($120.000\,€$) no cobreixen els costos ($129.000\,€$) i l'empresa perd $9.000\,€$. Només hi ha beneficis en el primer cas.
+
+    - **b)** $C(0)=9$: encara que no fabriqui cap altaveu, l'empresa paga $9.000\,€$ al mes de costos fixos. Com que $I(0)=0$, el resultat d'aquest mes és
+
+        $$I(0)-C(0)=0-9=-9,$$
+
+        és a dir, unes pèrdues de $9.000\,€$.
+
+    - **c)** El benefici és la diferència entre els ingressos i els costos:
+
+        $$B(x)=I(x)-C(x)=9x-0{,}15x^2-0{,}1x^2-4x-9=-0{,}25x^2+5x-9.$$
+
+        Els ingressos i els costos són iguals quan $B(x)=0$. Multiplicant per $-4$,
+
+        $$x^2-20x+36=0\Longrightarrow x=\frac{20\pm\sqrt{400-144}}{2}=\frac{20\pm16}{2}.$$
+
+        Obtenim $x=2$ i $x=18$, tots dos dins de $[0,40]$: els ingressos i els costos coincideixen amb $200$ i amb $1.800$ altaveus. Estudiem el signe de $B$:
+
+        | $x$ | $[0,2)$ | $2$ | $(2,18)$ | $18$ | $(18,40]$ |
+        |:---:|:---:|:---:|:---:|:---:|:---:|
+        | Comprovació | $B(0)=-9$ | $B(2)=0$ | $B(10)=16$ | $B(18)=0$ | $B(20)=-9$ |
+        | Signe de $B(x)$ | $-$ | $0$ | $+$ | $0$ | $-$ |
+        | Situació | pèrdues | $I=C$ | beneficis | $I=C$ | pèrdues |
+
+        L'empresa té beneficis si ven més de $200$ altaveus i menys de $1.800$.
+
+    - **d)** Derivem el benefici:
+
+        $$B'(x)=-0{,}5x+5=0\Longrightarrow x=10.$$
+
+        Com que $B''(x)=-0{,}5<0$, és un màxim relatiu. Com que el domini és l'interval tancat $[0,40]$, el comparem amb els extrems:
+
+        $$B(0)=-9,\qquad B(10)=-25+50-9=16,\qquad B(40)=-400+200-9=-209.$$
+
+        El benefici màxim s'obté venent $1.000$ altaveus i és de $16.000\,€$ mensuals.
+
+    - **e)** Derivem els ingressos:
+
+        $$I'(x)=9-0{,}3x=0\Longrightarrow x=30.$$
+
+        Com que $I''(x)=-0{,}3<0$, és un màxim relatiu. Comparant-lo amb els extrems del domini,
+
+        $$I(0)=0,\qquad I(30)=270-135=135,\qquad I(40)=360-240=120.$$
+
+        Els ingressos són màxims amb $3.000$ altaveus i són de $135.000\,€$. Ara bé, amb aquesta quantitat
+
+        $$B(30)=-225+150-9=-84,$$
+
+        és a dir, l'empresa perdria $84.000\,€$. La quantitat que fa màxims els ingressos no coincideix amb la que fa màxim el benefici, perquè també cal tenir en compte els costos. Com que $B'(x)=I'(x)-C'(x)$, amb $C'(x)=0{,}2x+4$:
+
+        - per a $x<10$, $I'(x)>C'(x)$: cada altaveu més augmenta els ingressos més que els costos i el benefici creix;
+        - a $x=10$, $I'(10)=C'(10)=6$: els ingressos i els costos creixen al mateix ritme;
+        - per a $x>10$, $I'(x)<C'(x)$: els ingressos encara augmenten fins a $x=30$, però els costos augmenten més de pressa i el benefici disminueix.
+
+    <figure markdown="span" class="pau-solution-figure">
+      ![A dalt, gràfiques dels ingressos i dels costos amb els punts de tall i el màxim dels ingressos; a sota, gràfica del benefici amb els zeros i el màxim](../../img/calcul/fig_pau_c_5_ingressos_costos.svg?v=1){ width="620" }
+      <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/calcul/fig_pau_c_5_ingressos_costos.tex">Figura PAU.C.5.</a></strong> A dalt, ingressos i costos mensuals; a sota, benefici $B(x)=I(x)-C(x)$. A la zona ombrejada, entre $200$ i $1.800$ altaveus, els ingressos superen els costos.</figcaption>
+    </figure>
+
+---
+
 ### Funcions a trossos
 
-**PAU.C.13.**
+**PAU.C.14.**
 **Tarifa d'una empresa de paqueteria**
 
 *(basat en el problema 1 de la convocatòria ordinària de 2024, sèrie 5)*. Per enviar un paquet a una distància determinada, una empresa aplica les tarifes següents:
@@ -4183,7 +4271,7 @@ $$
 - **d)** Representa gràficament la funció per a $0<x\leq25$.
 - **e)** Si un enviament ha costat $162\,€$, calcula el pes del paquet i comprova a quin tram pertany la solució.
 
-??? example "Mostra la solució pas a pas del problema PAU.C.13"
+??? example "Mostra la solució pas a pas del problema PAU.C.14"
     **Resolució pas a pas**
 
     - **a)** Per $9{,}5\,\text{kg}$ s'aplica el segon tram:
@@ -4227,13 +4315,13 @@ $$
         que sí pertany a $[11,25]$.
 
     <figure markdown="span" class="pau-solution-figure">
-      ![Tarifa de paqueteria amb la discontinuïtat de salt finit](../../img/calcul/fig_pau_c_5_tarifa_paqueteria.svg?v=4){ width="560" }
-      <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/calcul/fig_pau_c_5_tarifa_paqueteria.tex">Figura PAU.C.5.</a></strong> Tarifa de l'empresa de paqueteria.</figcaption>
+      ![Tarifa de paqueteria amb la discontinuïtat de salt finit](../../img/calcul/fig_pau_c_6_tarifa_paqueteria.svg?v=4){ width="560" }
+      <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/calcul/fig_pau_c_6_tarifa_paqueteria.tex">Figura PAU.C.6.</a></strong> Tarifa de l'empresa de paqueteria.</figcaption>
     </figure>
 
 ---
 
-**PAU.C.14.**
+**PAU.C.15.**
 **Cost de neteja d'una empresa**
 
 *(basat en el problema 4 de la convocatòria ordinària de 2023, sèrie 5)*. El cost anual de la neteja d'una empresa, expressat en centenars d'euros, és
@@ -4253,7 +4341,7 @@ on $t$ és el nombre d'anys transcorreguts des de l'obertura.
 - **c)** Estudia la monotonia de cada tram i representa gràficament la funció.
 - **d)** Determina en quin moment el cost va ser màxim i calcula aquest cost en euros.
 
-??? example "Mostra la solució pas a pas del problema PAU.C.14"
+??? example "Mostra la solució pas a pas del problema PAU.C.15"
     **Resolució pas a pas**
 
     - **a)**
@@ -4294,13 +4382,13 @@ on $t$ és el nombre d'anys transcorreguts des de l'obertura.
         $$C(14)=28\text{ centenars}=2.800\,€.$$
 
     <figure markdown="span" class="pau-solution-figure">
-      ![Cost de neteja amb el màxim assenyalat](../../img/calcul/fig_pau_c_6_cost_neteja.svg?v=3){ width="560" }
-      <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/calcul/fig_pau_c_6_cost_neteja.tex">Figura PAU.C.6.</a></strong> Evolució del cost de neteja.</figcaption>
+      ![Cost de neteja amb el màxim assenyalat](../../img/calcul/fig_pau_c_7_cost_neteja.svg?v=3){ width="560" }
+      <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/calcul/fig_pau_c_7_cost_neteja.tex">Figura PAU.C.7.</a></strong> Evolució del cost de neteja.</figcaption>
     </figure>
 
 ---
 
-**PAU.C.15.**
+**PAU.C.16.**
 **Evolució del preu d'un producte**
 
 *(basat en el problema 2 de la convocatòria extraordinària de 2020, sèrie 4)*. Un producte va estar a la venda durant deu anys. El seu preu $P(t)$, en euros, depenia del temps $t$, en anys, segons
@@ -4319,7 +4407,7 @@ $$
 - **d)** Calcula la taxa de variació mitjana del preu durant els darrers cinc anys.
 - **e)** Representa la funció i assenyala-hi el punt d'unió i el màxim absolut.
 
-??? example "Mostra la solució pas a pas del problema PAU.C.15"
+??? example "Mostra la solució pas a pas del problema PAU.C.16"
     **Resolució pas a pas**
 
     - **a)** En el punt d'unió,
@@ -4364,15 +4452,15 @@ $$
     - **e)** La gràfica va de $(0,0)$ a $(2,40)$ seguint el tram parabòlic i continua amb la recta decreixent que arriba a $(10,8)$. El punt d'unió $(2,40)$ és també el màxim absolut.
 
     <figure markdown="span" class="pau-solution-figure">
-      ![Evolució del preu del producte amb el màxim assenyalat](../../img/calcul/fig_pau_c_7_preu_producte.svg?v=3){ width="560" }
-      <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/calcul/fig_pau_c_7_preu_producte.tex">Figura PAU.C.7.</a></strong> Evolució del preu del producte.</figcaption>
+      ![Evolució del preu del producte amb el màxim assenyalat](../../img/calcul/fig_pau_c_8_preu_producte.svg?v=3){ width="560" }
+      <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/calcul/fig_pau_c_8_preu_producte.tex">Figura PAU.C.8.</a></strong> Evolució del preu del producte.</figcaption>
     </figure>
 
 ---
 
 ### Costos de transport
 
-**PAU.C.16.**
+**PAU.C.17.**
 **Trasllat d'un tractor**
 
 *(basat en la qüestió 3 de la convocatòria ordinària de 2024, sèrie 1)*. Una pagesa contracta un conductor perquè porti un tractor fins a un poble situat a $300\,\text{km}$. El gasoil costa $1{,}96\,€$ per litre i el conductor cobra $14{,}70\,€$ per hora. El tractor fa tot el trajecte a una velocitat constant de $x$ quilòmetres per hora, amb $0<x\leq40$, i el seu consum de gasoil, en litres per hora, és
@@ -4385,7 +4473,7 @@ $$
 - **b)** Comprova que el cost total del viatge en funció de la velocitat és $C(x)=\dfrac{7\,350}{x}+6x$.
 - **c)** A quina velocitat ha de circular el tractor perquè el cost total sigui mínim? Justifica que és un mínim i calcula aquest cost.
 
-??? example "Mostra la solució pas a pas del problema PAU.C.16"
+??? example "Mostra la solució pas a pas del problema PAU.C.17"
     **Resolució pas a pas**
 
     Fem servir les relacions de l'apartat de fórmules d'optimització: temps $=\dfrac{\text{espai}}{\text{velocitat}}$, consum total $=$ consum per hora $\cdot$ temps i cost del gasoil $=$ preu per litre $\cdot$ consum total.

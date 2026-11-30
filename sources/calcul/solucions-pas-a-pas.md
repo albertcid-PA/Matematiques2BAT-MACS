@@ -2878,6 +2878,68 @@ La maleta de volum màxim té una amplada de $2{,}5\,\text{dm}$, una llargada de
 
 **PAU.C.13.**
 
+- **a)** $500$ altaveus corresponen a $x=5$ i $2.000$ altaveus, a $x=20$:
+
+    $$I(5)=45-3{,}75=41{,}25,\qquad C(5)=2{,}5+20+9=31{,}5,$$
+
+    $$I(20)=180-60=120,\qquad C(20)=40+80+9=129.$$
+
+    Amb $500$ altaveus, els ingressos són de $41.250\,€$ i els costos, de $31.500\,€$: l'empresa té un benefici de $9.750\,€$. Amb $2.000$ altaveus, els ingressos ($120.000\,€$) no cobreixen els costos ($129.000\,€$) i l'empresa perd $9.000\,€$. Només hi ha beneficis en el primer cas.
+
+- **b)** $C(0)=9$: encara que no fabriqui cap altaveu, l'empresa paga $9.000\,€$ al mes de costos fixos. Com que $I(0)=0$, el resultat d'aquest mes és
+
+    $$I(0)-C(0)=0-9=-9,$$
+
+    és a dir, unes pèrdues de $9.000\,€$.
+
+- **c)** El benefici és la diferència entre els ingressos i els costos:
+
+    $$B(x)=I(x)-C(x)=9x-0{,}15x^2-0{,}1x^2-4x-9=-0{,}25x^2+5x-9.$$
+
+    Els ingressos i els costos són iguals quan $B(x)=0$. Multiplicant per $-4$,
+
+    $$x^2-20x+36=0\Longrightarrow x=\frac{20\pm\sqrt{400-144}}{2}=\frac{20\pm16}{2}.$$
+
+    Obtenim $x=2$ i $x=18$, tots dos dins de $[0,40]$: els ingressos i els costos coincideixen amb $200$ i amb $1.800$ altaveus. Estudiem el signe de $B$:
+
+    | $x$ | $[0,2)$ | $2$ | $(2,18)$ | $18$ | $(18,40]$ |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | Comprovació | $B(0)=-9$ | $B(2)=0$ | $B(10)=16$ | $B(18)=0$ | $B(20)=-9$ |
+    | Signe de $B(x)$ | $-$ | $0$ | $+$ | $0$ | $-$ |
+    | Situació | pèrdues | $I=C$ | beneficis | $I=C$ | pèrdues |
+
+    L'empresa té beneficis si ven més de $200$ altaveus i menys de $1.800$.
+
+- **d)** Derivem el benefici:
+
+    $$B'(x)=-0{,}5x+5=0\Longrightarrow x=10.$$
+
+    Com que $B''(x)=-0{,}5<0$, és un màxim relatiu. Com que el domini és l'interval tancat $[0,40]$, el comparem amb els extrems:
+
+    $$B(0)=-9,\qquad B(10)=-25+50-9=16,\qquad B(40)=-400+200-9=-209.$$
+
+    El benefici màxim s'obté venent $1.000$ altaveus i és de $16.000\,€$ mensuals.
+
+- **e)** Derivem els ingressos:
+
+    $$I'(x)=9-0{,}3x=0\Longrightarrow x=30.$$
+
+    Com que $I''(x)=-0{,}3<0$, és un màxim relatiu. Comparant-lo amb els extrems del domini,
+
+    $$I(0)=0,\qquad I(30)=270-135=135,\qquad I(40)=360-240=120.$$
+
+    Els ingressos són màxims amb $3.000$ altaveus i són de $135.000\,€$. Ara bé, amb aquesta quantitat
+
+    $$B(30)=-225+150-9=-84,$$
+
+    és a dir, l'empresa perdria $84.000\,€$. La quantitat que fa màxims els ingressos no coincideix amb la que fa màxim el benefici, perquè també cal tenir en compte els costos. Com que $B'(x)=I'(x)-C'(x)$, amb $C'(x)=0{,}2x+4$:
+
+    - per a $x<10$, $I'(x)>C'(x)$: cada altaveu més augmenta els ingressos més que els costos i el benefici creix;
+    - a $x=10$, $I'(10)=C'(10)=6$: els ingressos i els costos creixen al mateix ritme;
+    - per a $x>10$, $I'(x)<C'(x)$: els ingressos encara augmenten fins a $x=30$, però els costos augmenten més de pressa i el benefici disminueix.
+
+**PAU.C.14.**
+
 - **a)** Per $9{,}5\,\text{kg}$ s'aplica el segon tram:
 
     $$2\cdot15+7{,}5\cdot12=30+90=120\,€.$$
@@ -2918,7 +2980,7 @@ La maleta de volum màxim té una amplada de $2{,}5\,\text{dm}$, una llargada de
 
     que sí pertany a $[11,25]$.
 
-**PAU.C.14.**
+**PAU.C.15.**
 
 - **a)**
 
@@ -2957,7 +3019,7 @@ La maleta de volum màxim té una amplada de $2{,}5\,\text{dm}$, una llargada de
 
     $$C(14)=28\text{ centenars}=2.800\,€.$$
 
-**PAU.C.15.**
+**PAU.C.16.**
 
 - **a)** En el punt d'unió,
 
@@ -3000,7 +3062,7 @@ La maleta de volum màxim té una amplada de $2{,}5\,\text{dm}$, una llargada de
 
 - **e)** La gràfica va de $(0,0)$ a $(2,40)$ seguint el tram parabòlic i continua amb la recta decreixent que arriba a $(10,8)$. El punt d'unió $(2,40)$ és també el màxim absolut.
 
-**PAU.C.16.**
+**PAU.C.17.**
 
 Fem servir les relacions de l'apartat de fórmules d'optimització: temps $=\dfrac{\text{espai}}{\text{velocitat}}$, consum total $=$ consum per hora $\cdot$ temps i cost del gasoil $=$ preu per litre $\cdot$ consum total.
 

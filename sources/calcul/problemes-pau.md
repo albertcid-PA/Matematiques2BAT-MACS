@@ -153,9 +153,24 @@ $$
 - **d)** Per a quina tirada les dues impremtes tenen el mateix cost per exemplar? Quin és aquest cost?
 - **e)** Indica quina impremta convé segons el nombre d'exemplars que s'imprimeixin.
 
+**PAU.C.13. Ingressos i costos d'un fabricant d'altaveus** *(problema d'entrenament de tipus PAU)*. Una empresa fabrica i ven altaveus portàtils. Si $x$ és el nombre d'altaveus que fabrica i ven en un mes, en centenars, els ingressos i els costos mensuals, en milers d'euros, són
+
+$$
+I(x)=9x-0{,}15x^2,
+\qquad
+C(x)=0{,}1x^2+4x+9,
+\qquad 0\leq x\leq40.
+$$
+
+- **a)** Calcula els ingressos i els costos mensuals si l'empresa ven $500$ altaveus i si en ven $2.000$. En quin dels dos casos té beneficis?
+- **b)** Interpreta el valor $C(0)$. Quin és el resultat de l'empresa un mes en què no ven cap altaveu?
+- **c)** Per a quines quantitats d'altaveus venuts els ingressos i els costos són iguals? Entre quines quantitats té beneficis l'empresa?
+- **d)** Quants altaveus ha de vendre l'empresa perquè el benefici mensual sigui màxim? Quin és aquest benefici?
+- **e)** Amb quants altaveus són màxims els ingressos? Compara aquesta quantitat amb la de l'apartat d) i explica per què a l'empresa no li convé vendre'n tants.
+
 ## Funcions a trossos
 
-**PAU.C.13. Tarifa d'una empresa de paqueteria** *(basat en el problema 1 de la convocatòria ordinària de 2024, sèrie 5)*. Per enviar un paquet a una distància determinada, una empresa aplica les tarifes següents:
+**PAU.C.14. Tarifa d'una empresa de paqueteria** *(basat en el problema 1 de la convocatòria ordinària de 2024, sèrie 5)*. Per enviar un paquet a una distància determinada, una empresa aplica les tarifes següents:
 
 - fins a $2\,\text{kg}$, el preu és fix i val $30\,€$;
 - si el paquet pesa més de $2\,\text{kg}$ però menys d'$11\,\text{kg}$, els primers $2\,\text{kg}$ costen $15\,€$ per quilogram i la resta, $12\,€$ per quilogram;
@@ -167,7 +182,7 @@ $$
 - **d)** Representa gràficament la funció per a $0<x\leq25$.
 - **e)** Si un enviament ha costat $162\,€$, calcula el pes del paquet i comprova a quin tram pertany la solució.
 
-**PAU.C.14. Cost de neteja d'una empresa** *(basat en el problema 4 de la convocatòria ordinària de 2023, sèrie 5)*. El cost anual de la neteja d'una empresa, expressat en centenars d'euros, és
+**PAU.C.15. Cost de neteja d'una empresa** *(basat en el problema 4 de la convocatòria ordinària de 2023, sèrie 5)*. El cost anual de la neteja d'una empresa, expressat en centenars d'euros, és
 
 $$
 C(t)=
@@ -184,7 +199,7 @@ on $t$ és el nombre d'anys transcorreguts des de l'obertura.
 - **c)** Estudia la monotonia de cada tram i representa gràficament la funció.
 - **d)** Determina en quin moment el cost va ser màxim i calcula aquest cost en euros.
 
-**PAU.C.15. Evolució del preu d'un producte** *(basat en el problema 2 de la convocatòria extraordinària de 2020, sèrie 4)*. Un producte va estar a la venda durant deu anys. El seu preu $P(t)$, en euros, depenia del temps $t$, en anys, segons
+**PAU.C.16. Evolució del preu d'un producte** *(basat en el problema 2 de la convocatòria extraordinària de 2020, sèrie 4)*. Un producte va estar a la venda durant deu anys. El seu preu $P(t)$, en euros, depenia del temps $t$, en anys, segons
 
 $$
 P(t)=
@@ -202,7 +217,7 @@ $$
 
 ## Costos de transport
 
-**PAU.C.16. Trasllat d'un tractor** *(basat en la qüestió 3 de la convocatòria ordinària de 2024, sèrie 1)*. Una pagesa contracta un conductor perquè porti un tractor fins a un poble situat a $300\,\text{km}$. El gasoil costa $1{,}96\,€$ per litre i el conductor cobra $14{,}70\,€$ per hora. El tractor fa tot el trajecte a una velocitat constant de $x$ quilòmetres per hora, amb $0<x\leq40$, i el seu consum de gasoil, en litres per hora, és
+**PAU.C.17. Trasllat d'un tractor** *(basat en la qüestió 3 de la convocatòria ordinària de 2024, sèrie 1)*. Una pagesa contracta un conductor perquè porti un tractor fins a un poble situat a $300\,\text{km}$. El gasoil costa $1{,}96\,€$ per litre i el conductor cobra $14{,}70\,€$ per hora. El tractor fa tot el trajecte a una velocitat constant de $x$ quilòmetres per hora, amb $0<x\leq40$, i el seu consum de gasoil, en litres per hora, és
 
 $$
 G(x)=5+\frac{x^2}{98}.
