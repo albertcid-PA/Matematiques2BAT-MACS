@@ -1,29 +1,18 @@
 # Com editar les gràfiques
 
-Les gràfiques matemàtiques del projecte tenen dos fitxers relacionats:
+Les gràfiques matemàtiques del projecte tenen dos fitxers relacionats, i Git versiona tots dos:
 
-- `figures/tikz/.../nom.tex`: codi font editable amb TikZ i PGFPlots.
-- `docs/img/.../nom.svg`: resultat que mostra el navegador.
+- `figures/tikz/.../nom.tex`: codi font editable amb TikZ i PGFPlots;
+- `docs/img/.../nom.svg`: resultat que mostra el navegador, a la mateixa ruta relativa.
+
+LaTeX només s'executa a l'ordinador: GitHub Actions publica els SVG generats localment. Abans de publicar, comprova que cada `.tex` modificat ha generat el seu SVG actualitzat (ho fa també `comprova_sincronia.py`).
 
 ## Criteris
 
 - Mantén una escala coherent, etiquetes llegibles i cap text a sobre de les corbes o de les acotacions.
 - En figures geomètriques, dibuixa amb línia discontínua només les arestes realment ocultes.
-- Després de regenerar una figura, revisa visualment el resultat abans de publicar.
-- Totes les referències a l'SVG dins del Markdown porten `?v=n`, perquè el navegador no reutilitzi una versió antiga. `scripts/compila_figures.ps1` el puja sol: compara l'SVG abans i després de compilar i, si ha canviat, suma 1 al número a totes les referències de `docs/` i `sources/`. Si n'ha tocat alguna font de `sources/calcul/`, regenera també la pràctica de càlcul. Una figura nova s'ha de citar a mà amb `?v=1`. Si la figura surt en un PDF, regenera'l.
-
-## Actualització automàtica
-
-1. Obre tota la carpeta `Apunts 2n BAT` amb Visual Studio Code.
-2. Obre el fitxer `.tex` de la gràfica.
-3. Modifica el codi TikZ o PGFPlots.
-4. Desa'l amb `Ctrl+S`.
-
-LaTeX Workshop executarà automàticament la recepta **TikZ a SVG per al web**. El fitxer SVG s'actualitzarà dins de `docs/img`, el `?v=n` de les referències pujarà si la figura ha canviat (cada desada amb canvis el torna a pujar) i, si el servidor de Zensical està actiu, el navegador mostrarà el canvi.
-
-No cal editar mai l'SVG manualment.
-
-El procés de conversió conserva el fons transparent de l'SVG, i el web mostra la figura directament sobre el fons de la pàgina. No cal definir el fons a cada document TikZ.
+- No facis servir `opacity` a TikZ: en passar per `dvisvgm`, la transparència s'encomana als elements dibuixats després i les corbes gairebé desapareixen. Fes servir colors opacs.
+- No cal definir el fons: l'SVG conserva el fons transparent i el web el mostra sobre el fons de la pàgina.
 
 ## Colors i mode fosc
 
@@ -40,34 +29,39 @@ Cada figura té un sol SVG, dibuixat per al mode dia. En mode fosc, `docs/styles
 | Eixos i marques | `black!55` |
 | Quadrícula | `black!15` |
 
-El gràfic de l'analitzador de funcions segueix el mateix criteri: `docs/javascripts/function-analyzer.js` dibuixa el canvas amb aquests colors, sense fons, i el mateix filtre l'adapta al mode fosc. Dibuixa'l sempre amb els colors de dia i no hi afegeixis colors específics per al mode fosc.
+El gràfic de l'analitzador de funcions segueix el mateix criteri: `docs/javascripts/function-analyzer.js` dibuixa el canvas amb aquests colors, sense fons, i el mateix filtre l'adapta al mode fosc. No hi afegeixis colors específics per al mode fosc.
 
-No facis servir `opacity` a TikZ: en passar per `dvisvgm`, la transparència s'encomana als elements dibuixats després i les corbes gairebé desapareixen. Fes servir colors opacs.
-
-## Numeració
+## Numeració i peu
 
 Les figures es numeren amb el número del tema i el seu ordre d'aparició dins del tema:
 
-- tema 1: **Figura 1.1**, **Figura 1.2**, **Figura 1.3**...
-- tema 2: **Figura 2.1**, **Figura 2.2**, **Figura 2.3**...
-- problemes PAU de càlcul: **Figura PAU.C.1**, **Figura PAU.C.2**, **Figura PAU.C.3**...
-- problemes PAU d'àlgebra lineal: **Figura PAU.AL.1**, **Figura PAU.AL.2**, **Figura PAU.AL.3**...
-- problemes PAU de probabilitat i estadística: **Figura PAU.PE.1**, **Figura PAU.PE.2**, **Figura PAU.PE.3**...
+- temes: **Figura 1.1**, **Figura 1.2**... **Figura 2.1**...
+- problemes PAU: **Figura PAU.C.n** (càlcul), **Figura PAU.AL.n** (àlgebra lineal) i **Figura PAU.PE.n** (probabilitat i estadística).
 
-La numeració és consecutiva i utilitza només nombres enters. Si una figura es divideix en diverses figures independents, cal assignar un número nou a cadascuna i renumerar les figures posteriors; no s'hi afegeixen lletres com ara `2.13a` o `2.13b`.
+La numeració és consecutiva i utilitza només nombres enters. Si una figura es divideix en diverses figures independents, cada una rep un número nou i es renumeren les posteriors; no s'hi afegeixen lletres com ara `2.13a`.
 
-La numeració i el títol s'escriuen al peu de la figura dins del document Markdown. El text **Figura tema.número**, **Figura PAU.C.número**, **Figura PAU.AL.número** o **Figura PAU.PE.número** enllaça amb el fitxer `.tex` corresponent del repositori. El fitxer font es modifica a l'ordinador, dins de `figures/tikz`, amb VS Code.
+La numeració i el títol s'escriuen al peu de la figura dins del Markdown. El text **Figura n** enllaça amb el fitxer `.tex` corresponent del repositori. El nom del fitxer reflecteix el número (`fig_2_19_…` ↔ 2.19, `fig_pau_c_3_…` ↔ PAU.C.3).
 
-## Publicació
+## Compilació
 
-LaTeX, TikZ i PGFPlots només s'executen a l'ordinador. Abans de publicar cal comprovar que cada `.tex` modificat hagi generat el seu `.svg` actualitzat.
+### Automàtica amb VS Code
 
-Git desa i publica tots dos fitxers:
+Obre la carpeta `Apunts 2n BAT` amb Visual Studio Code, edita el `.tex` i desa'l amb `Ctrl+S`. LaTeX Workshop executa la recepta **TikZ a SVG per al web**, que crida el mateix script que la compilació manual. Cada desada amb canvis torna a pujar el `?v=n`.
 
-- el `.tex`, perquè la figura continuï sent editable;
-- l'`.svg`, perquè Zensical la pugui mostrar al web.
+### Manual
 
-El servidor de GitHub no instal·la ni executa LaTeX. GitHub Actions construeix directament el web de Zensical amb els SVG generats localment.
+Des de l'arrel del projecte:
+
+```powershell
+& ".\scripts\compila_figures.ps1"                                                          # totes les figures
+& ".\scripts\compila_figures.ps1" -Source ".\figures\tikz\calcul\fig_1_11_definicio_derivada.tex"  # una sola
+```
+
+Els fitxers temporals de LaTeX es guarden a `tmp/`.
+
+### Versió `?v=n`
+
+Totes les referències a l'SVG dins del Markdown porten `?v=n`, perquè el navegador no reutilitzi una versió antiga. `compila_figures.ps1` compara cada SVG abans i després de compilar i, si ha canviat, suma 1 al número a totes les referències de `docs/` i `sources/` (excepte els resultats generats); si ha tocat `sources/calcul/`, regenera també la pràctica de càlcul. Al final mostra un resum. Una figura nova s'ha de citar a mà amb `?v=1`. Si la figura surt en un PDF, regenera'l.
 
 ## Revisió i comprovació
 
@@ -79,20 +73,4 @@ Després de regenerar figures, prepara un full de revisió:
 
 Per a cada SVG modificat respecte de l'últim commit, mostra en una fila la versió anterior, la nova i la nova en mode fosc, amb el peu de la figura. Ho desa a `tmp\revisio-figures\`: `index.html` i, amb Edge, imatges `revisio_n.png` de vuit figures cadascuna. Amb `--totes` inclou totes les figures; amb `--des origin/main`, totes les que encara no s'han publicat.
 
-`scripts/comprova_figures.py` revisa totes les figures de `docs/`: que cada una tingui un peu «Figura n.» enllaçat al seu `.tex`, que el número coincideixi amb el nom del fitxer (`fig_2_19_…` ↔ 2.19, `fig_pau_c_3_…` ↔ PAU.C.3), que la referència porti `?v=n`, que no hi hagi números repetits ni forats, que a les pàgines de teoria els números vagin en ordre d'aparició i que no quedin `.tex` sense SVG, SVG sense `.tex` ni SVG sense citar. El hook `pre-commit` l'executa en cada commit.
-
-## Compilació manual de reserva
-
-Des de l'arrel del projecte pots regenerar totes les figures amb:
-
-```powershell
-& ".\scripts\compila_figures.ps1"
-```
-
-Per regenerar només una figura:
-
-```powershell
-& ".\scripts\compila_figures.ps1" -Source ".\figures\tikz\calcul\fig_1_11_definicio_derivada.tex"
-```
-
-Els fitxers temporals de LaTeX es guarden dins de `tmp`, una carpeta ignorada per Git.
+`scripts/comprova_figures.py` revisa totes les figures de `docs/`: que cada una tingui un peu «Figura n.» enllaçat al seu `.tex`, que el número coincideixi amb el nom del fitxer, que la referència porti `?v=n`, que no hi hagi números repetits ni forats, que a les pàgines de teoria els números vagin en ordre d'aparició i que no quedin `.tex` sense SVG, SVG sense `.tex` ni SVG sense citar. El hook `pre-commit` l'executa en cada commit.
