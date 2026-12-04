@@ -6,11 +6,12 @@ Aquesta guia descriu el funcionament verificable del repositori. Els criteris do
 
 | Element | Font que cal editar | Resultat o procediment |
 |:--|:--|:--|
-| Apunts dels temes 1–4 | Markdown de cada tema dins de `docs/` | Web i PDF del tema corresponent. |
+| Apunts dels temes 1–6 | Markdown de cada tema dins de `docs/` | Web i PDF del tema corresponent. |
 | Pràctica de càlcul | `sources/calcul/` | `scripts/genera_pagines_practica.py` genera `docs/calcul/per-practicar/exercicis_calcul.md` i `sources/generated/recull-enunciats-calcul.md`. |
 | Textos fixos i enllaç al PDF de la pràctica de càlcul | `scripts/genera_pagines_practica.py` | Cal regenerar la pàgina després de canviar-los. La versió `?v=n` està escrita al generador. |
 | Requadre «Genera exercicis nous amb una IA» | Funció `ai_practice_block` de `scripts/genera_pagines_practica.py` | Genera el bloc de la pràctica de càlcul. El d'`exercicis_algebra.md` es va generar amb la mateixa funció i s'hi va enganxar: si canvia el text comú, actualitza tots dos. |
 | Pràctica d'àlgebra lineal | `docs/algebra-lineal/per-practicar/exercicis_algebra.md` | Edició directa (enunciats i solucions). `scripts/genera_pdf_recull_algebra.py` en treu els enunciats a `sources/generated/recull-enunciats-algebra.md` i genera els PDF del recull. Els enllaços al PDF, amb `?v=n`, són a l'inici de la mateixa pàgina. |
+| Exercicis de probabilitat i estadística | `docs/probabilitat-estadistica/exercicis.md` | Edició directa (enunciats i solucions). Encara no té recull en PDF. |
 | Figures | `.tex` dins de `figures/tikz/` | SVG a la mateixa ruta relativa dins de `docs/img/`; consulta [GUIA_GRAFIQUES.md](GUIA_GRAFIQUES.md). |
 | Navegació i configuració | `zensical.toml` | Menús, tema, extensions i càrrega dels recursos. |
 | Estils comuns i impressió | `docs/stylesheets/extra.css` | Estils de pantalla i del recull d'exercicis en PDF. Els PDF de teoria fan servir `sources/llibre/apunts.sty`. |
@@ -84,6 +85,7 @@ El script de PDF del recull també l'executa. Revisa el diff de la pàgina i del
 | Tema 3 | La pàgina de contingut de `docs/calcul/optimitzacio/` | `scripts/genera_pdf_tema.py 3` | `docs/assets/apunts/tema_3_optimitzacio.pdf` |
 | Tema 4 | Les tres pàgines de contingut de `docs/algebra-lineal/sistemes-gauss/` | `scripts/genera_pdf_tema.py 4` | `docs/assets/apunts/tema_4_sistemes_metode_gauss.pdf` |
 | Tema 5 | Les cinc pàgines de contingut de `docs/algebra-lineal/matrius/` | `scripts/genera_pdf_tema.py 5` | `docs/assets/apunts/tema_5_matrius.pdf` |
+| Tema 6 | Les sis pàgines de contingut de `docs/probabilitat-estadistica/probabilitat/` | `scripts/genera_pdf_tema.py 6` | `docs/assets/apunts/tema_6_probabilitat_teorema_bayes.pdf` |
 
 ### PDF de teoria dels temes
 

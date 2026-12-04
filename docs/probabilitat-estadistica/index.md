@@ -4,7 +4,7 @@ Aquest bloc reuneix la probabilitat, les distribucions i la inferència estadís
 
 ## Temes
 
-- [**6. Probabilitat i teorema de Bayes**](probabilitat/index.md).
+- [**6. Probabilitat i teorema de Bayes**](probabilitat/index.md) — esdeveniments, càlcul de probabilitats, probabilitat condicionada, diagrames d'arbre, probabilitat total i teorema de Bayes.
 - [**7. Distribucions de probabilitat**](distribucions/index.md).
 - [**8. Inferència estadística**](inferencia/index.md).
 

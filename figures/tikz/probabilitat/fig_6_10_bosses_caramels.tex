@@ -1,0 +1,40 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{guia}{HTML}{6B7280}
+
+% Branca: \branca{origen}{destinació}{probabilitat}{posició}
+\newcommand{\branca}[4]{\draw[black!55, thick] (#1) -- node[#4, text=black, font=\small, inner sep=2pt] {#3} (#2);}
+\tikzset{
+  primer/.style={text=blau, inner sep=3pt},
+  segon/.style={text=verd!80!black, inner sep=3pt},
+  cami/.style={anchor=west, inner sep=3pt},
+  capcalera/.style={text=guia, font=\small},
+}
+
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (O) at (0,0);
+  \node[primer] (A) at (2.8,1.6) {$A$};
+  \node[primer] (B) at (2.8,-1.6) {$B$};
+  \node[segon] (AM) at (5.8,2.4) {$M$};
+  \node[segon] (AL) at (5.8,0.8) {$L$};
+  \node[segon] (BM) at (5.8,-0.8) {$M$};
+  \node[segon] (BL) at (5.8,-2.4) {$L$};
+  \node[capcalera] at (2.8,3.3) {Bossa};
+  \node[capcalera] at (5.8,3.3) {Caramel};
+  \branca{O}{A}{$\dfrac{1}{2}$}{above left}
+  \branca{O}{B}{$\dfrac{1}{2}$}{below left}
+  \branca{A}{AM}{$\dfrac{5}{8}$}{above, xshift=-4pt, yshift=2pt}
+  \branca{A}{AL}{$\dfrac{3}{8}$}{below, xshift=-4pt, yshift=-2pt}
+  \branca{B}{BM}{$\dfrac{2}{8}$}{above, xshift=-4pt, yshift=2pt}
+  \branca{B}{BL}{$\dfrac{6}{8}$}{below, xshift=-4pt, yshift=-2pt}
+  \node[cami, vermell] at (6.4,2.4) {$\dfrac{1}{2}\cdot\dfrac{5}{8}=\dfrac{5}{16}$};
+  \node[cami, vermell] at (6.4,0.8) {$\dfrac{1}{2}\cdot\dfrac{3}{8}=\dfrac{3}{16}$};
+  \node[cami, vermell] at (6.4,-0.8) {$\dfrac{1}{2}\cdot\dfrac{2}{8}=\dfrac{2}{16}$};
+  \node[cami, vermell] at (6.4,-2.4) {$\dfrac{1}{2}\cdot\dfrac{6}{8}=\dfrac{6}{16}$};
+\end{tikzpicture}
+\end{document}

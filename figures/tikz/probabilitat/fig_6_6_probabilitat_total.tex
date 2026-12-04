@@ -1,0 +1,39 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{guia}{HTML}{6B7280}
+
+% Branca: \branca{origen}{destinació}{probabilitat}{posició}
+\newcommand{\branca}[4]{\draw[black!55, thick] (#1) -- node[#4, text=black, font=\small, inner sep=2pt] {#3} (#2);}
+\tikzset{
+  primer/.style={text=blau, inner sep=3pt},
+  segon/.style={text=verd!80!black, inner sep=3pt},
+  cami/.style={anchor=west, inner sep=3pt},
+  capcalera/.style={text=guia, font=\small},
+}
+
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (O) at (0,0);
+  \node[primer] (A) at (2.8,2.6) {$A$};
+  \node[primer] (B) at (2.8,0) {$B$};
+  \node[primer] (C) at (2.8,-2.6) {$C$};
+  \node[capcalera] at (2.8,3.9) {Empresa};
+  \node[capcalera] at (5.6,3.9) {Retard};
+  \foreach \n/\y/\p/\q in {A/2.6/0{,}04/0{,}96, B/0/0{,}1/0{,}9, C/-2.6/0{,}15/0{,}85} {
+    \node[segon] (\n R) at (5.6,\y+0.65) {$R$};
+    \node[segon] (\n nR) at (5.6,\y-0.65) {$\overline{R}$};
+    \branca{\n}{\n R}{$\p$}{above, xshift=-4pt, yshift=2pt}
+    \branca{\n}{\n nR}{$\q$}{below, xshift=-4pt, yshift=-2pt}
+  }
+  \branca{O}{A}{$0{,}5$}{above left}
+  \branca{O}{B}{$0{,}3$}{above}
+  \branca{O}{C}{$0{,}2$}{below left}
+  \node[cami, vermell] at (6.2,3.25) {$0{,}5\cdot 0{,}04=0{,}02$};
+  \node[cami, vermell] at (6.2,0.65) {$0{,}3\cdot 0{,}1=0{,}03$};
+  \node[cami, vermell] at (6.2,-1.95) {$0{,}2\cdot 0{,}15=0{,}03$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,38 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{guia}{HTML}{6B7280}
+
+% Branca: \branca{origen}{destinació}{probabilitat}{posició}
+\newcommand{\branca}[4]{\draw[black!55, thick] (#1) -- node[#4, text=black, font=\small, inner sep=2pt] {#3} (#2);}
+\tikzset{
+  primer/.style={text=blau, inner sep=3pt},
+  segon/.style={text=verd!80!black, inner sep=3pt},
+  cami/.style={anchor=west, inner sep=3pt},
+  capcalera/.style={text=guia, font=\small},
+}
+
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (O) at (0,0);
+  \node[primer] (L) at (2.8,1.5) {$L$};
+  \node[primer] (F) at (2.8,-1.5) {$F$};
+  \node[segon] (LC) at (5.8,2.2) {$C$};
+  \node[segon] (LnC) at (5.8,0.8) {$\overline{C}$};
+  \node[segon] (FC) at (5.8,-0.8) {$C$};
+  \node[segon] (FnC) at (5.8,-2.2) {$\overline{C}$};
+  \node[capcalera] at (2.8,3.1) {Grau};
+  \node[capcalera] at (5.8,3.1) {Concert};
+  \branca{O}{L}{$\dfrac{50}{80}$}{above left}
+  \branca{O}{F}{$\dfrac{30}{80}$}{below left}
+  \branca{L}{LC}{$0{,}4$}{above, xshift=-4pt, yshift=2pt}
+  \branca{L}{LnC}{$0{,}6$}{below, xshift=-4pt, yshift=-2pt}
+  \branca{F}{FC}{$0{,}9$}{above, xshift=-4pt, yshift=2pt}
+  \branca{F}{FnC}{$0{,}1$}{below, xshift=-4pt, yshift=-2pt}
+  \node[cami, vermell] at (6.4,2.2) {$\dfrac{50}{80}\cdot 0{,}4=0{,}25$};
+  \node[cami, vermell] at (6.4,-0.8) {$\dfrac{30}{80}\cdot 0{,}9=0{,}3375$};
+\end{tikzpicture}
+\end{document}

@@ -62,7 +62,15 @@ nav = [
   ] },
   { "Probabilitat i estadística" = [
     { "Introducció" = "probabilitat-estadistica/index.md" },
-    { "6. Probabilitat i teorema de Bayes" = "probabilitat-estadistica/probabilitat/index.md" },
+    { "6. Probabilitat i teorema de Bayes" = [
+      { "Índex" = "probabilitat-estadistica/probabilitat/index.md" },
+      { "Esdeveniments" = "probabilitat-estadistica/probabilitat/01_esdeveniments.md" },
+      { "Càlcul de probabilitats" = "probabilitat-estadistica/probabilitat/02_calcul-probabilitats.md" },
+      { "Probabilitat condicionada" = "probabilitat-estadistica/probabilitat/03_probabilitat-condicionada.md" },
+      { "Experiments compostos" = "probabilitat-estadistica/probabilitat/04_experiments-compostos.md" },
+      { "Probabilitat total i teorema de Bayes" = "probabilitat-estadistica/probabilitat/05_probabilitat-total-bayes.md" },
+      { "Problemes de probabilitat" = "probabilitat-estadistica/probabilitat/06_problemes-probabilitat.md" },
+    ] },
     { "7. Distribucions de probabilitat" = "probabilitat-estadistica/distribucions/index.md" },
     { "8. Inferència estadística" = "probabilitat-estadistica/inferencia/index.md" },
     { "Per practicar" = [

@@ -1,0 +1,54 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{guia}{HTML}{6B7280}
+
+% Cercles A i B dins del rectangle de l'espai mostral
+\newcommand{\cercleA}{(1.75,1.45) circle (1)}
+\newcommand{\cercleB}{(2.95,1.45) circle (1)}
+\newcommand{\rectangle}{(0,0) rectangle (4.7,2.9)}
+\newcommand{\contorns}{%
+  \draw[black!55, thick] \rectangle;
+  \draw[blau, very thick] \cercleA;
+  \draw[verd, very thick] \cercleB;
+  \node[blau] at (0.75,2.45) {$A$};
+  \node[verd!80!black] at (3.95,2.45) {$B$};
+  \node[guia] at (0.28,0.28) {$E$};}
+
+\begin{document}
+\begin{tikzpicture}
+  % Unió
+  \begin{scope}
+    \fill[blau!28] \cercleA \cercleB;
+    \contorns
+    \node at (2.35,-0.4) {Unió: $A\cup B$};
+  \end{scope}
+  % Intersecció
+  \begin{scope}[xshift=5.5cm]
+    \begin{scope}
+      \clip \cercleA;
+      \fill[blau!28] \cercleB;
+    \end{scope}
+    \contorns
+    \node at (2.35,-0.4) {Intersecció: $A\cap B$};
+  \end{scope}
+  % Contrari
+  \begin{scope}[yshift=-4.1cm]
+    \fill[blau!28, even odd rule] \rectangle \cercleA;
+    \contorns
+    \node at (2.35,-0.4) {Contrari: $\overline{A}$};
+  \end{scope}
+  % Diferència
+  \begin{scope}[xshift=5.5cm, yshift=-4.1cm]
+    \begin{scope}
+      \clip \cercleA;
+      \fill[blau!28, even odd rule] \rectangle \cercleB;
+    \end{scope}
+    \contorns
+    \node at (2.35,-0.4) {Diferència: $A-B=A\cap\overline{B}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

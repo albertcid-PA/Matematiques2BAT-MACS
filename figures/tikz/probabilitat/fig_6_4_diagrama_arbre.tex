@@ -1,0 +1,38 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{guia}{HTML}{6B7280}
+
+% Branca: \branca{origen}{destinació}{probabilitat}{posició}
+\newcommand{\branca}[4]{\draw[black!55, thick] (#1) -- node[#4, text=black, font=\small, inner sep=2pt] {#3} (#2);}
+\tikzset{
+  primer/.style={text=blau, inner sep=3pt},
+  segon/.style={text=verd!80!black, inner sep=3pt},
+  cami/.style={anchor=west, inner sep=3pt},
+  capcalera/.style={text=guia, font=\small},
+}
+
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (O) at (0,0);
+  \node[primer] (A) at (3,1.5) {$A$};
+  \node[primer] (nA) at (3,-1.5) {$\overline{A}$};
+  \node[segon] (AB) at (6.2,2.2) {$B$};
+  \node[segon] (AnB) at (6.2,0.8) {$\overline{B}$};
+  \node[segon] (nAB) at (6.2,-0.8) {$B$};
+  \node[segon] (nAnB) at (6.2,-2.2) {$\overline{B}$};
+  \branca{O}{A}{$P(A)$}{sloped, above}
+  \branca{O}{nA}{$P(\overline{A})$}{sloped, below}
+  \branca{A}{AB}{$P(B\mid A)$}{sloped, above}
+  \branca{A}{AnB}{$P(\overline{B}\mid A)$}{sloped, below}
+  \branca{nA}{nAB}{$P(B\mid\overline{A})$}{sloped, above}
+  \branca{nA}{nAnB}{$P(\overline{B}\mid\overline{A})$}{sloped, below}
+  \node[cami] at (6.8,2.2) {$P(A\cap B)=P(A)\,P(B\mid A)$};
+  \node[cami] at (6.8,0.8) {$P(A\cap\overline{B})=P(A)\,P(\overline{B}\mid A)$};
+  \node[cami] at (6.8,-0.8) {$P(\overline{A}\cap B)=P(\overline{A})\,P(B\mid\overline{A})$};
+  \node[cami] at (6.8,-2.2) {$P(\overline{A}\cap\overline{B})=P(\overline{A})\,P(\overline{B}\mid\overline{A})$};
+\end{tikzpicture}
+\end{document}

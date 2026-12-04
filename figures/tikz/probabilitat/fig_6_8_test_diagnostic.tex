@@ -1,0 +1,38 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{guia}{HTML}{6B7280}
+
+% Branca: \branca{origen}{destinació}{probabilitat}{posició}
+\newcommand{\branca}[4]{\draw[black!55, thick] (#1) -- node[#4, text=black, font=\small, inner sep=2pt] {#3} (#2);}
+\tikzset{
+  primer/.style={text=blau, inner sep=3pt},
+  segon/.style={text=verd!80!black, inner sep=3pt},
+  cami/.style={anchor=west, inner sep=3pt},
+  capcalera/.style={text=guia, font=\small},
+}
+
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (O) at (0,0);
+  \node[primer] (M) at (2.8,1.5) {$M$};
+  \node[primer] (S) at (2.8,-1.5) {$\overline{M}$};
+  \node[segon] (MP) at (5.8,2.2) {$T$};
+  \node[segon] (MN) at (5.8,0.8) {$\overline{T}$};
+  \node[segon] (SP) at (5.8,-0.8) {$T$};
+  \node[segon] (SN) at (5.8,-2.2) {$\overline{T}$};
+  \node[capcalera] at (2.8,3.1) {Malaltia};
+  \node[capcalera] at (5.8,3.1) {Test positiu};
+  \branca{O}{M}{$0{,}02$}{above left}
+  \branca{O}{S}{$0{,}98$}{below left}
+  \branca{M}{MP}{$0{,}95$}{above, xshift=-4pt, yshift=2pt}
+  \branca{M}{MN}{$0{,}05$}{below, xshift=-4pt, yshift=-2pt}
+  \branca{S}{SP}{$0{,}04$}{above, xshift=-4pt, yshift=2pt}
+  \branca{S}{SN}{$0{,}96$}{below, xshift=-4pt, yshift=-2pt}
+  \node[cami, vermell] at (6.4,2.2) {$0{,}02\cdot 0{,}95=0{,}019$};
+  \node[cami, vermell] at (6.4,-0.8) {$0{,}98\cdot 0{,}04=0{,}0392$};
+\end{tikzpicture}
+\end{document}

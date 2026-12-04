@@ -1,0 +1,43 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{guia}{HTML}{6B7280}
+
+% Branca: \branca{origen}{destinació}{probabilitat}{posició}
+\newcommand{\branca}[4]{\draw[black!55, thick] (#1) -- node[#4, text=black, font=\small, inner sep=2pt] {#3} (#2);}
+\tikzset{
+  primer/.style={text=blau, inner sep=3pt},
+  segon/.style={text=verd!80!black, inner sep=3pt},
+  cami/.style={anchor=west, inner sep=3pt},
+  capcalera/.style={text=guia, font=\small},
+}
+
+% Arbre de dues extraccions: \arbre{títol}{B|B}{N|B}{B|N}{N|N}
+\newcommand{\arbre}[5]{%
+  \coordinate (O) at (0,0);
+  \node[primer] (B) at (2.2,1.5) {$B_1$};
+  \node[primer] (N) at (2.2,-1.5) {$N_1$};
+  \node[segon] (BB) at (4.6,2.2) {$B_2$};
+  \node[segon] (BN) at (4.6,0.8) {$N_2$};
+  \node[segon] (NB) at (4.6,-0.8) {$B_2$};
+  \node[segon] (NN) at (4.6,-2.2) {$N_2$};
+  \branca{O}{B}{$\dfrac{6}{10}$}{above left}
+  \branca{O}{N}{$\dfrac{4}{10}$}{below left}
+  \branca{B}{BB}{$#2$}{above, xshift=-4pt, yshift=2pt}
+  \branca{B}{BN}{$#3$}{below, xshift=-4pt, yshift=-2pt}
+  \branca{N}{NB}{$#4$}{above, xshift=-4pt, yshift=2pt}
+  \branca{N}{NN}{$#5$}{below, xshift=-4pt, yshift=-2pt}
+  \node at (2.3,3.1) {#1};}
+\begin{document}
+\begin{tikzpicture}
+  \begin{scope}
+    \arbre{Amb reemplaçament}{\dfrac{6}{10}}{\dfrac{4}{10}}{\dfrac{6}{10}}{\dfrac{4}{10}}
+  \end{scope}
+  \begin{scope}[xshift=6.6cm]
+    \arbre{Sense reemplaçament}{\dfrac{5}{9}}{\dfrac{4}{9}}{\dfrac{6}{9}}{\dfrac{3}{9}}
+  \end{scope}
+\end{tikzpicture}
+\end{document}
