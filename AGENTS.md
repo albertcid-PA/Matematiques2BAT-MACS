@@ -96,13 +96,14 @@ El professor alterna Claude Code i Codex en aquesta mateixa carpeta. Els assiste
 
 ## Exercicis i problemes
 
+- Cada bloc té una sola pàgina de pràctica, «Exercicis i problemes», amb els exercicis de cada tema i, a continuació, l'apartat «Problemes PAU».
 - Els exercicis de cada tema segueixen la numeració `tema.exercici`: `1.1`, `1.2`, `2.1`...
 - Els problemes PAU segueixen `PAU.C.n` (càlcul), `PAU.AL.n` (àlgebra lineal) i `PAU.PE.n` (probabilitat i estadística), amb numeració consecutiva dins de cada bloc.
 - Distingeix clarament entre una pregunta real de PAU, una d'adaptada i un problema d'entrenament de tipus PAU. Una pregunta real es transcriu literalment, amb els apartats i la puntuació originals; només se n'adapta la tipografia. Si se'n treuen apartats o se'n canvien dades, consta com a «adaptada de…».
 - No atribueixis una convocatòria o procedència si no s'ha verificat.
 - Evita sèries repetitives: combina càlcul, interpretació, justificació i representació.
 - Les solucions han de valorar el procediment, no només el resultat.
-- A les pàgines de pràctica de càlcul i àlgebra lineal, conserva els enunciats visibles i les solucions pas a pas dins de desplegables `??? example`, tancats inicialment.
+- A les pàgines de pràctica, conserva els enunciats visibles i les solucions pas a pas dins de desplegables `??? example`, tancats inicialment.
 
 ## PDF
 

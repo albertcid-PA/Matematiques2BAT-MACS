@@ -15,4 +15,4 @@
 - [Interval de confiança per a la mitjana](../inferencia/03_interval-mitjana.md).
 - [Interval de confiança per a la proporció](../inferencia/04_interval-proporcio.md).
 - [Error màxim i mida de la mostra](../inferencia/05_error-mida-mostra.md).
-- [Exercicis del tema 8](../exercicis.md#tema-8-inferencia-estadistica).
+- [Exercicis del tema 8](../per-practicar/exercicis_probabilitat.md#tema-8-inferencia-estadistica).

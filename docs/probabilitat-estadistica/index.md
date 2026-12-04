@@ -10,8 +10,7 @@ Aquest bloc reuneix la probabilitat, les distribucions i la inferència estadís
 
 ## Per practicar
 
-- [**Exercicis dels temes 6, 7 i 8**](exercicis.md) — col·lecció completa d'exercicis de probabilitat i estadística, agrupats per tema.
-- [**Problemes PAU**](problemes-pau.md) — problemes de probabilitat i estadística de les PAU, identificats amb l'any i la convocatòria.
+- [**Exercicis i problemes**](per-practicar/exercicis_probabilitat.md) — enunciats del bloc de probabilitat i estadística i problemes PAU, amb les solucions pas a pas desplegables.
 
 ## Laboratori de mates
 

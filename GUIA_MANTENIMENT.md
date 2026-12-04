@@ -11,8 +11,7 @@ Aquesta guia descriu el funcionament verificable del repositori. Els criteris do
 | Textos fixos i enllaç al PDF de la pràctica de càlcul | `scripts/genera_pagines_practica.py` | Cal regenerar la pàgina després de canviar-los. La versió `?v=n` està escrita al generador. |
 | Requadre «Genera exercicis nous amb una IA» | Funció `ai_practice_block` de `scripts/genera_pagines_practica.py` | Genera el bloc de la pràctica de càlcul. El d'`exercicis_algebra.md` es va generar amb la mateixa funció i s'hi va enganxar: si canvia el text comú, actualitza tots dos. |
 | Pràctica d'àlgebra lineal | `docs/algebra-lineal/per-practicar/exercicis_algebra.md` | Edició directa (enunciats i solucions). `scripts/genera_pdf_recull_algebra.py` en treu els enunciats a `sources/generated/recull-enunciats-algebra.md` i genera els PDF del recull. Els enllaços al PDF, amb `?v=n`, són a l'inici de la mateixa pàgina. |
-| Exercicis de probabilitat i estadística | `docs/probabilitat-estadistica/exercicis.md` | Edició directa (enunciats i solucions). Encara no té recull en PDF. |
-| Problemes PAU de probabilitat i estadística | `docs/probabilitat-estadistica/problemes-pau.md` | Edició directa (enunciats i solucions). Encara no té recull en PDF. |
+| Pràctica de probabilitat i estadística | `docs/probabilitat-estadistica/per-practicar/exercicis_probabilitat.md` | Edició directa (enunciats, solucions i problemes PAU). `scripts/genera_pdf_recull_probabilitat.py` en treu els enunciats a `sources/generated/recull-enunciats-probabilitat.md` i genera els PDF del recull. Els enllaços al PDF, amb `?v=n`, són a l'inici de la mateixa pàgina. |
 | Figures | `.tex` dins de `figures/tikz/` | SVG a la mateixa ruta relativa dins de `docs/img/`; consulta [GUIA_GRAFIQUES.md](GUIA_GRAFIQUES.md). |
 | Navegació i configuració | `zensical.toml` | Menús, tema, extensions i càrrega dels recursos. |
 | Estils comuns i impressió | `docs/stylesheets/extra.css` | Estils de pantalla i del recull d'exercicis en PDF. Els PDF de teoria fan servir `sources/llibre/apunts.sty`. |
@@ -81,6 +80,7 @@ El script de PDF del recull també l'executa. Revisa el diff de la pàgina i del
 | Enunciats de càlcul | Enunciats de `sources/calcul/` i portada `sources/llibre/portada_recull_calcul.tex` | `scripts/genera_pdf_recull_calcul.ps1` | `docs/assets/exercicis/recull_enunciats_calcul.pdf` |
 | Enunciats de càlcul en lletra gran | Les mateixes | `scripts/genera_pdf_recull_calcul_lletra_gran.py` | `docs/assets/exercicis/recull_enunciats_calcul_lletra_gran.pdf` |
 | Enunciats d'àlgebra lineal (ordinari i en lletra gran) | Enunciats de `exercicis_algebra.md` i portada `sources/llibre/portada_recull_algebra.tex` | `scripts/genera_pdf_recull_algebra.py` | `docs/assets/exercicis/recull_enunciats_algebra.pdf` i `recull_enunciats_algebra_lletra_gran.pdf` |
+| Enunciats de probabilitat i estadística (ordinari i en lletra gran) | Enunciats d'`exercicis_probabilitat.md` i portada `sources/llibre/portada_recull_probabilitat.tex` | `scripts/genera_pdf_recull_probabilitat.py` | `docs/assets/exercicis/recull_enunciats_probabilitat.pdf` i `recull_enunciats_probabilitat_lletra_gran.pdf` |
 | Tema 1 | `01_limits.md` i `02_derivades.md` de `docs/calcul/repas-limits-derivades/` | `scripts/genera_pdf_tema.py 1` | `docs/assets/apunts/tema_1_repas_limits_derivades.pdf` |
 | Tema 2 | Les tres pàgines de contingut de `docs/calcul/representacio-funcions/` | `scripts/genera_pdf_tema.py 2` | `docs/assets/apunts/tema_2_representacio_funcions.pdf` |
 | Tema 3 | La pàgina de contingut de `docs/calcul/optimitzacio/` | `scripts/genera_pdf_tema.py 3` | `docs/assets/apunts/tema_3_optimitzacio.pdf` |
@@ -122,7 +122,7 @@ Crea una pàgina temporal `__pdf-...md` dins de `docs/`, serveix `site/`, imprim
 
 **Edició en lletra gran:** `.venv\Scripts\python.exe scripts\genera_pdf_recull_calcul_lletra_gran.py` genera `output/pdf/recull_enunciats_calcul_lletra_gran.pdf` i la còpia publicable a `docs/assets/exercicis/`, amb el mateix contingut, portada i índex, però amb lletra sense serifa de 12 pt, interlineat 1,5, sense cursiva i amb els exercicis separats. L'enllaç discret de la pàgina d'exercicis és al generador `scripts/genera_pagines_practica.py`; puja-hi el `?v=n` quan canviï. Com el recull ordinari, elimina la pàgina temporal en acabar.
 
-**Ports temporals dels reculls:** `8768` (càlcul), `8769` (càlcul en lletra gran), `8770` i `8771` (àlgebra). Comprova que estiguin disponibles; no aturis processos aliens per alliberar-los. Si una execució s'interromp, comprova si ha quedat una pàgina temporal `__pdf-...md` abans de fer la compilació final.
+**Ports temporals dels reculls:** `8768` (càlcul), `8769` (càlcul en lletra gran), `8770` i `8771` (àlgebra), `8772` i `8773` (probabilitat i estadística). Comprova que estiguin disponibles; no aturis processos aliens per alliberar-los. Si una execució s'interromp, comprova si ha quedat una pàgina temporal `__pdf-...md` abans de fer la compilació final.
 
 ### Recull d'enunciats d'àlgebra lineal
 
@@ -134,6 +134,14 @@ Crea una pàgina temporal `__pdf-...md` dins de `docs/`, serveix `site/`, imprim
 ```
 
 La pàgina de pràctica d'àlgebra no té fonts separades: l'script en treu els enunciats (sense els desplegables `??? example`, el requadre «Comprova-ho» que remet a una eina del web ni el bloc final de prompts d'IA; sí que hi conserva el requadre final de recursos, com el recull de càlcul) i els desa a `sources/generated/recull-enunciats-algebra.md`, amb un salt de pàgina abans dels problemes PAU. Després segueix el procediment del recull de càlcul: crea una pàgina temporal `__pdf-...md` dins de `docs/algebra-lineal/per-practicar/` (així els enllaços relatius no canvien), compila, serveix `site/`, imprimeix amb Edge i munta el PDF amb `scripts/munta_recull_pdf.py`, amb la portada `sources/llibre/portada_recull_algebra.tex`. L'edició en lletra gran fa servir l'estil de `genera_pdf_recull_calcul_lletra_gran.py`. Les pàgines temporals porten una regla d'impressió pròpia perquè un paràgraf no quedi separat de la fórmula, llista, taula o requadre que introdueix, ni el títol d'un PAU de la seva procedència. En acabar elimina les pàgines temporals i torna a compilar. Puja el `?v=n` dels dos enllaços de l'inici d'`exercicis_algebra.md` quan publiquis un PDF nou.
+
+### Recull d'enunciats de probabilitat i estadística
+
+```powershell
+& ".\.venv\Scripts\python.exe" scripts\genera_pdf_recull_probabilitat.py               # les dues edicions
+```
+
+Admet les mateixes opcions que el d'àlgebra (`--ordinari`, `--lletra-gran` i `--nomes-md`) i en reutilitza les funcions: si canvies `genera_pdf_recull_algebra.py`, cal regenerar tots dos reculls. Treu els enunciats d'`exercicis_probabilitat.md`, els desa a `sources/generated/recull-enunciats-probabilitat.md` i munta els PDF amb la portada `sources/llibre/portada_recull_probabilitat.tex`. A més, converteix els enllaços a altres pàgines en adreces del web públic i, només a la pàgina temporal que s'imprimeix, marca els exercicis i les fórmules perquè l'enunciat no quedi separat del primer apartat ni una fórmula del signe de puntuació que la segueix. Puja el `?v=n` dels dos enllaços de l'inici d'`exercicis_probabilitat.md` quan publiquis un PDF nou.
 
 ### Després de regenerar un PDF
 
@@ -175,7 +183,8 @@ La compilació ha d'acabar amb `No issues found` (vegeu «Entorn local» sobre s
 | Pràctica de càlcul | `exercicis_calcul.md` o `recull-enunciats-calcul.md` no coincideixen amb el que genera `sources/calcul/`. |
 | PDF dels temes | Han canviat les pàgines del tema, el títol o la introducció de l'índex, les figures que hi surten, `apunts.sty` o `genera_pdf_tema.py`, i el PDF no. |
 | Recull de càlcul | Han canviat els enunciats, les figures que hi surten o el seu script, i el PDF no. |
-| Recull d'àlgebra | `recull-enunciats-algebra.md` no coincideix amb els enunciats d'`exercicis_algebra.md`, o han canviat aquest Markdown, el generador, la portada o el muntador i els PDF no. |
+| Recull d'àlgebra | `recull-enunciats-algebra.md` no coincideix amb els enunciats d'`exercicis_algebra.md`, o han canviat aquest Markdown, el generador, la portada, el muntador o una figura que hi surt i els PDF no. |
+| Recull de probabilitat i estadística | El mateix, amb `recull-enunciats-probabilitat.md` i `exercicis_probabilitat.md`. |
 
 Amb `--staged` només comprova el que s'ha afegit amb `git add`; amb `--des origin/main`, tot el que encara no s'ha publicat. Treballa a partir dels fitxers canviats, de manera que no detecta un PDF que ja estigués desfasat en un commit anterior. Tampoc detecta els canvis d'`extra.css` que afecten la impressió del recull ni si el contingut d'un PDF regenerat és correcte: la revisió visual continua sent necessària.
 

@@ -13,4 +13,4 @@
 
 - [Distribució binomial](../distribucions/02_distribucio-binomial.md).
 - [Aproximació de la binomial per la normal](../distribucions/05_aproximacio-binomial.md).
-- [Exercicis del tema 7](../exercicis.md#tema-7-distribucions-de-probabilitat).
+- [Exercicis del tema 7](../per-practicar/exercicis_probabilitat.md#tema-7-distribucions-de-probabilitat).

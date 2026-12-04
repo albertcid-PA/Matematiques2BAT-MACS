@@ -91,9 +91,7 @@ nav = [
       { "Problemes d'inferència" = "probabilitat-estadistica/inferencia/06_problemes-inferencia.md" },
     ] },
     { "Per practicar" = [
-      { "Índex" = "probabilitat-estadistica/per-practicar/index.md" },
-      { "Exercicis dels temes 6, 7 i 8" = "probabilitat-estadistica/exercicis.md" },
-      { "Problemes PAU" = "probabilitat-estadistica/problemes-pau.md" },
+      { "Exercicis i problemes" = "probabilitat-estadistica/per-practicar/exercicis_probabilitat.md" },
     ] },
     { "Laboratori de mates" = [
       { "Índex" = "probabilitat-estadistica/eines/index.md" },

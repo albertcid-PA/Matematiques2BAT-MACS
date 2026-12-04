@@ -12,4 +12,4 @@
 
 - [Experiments compostos](../probabilitat/04_experiments-compostos.md).
 - [Probabilitat total i teorema de Bayes](../probabilitat/05_probabilitat-total-bayes.md).
-- [Exercicis del tema 6](../exercicis.md#tema-6-probabilitat-i-teorema-de-bayes).
+- [Exercicis del tema 6](../per-practicar/exercicis_probabilitat.md#tema-6-probabilitat-i-teorema-de-bayes).

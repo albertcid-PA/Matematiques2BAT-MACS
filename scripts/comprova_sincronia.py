@@ -8,8 +8,8 @@ Compara els fitxers canviats amb un commit de referència (HEAD, per defecte) i 
 3. si la pràctica de càlcul no coincideix amb el que generen les fonts de sources/calcul;
 4. si han canviat les pàgines, les figures o l'estil d'un tema i el seu PDF no s'ha regenerat;
 5. si han canviat els enunciats o les figures del recull de càlcul i els PDF (ordinari i en lletra gran) no s'han regenerat;
-6. si els enunciats de la pràctica d'àlgebra no coincideixen amb el recull generat o els PDF del recull d'àlgebra
-   no s'han regenerat (els canvis només a les solucions no hi compten).
+6. si els enunciats de la pràctica d'àlgebra o de probabilitat i estadística no coincideixen amb el recull generat
+   o els PDF d'aquests reculls no s'han regenerat (els canvis només a les solucions no hi compten).
 
 Ús, des de l'arrel del repositori:
 
@@ -30,6 +30,7 @@ sys.path.insert(0, str(ARREL / "scripts"))
 
 import genera_pagines_practica as practica  # noqa: E402
 import genera_pdf_recull_algebra as recull_algebra  # noqa: E402
+import genera_pdf_recull_probabilitat as recull_probabilitat  # noqa: E402
 import genera_pdf_tema as tema_pdf  # noqa: E402
 
 PRACTICA_WEB = "docs/calcul/per-practicar/exercicis_calcul.md"
@@ -39,12 +40,26 @@ PDF_RECULL_GRAN = "docs/assets/exercicis/recull_enunciats_calcul_lletra_gran.pdf
 FONTS_RECULL = ["sources/calcul/exercicis.md", "sources/calcul/problemes-pau.md",
                 PRACTICA_RECULL, "scripts/genera_pdf_recull_calcul.ps1",
                 "sources/llibre/portada_recull_calcul.tex", "scripts/munta_recull_pdf.py"]
-PRACTICA_ALGEBRA = "docs/algebra-lineal/per-practicar/exercicis_algebra.md"
-RECULL_ALGEBRA = "sources/generated/recull-enunciats-algebra.md"
-PDF_ALGEBRA = "docs/assets/exercicis/recull_enunciats_algebra.pdf"
-PDF_ALGEBRA_GRAN = "docs/assets/exercicis/recull_enunciats_algebra_lletra_gran.pdf"
-FONTS_ALGEBRA = [RECULL_ALGEBRA, "scripts/genera_pdf_recull_algebra.py",
-                 "sources/llibre/portada_recull_algebra.tex", "scripts/munta_recull_pdf.py"]
+# Reculls que surten directament de la pàgina de pràctica
+RECULLS_DE_PAGINA = [
+    {
+        "modul": recull_algebra,
+        "practica": "docs/algebra-lineal/per-practicar/exercicis_algebra.md",
+        "recull": "sources/generated/recull-enunciats-algebra.md",
+        "pdf": "docs/assets/exercicis/recull_enunciats_algebra",
+        "script": "scripts/genera_pdf_recull_algebra.py",
+        "altres": ["sources/llibre/portada_recull_algebra.tex", "scripts/munta_recull_pdf.py"],
+    },
+    {
+        "modul": recull_probabilitat,
+        "practica": "docs/probabilitat-estadistica/per-practicar/exercicis_probabilitat.md",
+        "recull": "sources/generated/recull-enunciats-probabilitat.md",
+        "pdf": "docs/assets/exercicis/recull_enunciats_probabilitat",
+        "script": "scripts/genera_pdf_recull_probabilitat.py",
+        "altres": ["scripts/genera_pdf_recull_algebra.py", "sources/llibre/portada_recull_probabilitat.tex",
+                   "scripts/munta_recull_pdf.py"],
+    },
+]
 FONTS_TOTS_ELS_TEMES = ["sources/llibre/apunts.sty", "scripts/genera_pdf_tema.py"]
 CARPETES_REFERENCIES = ["docs", "sources", "scripts"]
 RE_VERSIO = re.compile(r"\?v=\d+")
@@ -201,27 +216,29 @@ def comprova_recull(estat, problemes):
     comprova_pdf(estat, problemes, PDF_RECULL_GRAN, motius_gran)
 
 
-def comprova_recull_algebra(estat, problemes):
-    implicats = {PRACTICA_ALGEBRA, *FONTS_ALGEBRA}
-    if estat.staged and not (implicats & estat.canviats):
-        return  # el commit no toca el recull d'àlgebra
-    pagina = estat.actual(PRACTICA_ALGEBRA)
+def comprova_recull_de_pagina(estat, problemes, bloc):
+    practica_web, recull, script = bloc["practica"], bloc["recull"], bloc["script"]
+    fonts = [recull, script, *bloc["altres"]]
+    figures = figures_citades(estat.actual(recull), (ARREL / practica_web).parent) & estat.canviats
+    if estat.staged and not ({practica_web, *fonts} & estat.canviats or figures):
+        return  # el commit no toca aquest recull
+    pagina = estat.actual(practica_web)
     if pagina is not None:
-        esperat = recull_algebra.pagina_recull(pagina)
-        disc = (ARREL / RECULL_ALGEBRA).read_text(encoding="utf-8").replace("\r\n", "\n") \
-            if (ARREL / RECULL_ALGEBRA).exists() else None
+        esperat = bloc["modul"].pagina_recull(pagina)
+        disc = (ARREL / recull).read_text(encoding="utf-8").replace("\r\n", "\n") \
+            if (ARREL / recull).exists() else None
         if disc != esperat:
-            problemes.append(f"{RECULL_ALGEBRA} no coincideix amb els enunciats de {PRACTICA_ALGEBRA}: "
-                             "executa scripts/genera_pdf_recull_algebra.py.")
-        elif estat.staged and (estat.actual(RECULL_ALGEBRA) or "").replace("\r\n", "\n") != esperat:
-            problemes.append(f"{RECULL_ALGEBRA} està regenerat, però no s'ha afegit al commit (git add).")
-    motius = {p for p in FONTS_ALGEBRA if p in estat.canviats}
-    if RECULL_ALGEBRA in motius and estat.antic(RECULL_ALGEBRA) is not None and \
-            text_comparable(estat.antic(RECULL_ALGEBRA)) == text_comparable(estat.actual(RECULL_ALGEBRA)):
-        motius.discard(RECULL_ALGEBRA)
-    comprova_pdf(estat, problemes, PDF_ALGEBRA, motius)
+            problemes.append(f"{recull} no coincideix amb els enunciats de {practica_web}: "
+                             f"executa {script}.")
+        elif estat.staged and (estat.actual(recull) or "").replace("\r\n", "\n") != esperat:
+            problemes.append(f"{recull} està regenerat, però no s'ha afegit al commit (git add).")
+    motius = {p for p in fonts if p in estat.canviats} | figures
+    if recull in motius and estat.antic(recull) is not None and \
+            text_comparable(estat.antic(recull)) == text_comparable(estat.actual(recull)):
+        motius.discard(recull)
+    comprova_pdf(estat, problemes, bloc["pdf"] + ".pdf", motius)
     motius_gran = motius | ({"scripts/genera_pdf_recull_calcul_lletra_gran.py"} & estat.canviats)
-    comprova_pdf(estat, problemes, PDF_ALGEBRA_GRAN, motius_gran)
+    comprova_pdf(estat, problemes, bloc["pdf"] + "_lletra_gran.pdf", motius_gran)
 
 
 def main(argv):
@@ -240,7 +257,8 @@ def main(argv):
     comprova_practica(estat, problemes)
     comprova_temes(estat, problemes)
     comprova_recull(estat, problemes)
-    comprova_recull_algebra(estat, problemes)
+    for bloc in RECULLS_DE_PAGINA:
+        comprova_recull_de_pagina(estat, problemes, bloc)
 
     abast = "els canvis afegits amb git add" if args.staged else f"els canvis respecte de {args.des}"
     if problemes:

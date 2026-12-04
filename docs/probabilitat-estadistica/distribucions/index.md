@@ -38,5 +38,4 @@ En aquest tema aprendrem a descriure amb un model els resultats numèrics d'un e
 
 ## Per practicar
 
-- [**Exercicis del tema 7**](../exercicis.md#tema-7-distribucions-de-probabilitat) — exercicis i problemes amb les solucions pas a pas desplegables.
-- [**Problemes PAU del tema 7**](../problemes-pau.md#tema-7-distribucions-de-probabilitat) — problemes de les PAU que es resolen amb els continguts d'aquest tema, amb les solucions pas a pas desplegables.
+- [**Exercicis i problemes**](../per-practicar/exercicis_probabilitat.md#tema-7-distribucions-de-probabilitat) — activitats del tema 7 i problemes PAU, amb les solucions pas a pas desplegables.

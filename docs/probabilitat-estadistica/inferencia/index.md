@@ -34,6 +34,5 @@ En aquest tema aprendrem a treure conclusions sobre tota una població a partir 
 
 ## Per practicar
 
-- [**Exercicis del tema 8**](../exercicis.md#tema-8-inferencia-estadistica) — exercicis i problemes amb les solucions pas a pas desplegables.
-- [**Problemes PAU del tema 8**](../problemes-pau.md#tema-8-inferencia-estadistica) — problemes de les PAU que es resolen amb els continguts d'aquest tema, amb les solucions pas a pas desplegables.
+- [**Exercicis i problemes**](../per-practicar/exercicis_probabilitat.md#tema-8-inferencia-estadistica) — activitats del tema 8 i problemes PAU, amb les solucions pas a pas desplegables.
 - [**Taula de la distribució normal estàndard**](../distribucions/07_taula-normal.md) — valors de $P(Z\leq z)$.
