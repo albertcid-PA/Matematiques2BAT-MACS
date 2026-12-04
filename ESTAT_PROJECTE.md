@@ -16,6 +16,7 @@ Totes verificades al web públic. Les anteriors al 19 de novembre de 2026 conste
 
 | Data | Commit | Canvi |
 |:--|:--|:--|
+| 4/12/2026 | `b6a313b` | Problemes PAU.PE.1–11 del tema 6, amb solucions i les figures PAU.PE.1–3. Comprovat a `probabilitat-estadistica/problemes-pau/`. |
 | 4/12/2026 | `d85f998` | Teoria del tema 6 (sis pàgines, figures 6.1–6.10), PDF dels apunts (`?v=1`) i exercicis 6.1–6.29 amb solucions. Comprovat a `probabilitat-estadistica/probabilitat/`, `probabilitat-estadistica/exercicis/` i al PDF públic. |
 | 30/11/2026 | `17a8f37` | Requadre «Recursos per continuar practicant» al final dels dos reculls d'enunciats d'àlgebra en PDF (`?v=3`). Comprovat a `algebra-lineal/per-practicar/exercicis_algebra/` i als PDF públics. |
 | 30/11/2026 | `c3aa9a5` | PAU.C.13 (ingressos i costos) a «Comparació de dos models», amb la figura PAU.C.5; renumeració de PAU.C.14–17 i de les figures PAU.C.6–8; reculls de càlcul regenerats. Comprovat a `calcul/per-practicar/exercicis_calcul/`. |
