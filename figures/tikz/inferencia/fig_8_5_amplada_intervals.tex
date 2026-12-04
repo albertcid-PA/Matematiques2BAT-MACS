@@ -1,0 +1,25 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{taronja}{HTML}{D97706}
+\definecolor{guia}{HTML}{6B7280}
+
+\begin{document}
+\begin{tikzpicture}
+  \draw[blau, very thick, |-|] (-1.645,-0) -- (1.645,-0); \fill[blau] (0,-0) circle (2pt); \node[anchor=east] at (-2.85,-0) {$90\,\%$};
+  \draw[blau, very thick, |-|] (-1.96,-0.8) -- (1.96,-0.8); \fill[blau] (0,-0.8) circle (2pt); \node[anchor=east] at (-2.85,-0.8) {$95\,\%$};
+  \draw[blau, very thick, |-|] (-2.58,-1.6) -- (2.58,-1.6); \fill[blau] (0,-1.6) circle (2pt); \node[anchor=east] at (-2.85,-1.6) {$99\,\%$};
+  \draw[guia, dashed] (0,0.35) -- (0,-1.95) node[below, text=black] {$\overline{x}$};
+  \node[anchor=base] at (-0.4,0.75) {La mateixa mostra};
+  \begin{scope}[shift={(8.2,0)}]
+    \draw[verd, very thick, |-|] (-2.58,-0) -- (2.58,-0); \fill[verd] (0,-0) circle (2pt); \node[anchor=east] at (-2.85,-0) {$n=50$};
+    \draw[verd, very thick, |-|] (-1.29,-0.8) -- (1.29,-0.8); \fill[verd] (0,-0.8) circle (2pt); \node[anchor=east] at (-2.85,-0.8) {$n=200$};
+    \draw[verd, very thick, |-|] (-0.645,-1.6) -- (0.645,-1.6); \fill[verd] (0,-1.6) circle (2pt); \node[anchor=east] at (-2.85,-1.6) {$n=800$};
+    \draw[guia, dashed] (0,0.35) -- (0,-1.95) node[below, text=black] {$\overline{x}$};
+    \node[anchor=base] at (-0.4,0.75) {El mateix nivell de confiança};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

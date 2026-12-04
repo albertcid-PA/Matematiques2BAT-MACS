@@ -1,0 +1,56 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{taronja}{HTML}{D97706}
+\definecolor{guia}{HTML}{6B7280}
+
+\begin{document}
+\begin{tikzpicture}[x=1.15cm]
+  % Mitjana de la població
+  \draw[guia, dashed, thick] (0,0.35) -- (0,-5.5) node[below, text=black] {$\mu$};
+  % Intervals de confiança del 95 % de vint mostres (simulació amb desviació típica 1 de la mitjana mostral)
+  \draw[blau, thick] (-2.914,-0) -- (1.006,-0);
+  \fill[blau] (-0.954,-0) circle (1.7pt);
+  \draw[blau, thick] (-2.419,-0.27) -- (1.501,-0.27);
+  \fill[blau] (-0.459,-0.27) circle (1.7pt);
+  \draw[blau, thick] (-2.559,-0.54) -- (1.361,-0.54);
+  \fill[blau] (-0.599,-0.54) circle (1.7pt);
+  \draw[blau, thick] (-2.280,-0.81) -- (1.640,-0.81);
+  \fill[blau] (-0.320,-0.81) circle (1.7pt);
+  \draw[blau, thick] (-1.238,-1.08) -- (2.682,-1.08);
+  \fill[blau] (0.722,-1.08) circle (1.7pt);
+  \draw[blau, thick] (-3.677,-1.35) -- (0.243,-1.35);
+  \fill[blau] (-1.717,-1.35) circle (1.7pt);
+  \draw[blau, thick] (-2.297,-1.62) -- (1.623,-1.62);
+  \fill[blau] (-0.337,-1.62) circle (1.7pt);
+  \draw[blau, thick] (-2.446,-1.89) -- (1.474,-1.89);
+  \fill[blau] (-0.486,-1.89) circle (1.7pt);
+  \draw[blau, thick] (-2.844,-2.16) -- (1.076,-2.16);
+  \fill[blau] (-0.884,-2.16) circle (1.7pt);
+  \draw[blau, thick] (-2.075,-2.43) -- (1.845,-2.43);
+  \fill[blau] (-0.115,-2.43) circle (1.7pt);
+  \draw[blau, thick] (-1.960,-2.7) -- (1.960,-2.7);
+  \fill[blau] (0.000,-2.7) circle (1.7pt);
+  \draw[vermell, thick] (0.511,-2.97) -- (4.431,-2.97);
+  \fill[vermell] (2.471,-2.97) circle (1.7pt);
+  \draw[blau, thick] (-1.658,-3.24) -- (2.262,-3.24);
+  \fill[blau] (0.302,-3.24) circle (1.7pt);
+  \draw[blau, thick] (-1.967,-3.51) -- (1.953,-3.51);
+  \fill[blau] (-0.007,-3.51) circle (1.7pt);
+  \draw[blau, thick] (-1.092,-3.78) -- (2.828,-3.78);
+  \fill[blau] (0.868,-3.78) circle (1.7pt);
+  \draw[blau, thick] (-3.007,-4.05) -- (0.913,-4.05);
+  \fill[blau] (-1.047,-4.05) circle (1.7pt);
+  \draw[blau, thick] (-2.561,-4.32) -- (1.359,-4.32);
+  \fill[blau] (-0.601,-4.32) circle (1.7pt);
+  \draw[blau, thick] (-1.407,-4.59) -- (2.513,-4.59);
+  \fill[blau] (0.553,-4.59) circle (1.7pt);
+  \draw[blau, thick] (-2.462,-4.86) -- (1.458,-4.86);
+  \fill[blau] (-0.502,-4.86) circle (1.7pt);
+  \draw[blau, thick] (-2.944,-5.13) -- (0.976,-5.13);
+  \fill[blau] (-0.984,-5.13) circle (1.7pt);
+\end{tikzpicture}
+\end{document}

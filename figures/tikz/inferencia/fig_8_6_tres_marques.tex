@@ -1,0 +1,23 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{taronja}{HTML}{D97706}
+\definecolor{guia}{HTML}{6B7280}
+
+\begin{document}
+\begin{tikzpicture}[x=0.95cm]
+  \draw[->, black!55] (44.5,-2.5) -- (56.7,-2.5) node[right, text=black] {hores};
+  \foreach \x in {45,...,56} \draw[black!55] (\x,-2.42) -- (\x,-2.58) node[below, text=black] {$\x$};
+  \foreach \x in {45,...,56} \draw[black!15] (\x,0.35) -- (\x,-2.42);
+  \draw[guia, dashed, thick] (50,0.45) -- (50,-2.5);
+  \draw[blau, very thick, |-|] (46,0) -- (49,0);
+  \draw[verd, very thick, |-|] (48,-0.95) -- (53,-0.95);
+  \draw[taronja, very thick, |-|] (51,-1.9) -- (55,-1.9);
+  \node[anchor=east] at (44.4,0) {Marca A};
+  \node[anchor=east] at (44.4,-0.95) {Marca B};
+  \node[anchor=east] at (44.4,-1.9) {Marca C};
+\end{tikzpicture}
+\end{document}

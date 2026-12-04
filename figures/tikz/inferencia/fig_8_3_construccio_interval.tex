@@ -1,0 +1,33 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{taronja}{HTML}{D97706}
+\definecolor{guia}{HTML}{6B7280}
+% Funció de densitat de la normal de mitjana #1 i desviació típica #2
+\pgfmathdeclarefunction{gauss}{2}{%
+  \pgfmathparse{exp(-((x-#1)^2)/(2*#2^2))/(#2*sqrt(2*pi))}}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=11cm, height=6cm,
+    axis lines=middle, axis y line=none, axis line style={black!55}, tick style={black!55}, clip=false,
+    xmin=-3.6, xmax=3.8, ymin=0, ymax=0.43,
+    xtick={-1.6,0,1.6}, xticklabels={$x_1$,$\overline{x}$,$x_2$},
+  ]
+    \addplot[draw=none, fill=blau!28, domain=-1.6:1.6, samples=70] {gauss(0,1)} \closedcycle;
+    \addplot[blau, very thick, domain=-3.4:3.4, samples=120] {gauss(0,1)};
+    \addplot[guia, dashed] coordinates {(0,0) (0,0.399)};
+    \addplot[blau, thick] coordinates {(-1.6,0) (-1.6,0.1109)};
+    \addplot[blau, thick] coordinates {(1.6,0) (1.6,0.1109)};
+    \node[fill=blau!28, inner sep=2pt] at (axis cs:0,0.2) {$1-\alpha$};
+    \draw[<->, vermell, thick] (axis cs:-1.56,-0.075) -- node[below, text=vermell] {$z_{\alpha/2}\,\dfrac{\sigma}{\sqrt{n}}$} (axis cs:-0.04,-0.075);
+    \draw[<->, vermell, thick] (axis cs:0.04,-0.075) -- node[below, text=vermell] {$z_{\alpha/2}\,\dfrac{\sigma}{\sqrt{n}}$} (axis cs:1.56,-0.075);
+  \end{axis}
+\end{tikzpicture}
+\end{document}

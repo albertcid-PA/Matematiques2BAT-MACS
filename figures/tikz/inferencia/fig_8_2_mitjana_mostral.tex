@@ -1,0 +1,32 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{taronja}{HTML}{D97706}
+\definecolor{guia}{HTML}{6B7280}
+% Funció de densitat de la normal de mitjana #1 i desviació típica #2
+\pgfmathdeclarefunction{gauss}{2}{%
+  \pgfmathparse{exp(-((x-#1)^2)/(2*#2^2))/(#2*sqrt(2*pi))}}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm, height=7cm,
+    axis lines=middle, axis y line=none, axis line style={black!55}, tick style={black!55}, clip=false,
+    xmin=5, xmax=31.5, ymin=0, ymax=0.43,
+    xtick={18}, xticklabels={$\mu$},
+  ]
+    \addplot[guia, dashed] coordinates {(18,0) (18,0.399)};
+    \addplot[blau, very thick, domain=5.4:30.6, samples=130] {gauss(18,4)};
+    \addplot[verd, very thick, domain=10.5:25.5, samples=130] {gauss(18,2)};
+    \addplot[taronja, very thick, domain=14.2:21.8, samples=130] {gauss(18,1)};
+    \node[taronja!90!black, anchor=west] at (axis cs:18.9,0.3) {Mitjanes de mostres de mida $16$: $\dfrac{\sigma}{4}$};
+    \node[verd!80!black, anchor=west] at (axis cs:20.2,0.135) {Mitjanes de mostres de mida $4$: $\dfrac{\sigma}{2}$};
+    \node[blau, anchor=west] at (axis cs:23.3,0.052) {Població: $\sigma$};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

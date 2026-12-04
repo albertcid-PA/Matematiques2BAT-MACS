@@ -6,7 +6,7 @@ Aquesta guia descriu el funcionament verificable del repositori. Els criteris do
 
 | Element | Font que cal editar | Resultat o procediment |
 |:--|:--|:--|
-| Apunts dels temes 1–6 | Markdown de cada tema dins de `docs/` | Web i PDF del tema corresponent. |
+| Apunts dels temes 1–8 | Markdown de cada tema dins de `docs/` | Web i PDF del tema corresponent. |
 | Pràctica de càlcul | `sources/calcul/` | `scripts/genera_pagines_practica.py` genera `docs/calcul/per-practicar/exercicis_calcul.md` i `sources/generated/recull-enunciats-calcul.md`. |
 | Textos fixos i enllaç al PDF de la pràctica de càlcul | `scripts/genera_pagines_practica.py` | Cal regenerar la pàgina després de canviar-los. La versió `?v=n` està escrita al generador. |
 | Requadre «Genera exercicis nous amb una IA» | Funció `ai_practice_block` de `scripts/genera_pagines_practica.py` | Genera el bloc de la pràctica de càlcul. El d'`exercicis_algebra.md` es va generar amb la mateixa funció i s'hi va enganxar: si canvia el text comú, actualitza tots dos. |
@@ -87,6 +87,8 @@ El script de PDF del recull també l'executa. Revisa el diff de la pàgina i del
 | Tema 4 | Les tres pàgines de contingut de `docs/algebra-lineal/sistemes-gauss/` | `scripts/genera_pdf_tema.py 4` | `docs/assets/apunts/tema_4_sistemes_metode_gauss.pdf` |
 | Tema 5 | Les cinc pàgines de contingut de `docs/algebra-lineal/matrius/` | `scripts/genera_pdf_tema.py 5` | `docs/assets/apunts/tema_5_matrius.pdf` |
 | Tema 6 | Les sis pàgines de contingut de `docs/probabilitat-estadistica/probabilitat/` | `scripts/genera_pdf_tema.py 6` | `docs/assets/apunts/tema_6_probabilitat_teorema_bayes.pdf` |
+| Tema 7 | Les set pàgines de contingut de `docs/probabilitat-estadistica/distribucions/` | `scripts/genera_pdf_tema.py 7` | `docs/assets/apunts/tema_7_distribucions_probabilitat.pdf` |
+| Tema 8 | Les sis pàgines de contingut de `docs/probabilitat-estadistica/inferencia/` | `scripts/genera_pdf_tema.py 8` | `docs/assets/apunts/tema_8_inferencia_estadistica.pdf` |
 
 ### PDF de teoria dels temes
 
