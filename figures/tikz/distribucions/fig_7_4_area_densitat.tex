@@ -1,0 +1,29 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{taronja}{HTML}{D97706}
+\definecolor{guia}{HTML}{6B7280}
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=9.5cm, height=5.2cm,
+    axis lines=middle, axis y line=none, axis line style={black!55}, tick style={black!55}, clip=false,
+    xmin=-0.3, xmax=9, ymin=0, ymax=0.3,
+    xtick={2,4.5}, xticklabels={$a$,$b$},
+    xlabel={$x$}, xlabel style={anchor=west},
+  ]
+    % Densitat asimètrica: x^2 e^{-x}/2
+    \addplot[draw=none, fill=blau!28, domain=2:4.5, samples=60] {x^2*exp(-x)/2} \closedcycle;
+    \addplot[blau, very thick, domain=0:8.7, samples=120] {x^2*exp(-x)/2};
+    \addplot[guia, dashed] coordinates {(2,0) (2,0.2707)};
+    \addplot[guia, dashed] coordinates {(4.5,0) (4.5,0.1125)};
+    \node[font=\small] at (axis cs:3.1,0.085) {$P(a\leq X\leq b)$};
+    \node[blau, anchor=west] at (axis cs:5.1,0.1) {$y=f(x)$};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

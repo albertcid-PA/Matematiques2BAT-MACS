@@ -1,0 +1,43 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{guia}{HTML}{6B7280}
+
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (O) at (0,0);
+  \node[text=verd!80!black, inner sep=3pt] (V) at (2.3,1.56) {$V$};
+  \node[text=guia, inner sep=3pt] (N) at (2.3,-1.56) {$\overline{V}$};
+  \node[text=verd!80!black, inner sep=3pt] (VV) at (4.6,2.34) {$V$};
+  \node[text=guia, inner sep=3pt] (VN) at (4.6,0.78) {$\overline{V}$};
+  \node[text=verd!80!black, inner sep=3pt] (NV) at (4.6,-0.78) {$V$};
+  \node[text=guia, inner sep=3pt] (NN) at (4.6,-2.34) {$\overline{V}$};
+  \node[text=verd!80!black, inner sep=3pt] (VVV) at (6.9,2.73) {$V$};
+  \node[text=guia, inner sep=3pt] (VVN) at (6.9,1.95) {$\overline{V}$};
+  \node[text=verd!80!black, inner sep=3pt] (VNV) at (6.9,1.17) {$V$};
+  \node[text=guia, inner sep=3pt] (VNN) at (6.9,0.39) {$\overline{V}$};
+  \node[text=verd!80!black, inner sep=3pt] (NVV) at (6.9,-0.39) {$V$};
+  \node[text=guia, inner sep=3pt] (NVN) at (6.9,-1.17) {$\overline{V}$};
+  \node[text=verd!80!black, inner sep=3pt] (NNV) at (6.9,-1.95) {$V$};
+  \node[text=guia, inner sep=3pt] (NNN) at (6.9,-2.73) {$\overline{V}$};
+  \draw[black!45] (N) -- node[sloped, below, text=black, font=\small, inner sep=1.5pt] {$0{,}4$} (NN);
+  \draw[black!45] (VV) -- node[sloped, above, text=black, font=\small, inner sep=1.5pt] {$0{,}6$} (VVV);
+  \draw[black!45] (VN) -- node[sloped, below, text=black, font=\small, inner sep=1.5pt] {$0{,}4$} (VNN);
+  \draw[black!45] (NV) -- node[sloped, below, text=black, font=\small, inner sep=1.5pt] {$0{,}4$} (NVN);
+  \draw[black!45] (NN) -- node[sloped, above, text=black, font=\small, inner sep=1.5pt] {$0{,}6$} (NNV);
+  \draw[black!45] (NN) -- node[sloped, below, text=black, font=\small, inner sep=1.5pt] {$0{,}4$} (NNN);
+  \draw[vermell, very thick] (O) -- node[sloped, above, text=black, font=\small, inner sep=1.5pt] {$0{,}6$} (V);
+  \draw[vermell, very thick] (O) -- node[sloped, below, text=black, font=\small, inner sep=1.5pt] {$0{,}4$} (N);
+  \draw[vermell, very thick] (V) -- node[sloped, above, text=black, font=\small, inner sep=1.5pt] {$0{,}6$} (VV);
+  \draw[vermell, very thick] (V) -- node[sloped, below, text=black, font=\small, inner sep=1.5pt] {$0{,}4$} (VN);
+  \draw[vermell, very thick] (N) -- node[sloped, above, text=black, font=\small, inner sep=1.5pt] {$0{,}6$} (NV);
+  \draw[vermell, very thick] (VV) -- node[sloped, below, text=black, font=\small, inner sep=1.5pt] {$0{,}4$} (VVN);
+  \draw[vermell, very thick] (VN) -- node[sloped, above, text=black, font=\small, inner sep=1.5pt] {$0{,}6$} (VNV);
+  \draw[vermell, very thick] (NV) -- node[sloped, above, text=black, font=\small, inner sep=1.5pt] {$0{,}6$} (NVV);
+  \node[anchor=west, text=vermell] at (7.3,1.95) {$0{,}6\cdot 0{,}6\cdot 0{,}4=0{,}144$};
+  \node[anchor=west, text=vermell] at (7.3,1.17) {$0{,}6\cdot 0{,}4\cdot 0{,}6=0{,}144$};
+  \node[anchor=west, text=vermell] at (7.3,-0.39) {$0{,}4\cdot 0{,}6\cdot 0{,}6=0{,}144$};
+\end{tikzpicture}
+\end{document}

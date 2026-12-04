@@ -1,0 +1,49 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{taronja}{HTML}{D97706}
+\definecolor{guia}{HTML}{6B7280}
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    name=esquerra,
+    width=7cm, height=6cm,
+    axis lines=left,
+    xmin=0.3, xmax=4.8, ymin=0, ymax=0.5,
+    xtick={1,2,3,4},
+    ytick={0.0625,0.1875,0.3125,0.4375}, yticklabels={{$0{,}0625$},{$0{,}1875$},{$0{,}3125$},{$0{,}4375$}},
+    ymajorgrids, grid style={black!15},
+    axis line style={black!55}, tick style={black!55},
+    xlabel={$x$}, xlabel style={at={(axis description cs:1,0)}, anchor=west},
+    title={$f(x)=P(X=x)$},
+  ]
+    \addplot[ybar, bar width=13pt, fill=blau!45, draw=blau] coordinates {(1,0.0625) (2,0.1875) (3,0.3125) (4,0.4375)};
+  \end{axis}
+  \begin{axis}[
+    at={(esquerra.outer east)}, anchor=outer west, xshift=0.4cm,
+    width=7.6cm, height=6cm,
+    axis lines=left,
+    xmin=0.1, xmax=5.4, ymin=0, ymax=1.17,
+    xtick={1,2,3,4},
+    ytick={0.0625,0.25,0.5625,1}, yticklabels={{$0{,}0625$},{$0{,}25$},{$0{,}5625$},{$1$}},
+    ymajorgrids, grid style={black!15},
+    axis line style={black!55}, tick style={black!55},
+    xlabel={$x$}, xlabel style={at={(axis description cs:1,0)}, anchor=west},
+    title={$F(x)=P(X\leq x)$},
+    clip=false,
+  ]
+    \addplot[blau, very thick] coordinates {(0.1,0) (1,0)};
+    \addplot[blau, very thick] coordinates {(1,0.0625) (2,0.0625)};
+    \addplot[blau, very thick] coordinates {(2,0.25) (3,0.25)};
+    \addplot[blau, very thick] coordinates {(3,0.5625) (4,0.5625)};
+    \addplot[blau, very thick] coordinates {(4,1) (5.1,1)};
+    \addplot[only marks, mark=*, mark size=2.2pt, blau] coordinates {(1,0.0625) (2,0.25) (3,0.5625) (4,1)};
+    \addplot[only marks, mark=*, mark size=2.2pt, mark options={draw=blau, fill=white, line width=0.9pt}] coordinates {(1,0) (2,0.0625) (3,0.25) (4,0.5625)};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

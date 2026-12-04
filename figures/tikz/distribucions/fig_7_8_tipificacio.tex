@@ -1,0 +1,48 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{taronja}{HTML}{D97706}
+\definecolor{guia}{HTML}{6B7280}
+% Funció de densitat de la normal de mitjana #1 i desviació típica #2
+\pgfmathdeclarefunction{gauss}{2}{%
+  \pgfmathparse{exp(-((x-#1)^2)/(2*#2^2))/(#2*sqrt(2*pi))}}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    name=esquerra,
+    width=7.6cm, height=5cm,
+    axis lines=middle, axis y line=none, axis line style={black!55}, tick style={black!55}, clip=false,
+    xmin=0.2, xmax=18.2, ymin=0, ymax=0.172,
+    xtick={9,12},
+    xlabel={$x$}, xlabel style={anchor=west},
+    title={$X\sim N(9;\,2{,}5)$},
+  ]
+    \addplot[draw=none, fill=blau!28, domain=0.6:12, samples=90] {gauss(9,2.5)} \closedcycle;
+    \addplot[blau, very thick, domain=0.6:17.4, samples=120] {gauss(9,2.5)};
+    \addplot[guia, dashed] coordinates {(9,0) (9,0.1596)};
+    \addplot[blau, thick] coordinates {(12,0) (12,0.0777)};
+  \end{axis}
+  \begin{axis}[
+    name=dreta,
+    at={(esquerra.outer east)}, anchor=outer west, xshift=2.5cm,
+    width=7.6cm, height=5cm,
+    axis lines=middle, axis y line=none, axis line style={black!55}, tick style={black!55}, clip=false,
+    xmin=-3.52, xmax=3.68, ymin=0, ymax=0.43,
+    xtick={0,1.2}, xticklabels={$0$,{$1{,}2$}},
+    xlabel={$z$}, xlabel style={anchor=west},
+    title={$Z\sim N(0,1)$},
+  ]
+    \addplot[draw=none, fill=verd!32, domain=-3.36:1.2, samples=90] {gauss(0,1)} \closedcycle;
+    \addplot[verd, very thick, domain=-3.36:3.36, samples=120] {gauss(0,1)};
+    \addplot[guia, dashed] coordinates {(0,0) (0,0.399)};
+    \addplot[verd, thick] coordinates {(1.2,0) (1.2,0.1942)};
+  \end{axis}
+  \draw[->, thick, guia] ([xshift=5mm]esquerra.east) -- node[above, text=black] {$z=\dfrac{x-9}{2{,}5}$} ([xshift=-2mm]dreta.west |- esquerra.east);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,56 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{taronja}{HTML}{D97706}
+\definecolor{guia}{HTML}{6B7280}
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    name=g0,
+    width=6.1cm, height=5.4cm,
+    axis lines=left,
+    xmin=-0.8, xmax=10.9, ymin=0, ymax=0.35,
+    xtick={0,2,4,6,8,10}, ytick={0.1,0.2,0.3}, yticklabels={{$0{,}1$},{$0{,}2$},{$0{,}3$}},
+    ymajorgrids, grid style={black!15},
+    axis line style={black!55}, tick style={black!55},
+    title={$B(10;\,0{,}2)$},
+    clip=false,
+  ]
+    \addplot[ybar, bar width=6.5pt, fill=blau!45, draw=blau] coordinates {(0,0.10737) (1,0.26844) (2,0.30199) (3,0.20133) (4,0.08808) (5,0.02642) (6,0.00551) (7,0.00079) (8,0.00007) (9,0.00000) (10,0.00000)};
+    \node[anchor=north, text=blau!80!black] at (axis cs:2,-0.055) {$\mu=2$};
+  \end{axis}
+  \begin{axis}[
+    name=g1, at={(g0.outer east)}, anchor=outer west, xshift=1mm,
+    width=6.1cm, height=5.4cm,
+    axis lines=left,
+    xmin=-0.8, xmax=10.9, ymin=0, ymax=0.35,
+    xtick={0,2,4,6,8,10}, ytick={0.1,0.2,0.3}, yticklabels={},
+    ymajorgrids, grid style={black!15},
+    axis line style={black!55}, tick style={black!55},
+    title={$B(10;\,0{,}5)$},
+    clip=false,
+  ]
+    \addplot[ybar, bar width=6.5pt, fill=verd!45, draw=verd] coordinates {(0,0.00098) (1,0.00977) (2,0.04395) (3,0.11719) (4,0.20508) (5,0.24609) (6,0.20508) (7,0.11719) (8,0.04395) (9,0.00977) (10,0.00098)};
+    \node[anchor=north, text=verd!80!black] at (axis cs:5,-0.055) {$\mu=5$};
+  \end{axis}
+  \begin{axis}[
+    name=g2, at={(g1.outer east)}, anchor=outer west, xshift=1mm,
+    width=6.1cm, height=5.4cm,
+    axis lines=left,
+    xmin=-0.8, xmax=10.9, ymin=0, ymax=0.35,
+    xtick={0,2,4,6,8,10}, ytick={0.1,0.2,0.3}, yticklabels={},
+    ymajorgrids, grid style={black!15},
+    axis line style={black!55}, tick style={black!55},
+    title={$B(10;\,0{,}8)$},
+    clip=false,
+  ]
+    \addplot[ybar, bar width=6.5pt, fill=taronja!45, draw=taronja] coordinates {(0,0.00000) (1,0.00000) (2,0.00007) (3,0.00079) (4,0.00551) (5,0.02642) (6,0.08808) (7,0.20133) (8,0.30199) (9,0.26844) (10,0.10737)};
+    \node[anchor=north, text=taronja!80!black] at (axis cs:8,-0.055) {$\mu=8$};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

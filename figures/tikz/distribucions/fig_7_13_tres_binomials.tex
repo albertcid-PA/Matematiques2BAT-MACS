@@ -1,0 +1,50 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{taronja}{HTML}{D97706}
+\definecolor{guia}{HTML}{6B7280}
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    name=g0,
+    width=6.1cm, height=5.4cm,
+    axis lines=left,
+    xmin=-0.8, xmax=8.9, ymin=0, ymax=0.38,
+    xtick={0,...,8}, ytick={0.1,0.2,0.3}, yticklabels={{$0{,}1$},{$0{,}2$},{$0{,}3$}},
+    ymajorgrids, grid style={black!15},
+    axis line style={black!55}, tick style={black!55},
+    title={\textbf{A}},
+  ]
+    \addplot[ybar, bar width=7.5pt, fill=blau!45, draw=blau] coordinates {(0,0.00007) (1,0.00122) (2,0.01000) (3,0.04668) (4,0.13614) (5,0.25412) (6,0.29648) (7,0.19765) (8,0.05765)};
+  \end{axis}
+  \begin{axis}[
+    name=g1, at={(g0.outer east)}, anchor=outer west, xshift=1mm,
+    width=6.1cm, height=5.4cm,
+    axis lines=left,
+    xmin=-0.8, xmax=8.9, ymin=0, ymax=0.38,
+    xtick={0,...,8}, ytick={0.1,0.2,0.3}, yticklabels={},
+    ymajorgrids, grid style={black!15},
+    axis line style={black!55}, tick style={black!55},
+    title={\textbf{B}},
+  ]
+    \addplot[ybar, bar width=7.5pt, fill=verd!45, draw=verd] coordinates {(0,0.16777) (1,0.33554) (2,0.29360) (3,0.14680) (4,0.04588) (5,0.00918) (6,0.00115) (7,0.00008) (8,0.00000)};
+  \end{axis}
+  \begin{axis}[
+    name=g2, at={(g1.outer east)}, anchor=outer west, xshift=1mm,
+    width=6.1cm, height=5.4cm,
+    axis lines=left,
+    xmin=-0.8, xmax=8.9, ymin=0, ymax=0.38,
+    xtick={0,...,8}, ytick={0.1,0.2,0.3}, yticklabels={},
+    ymajorgrids, grid style={black!15},
+    axis line style={black!55}, tick style={black!55},
+    title={\textbf{C}},
+  ]
+    \addplot[ybar, bar width=7.5pt, fill=taronja!45, draw=taronja] coordinates {(0,0.00391) (1,0.03125) (2,0.10938) (3,0.21875) (4,0.27344) (5,0.21875) (6,0.10938) (7,0.03125) (8,0.00391)};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

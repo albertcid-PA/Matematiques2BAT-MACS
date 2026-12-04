@@ -1,0 +1,49 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{taronja}{HTML}{D97706}
+\definecolor{guia}{HTML}{6B7280}
+% Funció de densitat de la normal de mitjana #1 i desviació típica #2
+\pgfmathdeclarefunction{gauss}{2}{%
+  \pgfmathparse{exp(-((x-#1)^2)/(2*#2^2))/(#2*sqrt(2*pi))}}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    name=esquerra,
+    width=8.6cm, height=5.8cm,
+    axis lines=middle, axis y line=none, axis line style={black!55}, tick style={black!55}, clip=false,
+    xmin=-3.4, xmax=10.4, ymin=0, ymax=0.47,
+    xtick={0,3,7}, xticklabels={$\mu_1$,$\mu_2$,$\mu_3$},
+    title={La mateixa $\sigma$, mitjanes diferents},
+  ]
+    \addplot[guia, dashed] coordinates {(0,0) (0,0.399)};
+    \addplot[guia, dashed] coordinates {(3,0) (3,0.399)};
+    \addplot[guia, dashed] coordinates {(7,0) (7,0.399)};
+    \addplot[blau, very thick, domain=-3.3:3.5, samples=90] {gauss(0,1)};
+    \addplot[verd, very thick, domain=-0.5:6.5, samples=90] {gauss(3,1)};
+    \addplot[taronja, very thick, domain=3.5:10.3, samples=90] {gauss(7,1)};
+  \end{axis}
+  \begin{axis}[
+    at={(esquerra.outer east)}, anchor=outer west, xshift=3mm,
+    width=8.6cm, height=5.8cm,
+    axis lines=middle, axis y line=none, axis line style={black!55}, tick style={black!55}, clip=false,
+    xmin=-6.6, xmax=6.6, ymin=0, ymax=0.47,
+    xtick={0}, xticklabels={$\mu$},
+    title={La mateixa $\mu$, desviacions diferents},
+  ]
+    \addplot[guia, dashed] coordinates {(0,0) (0,0.399)};
+    \addplot[blau, very thick, domain=-6.4:6.4, samples=150] {gauss(0,1)};
+    \addplot[verd, very thick, domain=-6.4:6.4, samples=120] {gauss(0,1.6)};
+    \addplot[taronja, very thick, domain=-6.4:6.4, samples=120] {gauss(0,2.6)};
+    \node[blau, anchor=west] at (axis cs:0.75,0.33) {$\sigma=1$};
+    \node[verd!80!black, anchor=west] at (axis cs:1.65,0.175) {$\sigma=1{,}6$};
+    \node[taronja!90!black, anchor=west] at (axis cs:3.3,0.095) {$\sigma=2{,}6$};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

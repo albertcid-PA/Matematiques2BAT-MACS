@@ -1,0 +1,34 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{taronja}{HTML}{D97706}
+\definecolor{guia}{HTML}{6B7280}
+% Funció de densitat de la normal de mitjana #1 i desviació típica #2
+\pgfmathdeclarefunction{gauss}{2}{%
+  \pgfmathparse{exp(-((x-#1)^2)/(2*#2^2))/(#2*sqrt(2*pi))}}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=11.5cm, height=6.2cm,
+    axis lines=middle, axis y line=none, axis line style={black!55}, tick style={black!55}, clip=false,
+    xmin=12.1, xmax=22, ymin=0, ymax=0.142,
+    xtick={13,...,21},
+    xlabel={$x$}, xlabel style={anchor=west},
+    extra x ticks={18.5}, extra x tick labels={{$18{,}5$}},
+    extra x tick style={tick label style={yshift=-4mm, text=vermell}, tick style={vermell}, major tick length=6mm},
+  ]
+    \addplot[ybar interval, fill=blau!32, draw=blau] coordinates {(12.5,0.08265) (13.5,0.10626) (14.5,0.12280) (15.5,0.12791) (16.5,0.12039) (17.5,0.10255) (18.5,0)};
+    \addplot[ybar interval, fill=black!6, draw=black!45] coordinates {(18.5,0.07916) (19.5,0.05541) (20.5,0.03518) (21.5,0)};
+    \addplot[guia, very thick, domain=12.3:21.7, samples=120] {gauss(16,3.0984)};
+    \addplot[vermell, very thick] coordinates {(18.5,0) (18.5,0.118)};
+    \node[guia] at (axis cs:12.28,0.025) {$\cdots$};
+    \node[vermell, anchor=south west] at (axis cs:18.5,0.108) {$P(X\leq 18)\approx P(X'\leq 18{,}5)$};
+  \end{axis}
+\end{tikzpicture}
+\end{document}
