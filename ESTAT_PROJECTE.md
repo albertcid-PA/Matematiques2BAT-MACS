@@ -16,6 +16,7 @@ Totes verificades al web públic. Les anteriors al 19 de novembre de 2026 conste
 
 | Data | Commit | Canvi |
 |:--|:--|:--|
+| 4/12/2026 | `661f9d0` | Requadre «Genera exercicis nous amb una IA» a la pràctica de probabilitat i estadística; portada del recull actualitzada (PDF `?v=2`). **Pendent de verificar al web públic:** el desplegament de GitHub Pages d'aquest commit ha fallat dues vegades («Deployment failed, try again later»), tot i que el web s'hi construeix bé. |
 | 4/12/2026 | `e39ced9` | Pràctica de probabilitat i estadística en una sola pàgina, amb els problemes PAU al final, i recull d'enunciats en PDF (`?v=1`), ordinari i en lletra gran. Substitueix les pàgines `exercicis/` i `problemes-pau/`, que ja no existeixen. Comprovat a `probabilitat-estadistica/per-practicar/exercicis_probabilitat/` i als PDF públics. |
 | 4/12/2026 | `d1213e3` | Eines del bloc de probabilitat i estadística en construcció (sis pàgines); retirat el primer resolutor (`a4f45dd`). Comprovat a `probabilitat-estadistica/eines/`. |
 | 4/12/2026 | `7ddfeac` | Exercicis 7.1–7.28 i 8.1–8.24 i problemes PAU.PE.12–34, amb solucions. Ara a la pàgina única de pràctica. |
