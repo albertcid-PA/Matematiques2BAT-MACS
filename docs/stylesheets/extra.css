@@ -1197,6 +1197,294 @@
   overflow-y: hidden;
 }
 
+/* Resolutor de probabilitat */
+.md-typeset .pb-tool {
+  --pb-first: #3344aa;
+  --pb-second: #1f7a4d;
+  --pb-main: #b3262b;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .pb-tool {
+  --pb-first: #9aa8ff;
+  --pb-second: #63c491;
+  --pb-main: #ff8a8a;
+}
+
+.md-typeset .pb-tool .fa-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: visible;
+}
+
+.md-typeset .pb-tool .fa-mode-tab {
+  min-width: 0;
+  padding-inline: 0.4rem;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.25;
+}
+
+.md-typeset .pb-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.2rem;
+  margin-block: 0.6rem;
+}
+
+.md-typeset .pb-tool .fa-help code {
+  white-space: nowrap;
+}
+
+.md-typeset .pb-choice {
+  gap: 0.45rem;
+}
+
+.md-typeset .pb-size,
+.md-typeset .pb-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.md-typeset .pb-tool select {
+  width: auto;
+  min-height: 2rem;
+  padding-block: 0.2rem;
+}
+
+.md-typeset .pb-tool input[type="text"] {
+  min-height: 2.05rem;
+  padding-inline: 0.4rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.md-typeset .pb-tool .pb-size input[type="text"] {
+  flex: 0 0 4rem;
+  width: 4rem;
+}
+
+.md-typeset .pb-branches {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.md-typeset .pb-branch {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  max-width: 30rem;
+  padding: 0.5rem 0.75rem 0.7rem;
+  border: 1px solid var(--fa-border);
+  border-radius: 0.55rem;
+  background: var(--fa-surface);
+}
+
+.md-typeset .pb-branch label > span,
+.md-typeset .pb-event-grid label > span {
+  display: block;
+  margin-bottom: 0.15rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.md-typeset .pb-table-entry {
+  overflow-x: auto;
+}
+
+.md-typeset .pb-table-entry table:not([class]) {
+  display: table;
+  width: auto;
+  margin: 0;
+  font-size: inherit;
+}
+
+.md-typeset .pb-table-entry table:not([class]) th,
+.md-typeset .pb-table-entry table:not([class]) td {
+  min-width: 0;
+  padding: 0.3rem;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.md-typeset .pb-tool .pb-table-entry input[type="text"] {
+  width: 4.4rem;
+}
+
+.md-typeset .pb-group {
+  min-width: 0;
+  margin: 0.6rem 0;
+  padding: 0.4rem 0.75rem 0.7rem;
+  border: 1px solid var(--fa-border);
+  border-radius: 0.55rem;
+  background: var(--fa-surface);
+}
+
+.md-typeset .pb-group legend {
+  padding-inline: 0.3rem;
+  font-size: 0.85em;
+  font-weight: 700;
+}
+
+.md-typeset .pb-event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr));
+  gap: 0.6rem;
+}
+
+.md-typeset .pb-examples {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.md-typeset .pb-operations {
+  margin-block: 0.4rem;
+}
+
+.md-typeset .pb-result-table table:not([class]) {
+  display: table;
+  width: auto;
+  min-width: 0;
+  font-size: inherit;
+}
+
+.md-typeset .pb-result-table table:not([class]) th,
+.md-typeset .pb-result-table table:not([class]) td {
+  min-width: 0;
+  text-align: center;
+}
+
+.md-typeset .pb-result-table .pb-added {
+  color: var(--pb-main);
+}
+
+.md-typeset .pb-drawing {
+  max-width: 31rem;
+  margin: 0.6rem auto;
+}
+
+.md-typeset .pb-drawing--venn {
+  max-width: 24rem;
+}
+
+.md-typeset .pb-drawing svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.md-typeset .pb-drawing text {
+  fill: var(--md-default-fg-color);
+  font-family: KaTeX_Main, "Times New Roman", serif;
+  font-size: 15px;
+}
+
+.md-typeset .pb-drawing .pb-name {
+  font-family: KaTeX_Math, "Times New Roman", serif;
+  font-size: 18px;
+  font-style: italic;
+}
+
+.md-typeset .pb-drawing .pb-label {
+  text-anchor: middle;
+}
+
+.md-typeset .pb-drawing .pb-heading {
+  fill: var(--md-default-fg-color--light);
+  text-anchor: middle;
+}
+
+.md-typeset .pb-drawing .pb-heading--start {
+  text-anchor: start;
+}
+
+.md-typeset .pb-drawing .pb-edge {
+  fill: none;
+  stroke: var(--md-default-fg-color--light);
+  stroke-width: 1.2;
+}
+
+.md-typeset .pb-drawing .pb-circle {
+  fill: none;
+  stroke-width: 2;
+}
+
+.md-typeset .pb-drawing .pb-bar {
+  stroke-width: 1.2;
+}
+
+.md-typeset .pb-drawing line.pb-first,
+.md-typeset .pb-drawing circle.pb-first {
+  stroke: var(--pb-first);
+}
+
+.md-typeset .pb-drawing line.pb-second,
+.md-typeset .pb-drawing circle.pb-second {
+  stroke: var(--pb-second);
+}
+
+.md-typeset .pb-drawing text.pb-first {
+  fill: var(--pb-first);
+}
+
+.md-typeset .pb-drawing text.pb-second {
+  fill: var(--pb-second);
+}
+
+.md-typeset .pb-drawing text.pb-muted {
+  fill: var(--md-default-fg-color--light);
+}
+
+.md-typeset .pb-drawing text.pb-path--main,
+.md-typeset .pb-drawing text.pb-both {
+  fill: var(--pb-main);
+}
+
+.md-typeset .pb-tool .dt-step-card .fa-formula {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.md-typeset .pb-tool .dt-step-card {
+  margin-left: 0;
+}
+
+@media screen and (max-width: 30rem) {
+  .md-typeset .pb-tool .fa-mode-tab {
+    padding-inline: 0.1rem;
+    font-size: 0.8em;
+  }
+
+  .md-typeset .pb-tool .fa-input-card {
+    padding-inline: 0.7rem;
+  }
+
+  .md-typeset .pb-table-entry table:not([class]) th,
+  .md-typeset .pb-table-entry table:not([class]) td {
+    padding: 0.2rem 0.12rem;
+  }
+
+  .md-typeset .pb-tool .pb-table-entry input[type="text"] {
+    width: 3.05rem;
+    padding-inline: 0.1rem;
+  }
+
+  .md-typeset .pb-result-table table:not([class]) th,
+  .md-typeset .pb-result-table table:not([class]) td {
+    padding-inline: 0.45rem;
+  }
+
+  .md-typeset .pb-drawing text {
+    font-size: 17px;
+  }
+
+  .md-typeset .pb-drawing .pb-name {
+    font-size: 19px;
+  }
+}
+
 /* Calculadora de matrius */
 .md-typeset .mc-tool [data-mc-panel][hidden] {
   display: none !important;

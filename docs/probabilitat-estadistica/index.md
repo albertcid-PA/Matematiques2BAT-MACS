@@ -12,3 +12,7 @@ Aquest bloc reuneix la probabilitat, les distribucions i la inferència estadís
 
 - [**Exercicis dels temes 6, 7 i 8**](exercicis.md) — col·lecció completa d'exercicis de probabilitat i estadística, agrupats per tema.
 - [**Problemes PAU**](problemes-pau.md) — problemes de probabilitat i estadística de les PAU, identificats amb l'any i la convocatòria.
+
+## Laboratori de mates
+
+- [**Resolutor de probabilitat**](eines/resolutor-probabilitat.md) — resolució pas a pas amb diagrames d'arbre i el teorema de Bayes, taules de contingència o dos esdeveniments.

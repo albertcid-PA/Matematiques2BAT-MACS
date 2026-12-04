@@ -16,7 +16,7 @@ Aquesta guia descriu el funcionament verificable del repositori. Els criteris do
 | Figures | `.tex` dins de `figures/tikz/` | SVG a la mateixa ruta relativa dins de `docs/img/`; consulta [GUIA_GRAFIQUES.md](GUIA_GRAFIQUES.md). |
 | Navegació i configuració | `zensical.toml` | Menús, tema, extensions i càrrega dels recursos. |
 | Estils comuns i impressió | `docs/stylesheets/extra.css` | Estils de pantalla i del recull d'exercicis en PDF. Els PDF de teoria fan servir `sources/llibre/apunts.sty`. |
-| Eines interactives | `docs/javascripts/` i pàgines de `docs/calcul/eines/` o `docs/algebra-lineal/eines/` | Revisa també els carregadors i la inclusió dels scripts quan modifiquis una eina. `function-analyzer-loader.js` carrega MathLive des del CDN de jsDelivr; sense MathLive, les eines tornen al camp de text. |
+| Eines interactives | `docs/javascripts/` i pàgines de `docs/calcul/eines/`, `docs/algebra-lineal/eines/` o `docs/probabilitat-estadistica/eines/` | Revisa també els carregadors i la inclusió dels scripts quan modifiquis una eina. `function-analyzer-loader.js` carrega MathLive des del CDN de jsDelivr; sense MathLive, les eines tornen al camp de text. |
 
 Els resultats de `sources/generated/` i els recursos publicables estan versionats; `site/`, `tmp/`, `output/`, `.venv/` i `materials/` estan ignorats per Git.
 

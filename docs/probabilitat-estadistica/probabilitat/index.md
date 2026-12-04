@@ -36,3 +36,4 @@ En aquest tema aprendrem a descriure situacions en què intervé l'atzar, a calc
 
 - [**Exercicis del tema 6**](../exercicis.md#tema-6-probabilitat-i-teorema-de-bayes) — exercicis i problemes amb les solucions pas a pas desplegables.
 - [**Problemes PAU del tema 6**](../problemes-pau.md#tema-6-probabilitat-i-teorema-de-bayes) — problemes de les PAU que es resolen amb els continguts d'aquest tema, amb les solucions pas a pas desplegables.
+- [**Resolutor de probabilitat**](../eines/resolutor-probabilitat.md) — eina per comprovar pas a pas els teus exercicis.
