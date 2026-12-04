@@ -1,0 +1,29 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{guia}{HTML}{6B7280}
+
+% Cercles G (el Guiu) i R (el Roc) dins del rectangle de l'espai mostral
+\newcommand{\cercleA}{(1.75,1.45) circle (1)}
+\newcommand{\cercleB}{(2.95,1.45) circle (1)}
+\newcommand{\rectangle}{(0,0) rectangle (4.7,2.9)}
+\newcommand{\contorns}{%
+  \draw[black!55, thick] \rectangle;
+  \draw[blau, very thick] \cercleA;
+  \draw[verd, very thick] \cercleB;
+  \node[blau] at (0.75,2.45) {$G$};
+  \node[verd!80!black] at (3.95,2.45) {$R$};
+  \node[guia] at (0.28,0.28) {$E$};}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.5]
+  \contorns
+  \node at (1.35,1.45) {$0{,}25$};
+  \node[vermell] at (2.35,1.45) {$0{,}25$};
+  \node at (3.35,1.45) {$0{,}35$};
+  \node at (4.15,0.4) {$0{,}15$};
+\end{tikzpicture}
+\end{document}

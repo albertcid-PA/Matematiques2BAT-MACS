@@ -12,6 +12,7 @@ Aquesta guia descriu el funcionament verificable del repositori. Els criteris do
 | Requadre «Genera exercicis nous amb una IA» | Funció `ai_practice_block` de `scripts/genera_pagines_practica.py` | Genera el bloc de la pràctica de càlcul. El d'`exercicis_algebra.md` es va generar amb la mateixa funció i s'hi va enganxar: si canvia el text comú, actualitza tots dos. |
 | Pràctica d'àlgebra lineal | `docs/algebra-lineal/per-practicar/exercicis_algebra.md` | Edició directa (enunciats i solucions). `scripts/genera_pdf_recull_algebra.py` en treu els enunciats a `sources/generated/recull-enunciats-algebra.md` i genera els PDF del recull. Els enllaços al PDF, amb `?v=n`, són a l'inici de la mateixa pàgina. |
 | Exercicis de probabilitat i estadística | `docs/probabilitat-estadistica/exercicis.md` | Edició directa (enunciats i solucions). Encara no té recull en PDF. |
+| Problemes PAU de probabilitat i estadística | `docs/probabilitat-estadistica/problemes-pau.md` | Edició directa (enunciats i solucions). Encara no té recull en PDF. |
 | Figures | `.tex` dins de `figures/tikz/` | SVG a la mateixa ruta relativa dins de `docs/img/`; consulta [GUIA_GRAFIQUES.md](GUIA_GRAFIQUES.md). |
 | Navegació i configuració | `zensical.toml` | Menús, tema, extensions i càrrega dels recursos. |
 | Estils comuns i impressió | `docs/stylesheets/extra.css` | Estils de pantalla i del recull d'exercicis en PDF. Els PDF de teoria fan servir `sources/llibre/apunts.sty`. |
