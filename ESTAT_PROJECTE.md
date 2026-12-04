@@ -16,6 +16,7 @@ Totes verificades al web públic. Les anteriors al 19 de novembre de 2026 conste
 
 | Data | Commit | Canvi |
 |:--|:--|:--|
+| 4/12/2026 | `d85f998` | Teoria del tema 6 (sis pàgines, figures 6.1–6.10), PDF dels apunts (`?v=1`) i exercicis 6.1–6.29 amb solucions. Comprovat a `probabilitat-estadistica/probabilitat/`, `probabilitat-estadistica/exercicis/` i al PDF públic. |
 | 30/11/2026 | `17a8f37` | Requadre «Recursos per continuar practicant» al final dels dos reculls d'enunciats d'àlgebra en PDF (`?v=3`). Comprovat a `algebra-lineal/per-practicar/exercicis_algebra/` i als PDF públics. |
 | 30/11/2026 | `c3aa9a5` | PAU.C.13 (ingressos i costos) a «Comparació de dos models», amb la figura PAU.C.5; renumeració de PAU.C.14–17 i de les figures PAU.C.6–8; reculls de càlcul regenerats. Comprovat a `calcul/per-practicar/exercicis_calcul/`. |
 | 28/11/2026 | `a9ed58f` | Camps MathLive, teclat de calculadora i coeficients literals a l'analitzador i al derivador (`calcul/eines/`). |
@@ -34,7 +35,8 @@ Totes verificades al web públic. Les anteriors al 19 de novembre de 2026 conste
 |:--|:--|
 | Càlcul, temes 1–3 | Teoria, pràctica amb solucions desplegables (PAU.C.1–16), eines interactives i PDF dels apunts i dels reculls d'enunciats. |
 | Àlgebra lineal, temes 4 i 5 | Teoria, pràctica amb solucions desplegables (4.1–4.12, 5.1–5.27, PAU.AL.1–27), eines interactives i PDF dels apunts i dels reculls d'enunciats. |
-| Probabilitat i estadística, temes 6–8 | Pàgines «En preparació» amb el contingut previst. No assumir que aquest temari està desenvolupat; redactar-lo quan el professor ho demani. |
+| Probabilitat i estadística, tema 6 | Teoria (sis pàgines, figures 6.1–6.9) i PDF dels apunts. Segueix l'ordre i els tipus d'exercici treballats el curs 2025-26 segons el diari de `materials/`, amb dades i contextos propis. Exercicis 6.1–6.29 (figura 6.10) amb solucions desplegables a `docs/probabilitat-estadistica/exercicis.md`. Falten els problemes PAU, el recull d'enunciats en PDF del bloc i el requadre de *prompts* d'IA. |
+| Probabilitat i estadística, temes 7 i 8 | Pàgines «En preparació» amb el contingut previst. No assumir que aquest temari està desenvolupat; redactar-lo quan el professor ho demani. |
 | Preparació d'exàmens | `pp1-1.md`, `pp1-2.md` i `pt1.md` (proves parcials 1 i 2 i prova trimestral del 1r trimestre de càlcul). |
 
 La presència dels fitxers no implica una auditoria completa del contingut matemàtic ni de la sincronització de tots els PDF.
@@ -69,8 +71,8 @@ Exàmens i solucionaris a Google Drive; fonts a `tmp/` i PDF a `output/pdf/`, ig
 | Element | Estat |
 |:--|:--|
 | Figures | La 2.11 té $x=1$ molt a prop de la corba; les 1.5 i 1.8 tenen alguna etiqueta justa, però llegible. En mode fosc, el filtre fa la corba principal més lila i el verd més fosc que els colors de referència. |
+| PDF del tema 6 | El títol de la portada ocupa dues línies i la primera surt massa espaiada, perquè `apunts.sty` el justifica. Corregir-ho obliga a regenerar els PDF de tots els temes. |
 | PDF del tema 2 | La figura 2.18 queda sola a la darrera pàgina. |
 | Taula de l'exemple 3 del tema 2 | Té vuit columnes i es desplaça horitzontalment a 1280 px. |
-| `genera_pdf_tema.py` | Detecta temes nous des de `zensical.toml`; provat amb temes de mentida, encara no amb cap tema real nou. |
 | Emmagatzematge de GitHub Actions | Comprovació de l'espai dels artefactes pendent des del 29 d'octubre de 2026. |
 | Converses antigues | La recuperació de context de l'1 de novembre de 2026 és parcial; les recomanacions de repartir feina entre models eren propostes de l'assistent, no criteris del professor. Abans d'esborrar converses de Codex, conservar-ne els adjunts o acords no recuperats. |
