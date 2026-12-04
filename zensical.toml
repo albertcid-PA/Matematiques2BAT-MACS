@@ -71,8 +71,25 @@ nav = [
       { "Probabilitat total i teorema de Bayes" = "probabilitat-estadistica/probabilitat/05_probabilitat-total-bayes.md" },
       { "Problemes de probabilitat" = "probabilitat-estadistica/probabilitat/06_problemes-probabilitat.md" },
     ] },
-    { "7. Distribucions de probabilitat" = "probabilitat-estadistica/distribucions/index.md" },
-    { "8. Inferència estadística" = "probabilitat-estadistica/inferencia/index.md" },
+    { "7. Distribucions de probabilitat" = [
+      { "Índex" = "probabilitat-estadistica/distribucions/index.md" },
+      { "Variables aleatòries" = "probabilitat-estadistica/distribucions/01_variables-aleatories.md" },
+      { "Distribució binomial" = "probabilitat-estadistica/distribucions/02_distribucio-binomial.md" },
+      { "Distribució normal" = "probabilitat-estadistica/distribucions/03_distribucio-normal.md" },
+      { "Tipificació de la variable" = "probabilitat-estadistica/distribucions/04_tipificacio.md" },
+      { "Aproximació de la binomial per la normal" = "probabilitat-estadistica/distribucions/05_aproximacio-binomial.md" },
+      { "Problemes de distribucions" = "probabilitat-estadistica/distribucions/06_problemes-distribucions.md" },
+      { "Taula de la normal" = "probabilitat-estadistica/distribucions/07_taula-normal.md" },
+    ] },
+    { "8. Inferència estadística" = [
+      { "Índex" = "probabilitat-estadistica/inferencia/index.md" },
+      { "Població, mostra i mostreig" = "probabilitat-estadistica/inferencia/01_mostreig.md" },
+      { "Distribució de la mitjana i de la proporció mostrals" = "probabilitat-estadistica/inferencia/02_distribucions-mostrals.md" },
+      { "Interval de confiança per a la mitjana" = "probabilitat-estadistica/inferencia/03_interval-mitjana.md" },
+      { "Interval de confiança per a la proporció" = "probabilitat-estadistica/inferencia/04_interval-proporcio.md" },
+      { "Error màxim i mida de la mostra" = "probabilitat-estadistica/inferencia/05_error-mida-mostra.md" },
+      { "Problemes d'inferència" = "probabilitat-estadistica/inferencia/06_problemes-inferencia.md" },
+    ] },
     { "Per practicar" = [
       { "Índex" = "probabilitat-estadistica/per-practicar/index.md" },
       { "Exercicis dels temes 6, 7 i 8" = "probabilitat-estadistica/exercicis.md" },
@@ -81,6 +98,11 @@ nav = [
     { "Laboratori de mates" = [
       { "Índex" = "probabilitat-estadistica/eines/index.md" },
       { "Resolutor de probabilitat" = "probabilitat-estadistica/eines/resolutor-probabilitat.md" },
+      { "Simulador d'experiments aleatoris" = "probabilitat-estadistica/eines/simulador-experiments.md" },
+      { "Explorador de la distribució binomial" = "probabilitat-estadistica/eines/explorador-binomial.md" },
+      { "Explorador de la distribució normal" = "probabilitat-estadistica/eines/explorador-normal.md" },
+      { "Simulador de mostres" = "probabilitat-estadistica/eines/simulador-mostres.md" },
+      { "Intervals de confiança" = "probabilitat-estadistica/eines/intervals-confianca.md" },
     ] },
   ] },
   { "Preparació d'exàmens" = [
@@ -99,13 +121,12 @@ extra_javascript = [
   "javascripts/linear-system-loader.js?v=1",
   "javascripts/matrix-equation-isolator-loader.js?v=2",
   "javascripts/matrix-calculator-loader.js?v=1",
-  "javascripts/probability-loader.js?v=1",
   "javascripts/navigation-hybrid.js?v=2",
 ]
 
 extra_css = [
   "https://unpkg.com/katex@0/dist/katex.min.css",
-  "stylesheets/extra.css?v=49",
+  "stylesheets/extra.css?v=50",
 ]
 
 [project.theme]
