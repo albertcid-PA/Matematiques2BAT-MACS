@@ -4,7 +4,7 @@ En aquesta pàgina tens els enunciats del bloc de probabilitat i estadística i 
 
 <div class="practice-actions" markdown="1">
 
-[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_probabilitat.pdf?v=1){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_probabilitat_lletra_gran.pdf?v=1){ target="_blank" rel="noopener" }
+[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_probabilitat.pdf?v=2){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_probabilitat_lletra_gran.pdf?v=2){ target="_blank" rel="noopener" }
 
 </div>
 
@@ -4492,6 +4492,72 @@ $$
     Ara $8{,}6$ és més gran que tots els valors de l'interval. Amb un nivell de confiança del $95\,\%$, **podem desmentir** l'informe: la mitjana és més petita.
 
     La mostra és quatre vegades més gran i l'interval, la meitat d'ample. Amb una estimació més precisa, la mateixa diferència ja és suficient per descartar el valor de l'informe.
+
+!!! tip "Genera exercicis nous amb una IA"
+
+    Tria què vols practicar, obre el desplegable i copia les instruccions amb el botó de la dreta. Enganxa-les a l'assistent d'IA que facis servir (ChatGPT, Gemini, Copilot, Claude...): et proposarà exercicis nous a partir dels apunts del web i et guiarà pas a pas, sense donar-te la solució de seguida.
+
+    ??? note "Esdeveniments i càlcul de probabilitats"
+
+        ```text
+        Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat a Catalunya. Llegeix els apunts i els exercicis del bloc de probabilitat i estadística d'aquest web: https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/ i https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/per-practicar/exercicis_probabilitat/. Si no pots obrir els enllaços, digues-m'ho i et copiaré el contingut. Vull practicar exercicis d'operacions amb esdeveniments i de càlcul de probabilitats amb la regla de Laplace i les propietats de la probabilitat. Proposa'm exercicis nous d'aquest tipus, del mateix nivell que els del web, amb dades diferents, sense copiar-los i sense continguts que no apareguin als apunts. Fes servir la notació dels apunts i escriu en català, amb coma decimal. Proposa una sola pregunta cada vegada i espera el meu procediment. Si m'equivoco, assenyala el primer pas incorrecte i dona'm una pista breu; mostra la resolució completa només quan l'hagi acabat o te la demani. Revisa els teus càlculs abans de donar-me cap resultat.
+        ```
+
+    ??? note "Probabilitat condicionada"
+
+        ```text
+        Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat a Catalunya. Llegeix els apunts i els exercicis del bloc de probabilitat i estadística d'aquest web: https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/ i https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/per-practicar/exercicis_probabilitat/. Si no pots obrir els enllaços, digues-m'ho i et copiaré el contingut. Vull practicar exercicis de probabilitat condicionada, d'independència d'esdeveniments i de taules de contingència. Espera que defineixi els esdeveniments i escrigui les dades amb la notació adequada abans de calcular. Proposa'm exercicis nous d'aquest tipus, del mateix nivell que els del web, amb dades diferents, sense copiar-los i sense continguts que no apareguin als apunts. Fes servir la notació dels apunts i escriu en català, amb coma decimal. Proposa una sola pregunta cada vegada i espera el meu procediment. Si m'equivoco, assenyala el primer pas incorrecte i dona'm una pista breu; mostra la resolució completa només quan l'hagi acabat o te la demani. Revisa els teus càlculs abans de donar-me cap resultat.
+        ```
+
+    ??? note "Diagrames d'arbre i teorema de Bayes"
+
+        ```text
+        Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat a Catalunya. Llegeix els apunts i els exercicis del bloc de probabilitat i estadística d'aquest web: https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/ i https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/per-practicar/exercicis_probabilitat/. Si no pots obrir els enllaços, digues-m'ho i et copiaré el contingut. Vull practicar problemes d'experiments compostos, de probabilitat total i del teorema de Bayes. Espera que defineixi els esdeveniments i dibuixi o descrigui el diagrama d'arbre abans de calcular. Proposa'm exercicis nous d'aquest tipus, del mateix nivell que els del web, amb dades diferents, sense copiar-los i sense continguts que no apareguin als apunts. Fes servir la notació dels apunts i escriu en català, amb coma decimal. Proposa una sola pregunta cada vegada i espera el meu procediment. Si m'equivoco, assenyala el primer pas incorrecte i dona'm una pista breu; mostra la resolució completa només quan l'hagi acabat o te la demani. Revisa els teus càlculs abans de donar-me cap resultat.
+        ```
+
+    ??? note "Variables aleatòries i distribució binomial"
+
+        ```text
+        Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat a Catalunya. Llegeix els apunts i els exercicis del bloc de probabilitat i estadística d'aquest web: https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/ i https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/per-practicar/exercicis_probabilitat/. Si no pots obrir els enllaços, digues-m'ho i et copiaré el contingut. Vull practicar exercicis de variables aleatòries discretes i de la distribució binomial. Espera que defineixi la variable i justifiqui quina distribució segueix abans de calcular. Proposa'm exercicis nous d'aquest tipus, del mateix nivell que els del web, amb dades diferents, sense copiar-los i sense continguts que no apareguin als apunts. Fes servir la notació dels apunts i escriu en català, amb coma decimal. Proposa una sola pregunta cada vegada i espera el meu procediment. Si m'equivoco, assenyala el primer pas incorrecte i dona'm una pista breu; mostra la resolució completa només quan l'hagi acabat o te la demani. Revisa els teus càlculs abans de donar-me cap resultat.
+        ```
+
+    ??? note "Distribució normal"
+
+        ```text
+        Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat a Catalunya. Llegeix els apunts i els exercicis del bloc de probabilitat i estadística d'aquest web: https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/ i https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/per-practicar/exercicis_probabilitat/. Si no pots obrir els enllaços, digues-m'ho i et copiaré el contingut. Vull practicar exercicis de la distribució normal: tipificació, càlcul de probabilitats, obtenció d'un valor a partir d'un percentatge i intervals característics. Si cal la taula de la distribució normal, dona'm només els valors que et demani. Proposa'm exercicis nous d'aquest tipus, del mateix nivell que els del web, amb dades diferents, sense copiar-los i sense continguts que no apareguin als apunts. Fes servir la notació dels apunts i escriu en català, amb coma decimal. Proposa una sola pregunta cada vegada i espera el meu procediment. Si m'equivoco, assenyala el primer pas incorrecte i dona'm una pista breu; mostra la resolució completa només quan l'hagi acabat o te la demani. Revisa els teus càlculs abans de donar-me cap resultat.
+        ```
+
+    ??? note "Aproximació de la binomial per la normal"
+
+        ```text
+        Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat a Catalunya. Llegeix els apunts i els exercicis del bloc de probabilitat i estadística d'aquest web: https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/ i https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/per-practicar/exercicis_probabilitat/. Si no pots obrir els enllaços, digues-m'ho i et copiaré el contingut. Vull practicar exercicis d'aproximació de la binomial per la normal. Indica a cada enunciat si cal fer la correcció de continuïtat i espera que comprovi si es pot aproximar. Si cal la taula de la distribució normal, dona'm només els valors que et demani. Proposa'm exercicis nous d'aquest tipus, del mateix nivell que els del web, amb dades diferents, sense copiar-los i sense continguts que no apareguin als apunts. Fes servir la notació dels apunts i escriu en català, amb coma decimal. Proposa una sola pregunta cada vegada i espera el meu procediment. Si m'equivoco, assenyala el primer pas incorrecte i dona'm una pista breu; mostra la resolució completa només quan l'hagi acabat o te la demani. Revisa els teus càlculs abans de donar-me cap resultat.
+        ```
+
+    ??? note "Distribució de la mitjana i de la proporció mostrals"
+
+        ```text
+        Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat a Catalunya. Llegeix els apunts i els exercicis del bloc de probabilitat i estadística d'aquest web: https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/ i https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/per-practicar/exercicis_probabilitat/. Si no pots obrir els enllaços, digues-m'ho i et copiaré el contingut. Vull practicar exercicis de mostreig i de la distribució de la mitjana i de la proporció mostrals. Si cal la taula de la distribució normal, dona'm només els valors que et demani. Proposa'm exercicis nous d'aquest tipus, del mateix nivell que els del web, amb dades diferents, sense copiar-los i sense continguts que no apareguin als apunts. Fes servir la notació dels apunts i escriu en català, amb coma decimal. Proposa una sola pregunta cada vegada i espera el meu procediment. Si m'equivoco, assenyala el primer pas incorrecte i dona'm una pista breu; mostra la resolució completa només quan l'hagi acabat o te la demani. Revisa els teus càlculs abans de donar-me cap resultat.
+        ```
+
+    ??? note "Intervals de confiança"
+
+        ```text
+        Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat a Catalunya. Llegeix els apunts i els exercicis del bloc de probabilitat i estadística d'aquest web: https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/ i https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/per-practicar/exercicis_probabilitat/. Si no pots obrir els enllaços, digues-m'ho i et copiaré el contingut. Vull practicar problemes d'intervals de confiança per a la mitjana i per a la proporció, en què també hagi d'interpretar l'interval o decidir si una afirmació és compatible amb les dades. Fes servir els valors crítics dels apunts: 1,645 per al 90 %, 1,96 per al 95 % i 2,58 per al 99 %. Proposa'm exercicis nous d'aquest tipus, del mateix nivell que els del web, amb dades diferents, sense copiar-los i sense continguts que no apareguin als apunts. Fes servir la notació dels apunts i escriu en català, amb coma decimal. Proposa una sola pregunta cada vegada i espera el meu procediment. Si m'equivoco, assenyala el primer pas incorrecte i dona'm una pista breu; mostra la resolució completa només quan l'hagi acabat o te la demani. Revisa els teus càlculs abans de donar-me cap resultat.
+        ```
+
+    ??? note "Error màxim i mida de la mostra"
+
+        ```text
+        Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat a Catalunya. Llegeix els apunts i els exercicis del bloc de probabilitat i estadística d'aquest web: https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/ i https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/per-practicar/exercicis_probabilitat/. Si no pots obrir els enllaços, digues-m'ho i et copiaré el contingut. Vull practicar exercicis d'error màxim i de càlcul de la mida de la mostra, per a la mitjana i per a la proporció. Fes servir els valors crítics dels apunts: 1,645 per al 90 %, 1,96 per al 95 % i 2,58 per al 99 %. Proposa'm exercicis nous d'aquest tipus, del mateix nivell que els del web, amb dades diferents, sense copiar-los i sense continguts que no apareguin als apunts. Fes servir la notació dels apunts i escriu en català, amb coma decimal. Proposa una sola pregunta cada vegada i espera el meu procediment. Si m'equivoco, assenyala el primer pas incorrecte i dona'm una pista breu; mostra la resolució completa només quan l'hagi acabat o te la demani. Revisa els teus càlculs abans de donar-me cap resultat.
+        ```
+
+    ??? note "Problema tipus PAU"
+
+        ```text
+        Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat a Catalunya. Llegeix els apunts i els exercicis del bloc de probabilitat i estadística d'aquest web: https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/ i https://albertcid-pa.github.io/Matematiques2BAT-MACS/probabilitat-estadistica/per-practicar/exercicis_probabilitat/. Si no pots obrir els enllaços, digues-m'ho i et copiaré el contingut. Vull practicar problemes tipus PAU d'aquest bloc. Crea un problema nou, contextualitzat i amb diversos apartats, de l'estil dels de l'apartat «Problemes PAU» del web, amb dades diferents, sense copiar-los i sense continguts que no apareguin als apunts. Indica la puntuació de cada apartat. Fes servir la notació dels apunts i escriu en català, amb coma decimal. Presenta l'enunciat sencer i, després, ves apartat per apartat: espera el meu procediment de cada apartat abans de passar al següent. Si m'equivoco, assenyala el primer pas incorrecte i dona'm una pista breu; mostra la resolució completa només quan l'hagi acabat o te la demani. Revisa els teus càlculs abans de donar-me cap resultat.
+        ```
+
+    La IA es pot equivocar. Comprova els resultats amb la calculadora i la [taula de la distribució normal](../distribucions/07_taula-normal.md) i, si tens dubtes, pregunta-ho a classe.
 
 !!! note "Recursos per continuar practicant"
 

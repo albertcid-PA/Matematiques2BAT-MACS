@@ -297,10 +297,16 @@ def trailing_resources(path: Path) -> str:
 WEB = "https://albertcid-pa.github.io/Matematiques2BAT-MACS/"
 
 
-def ai_practice_block(block: str, pages: tuple[str, str], topics: list[tuple[str, str]]) -> str:
+def ai_practice_block(
+    block: str,
+    pages: tuple[str, str],
+    topics: list[tuple[str, str]],
+    check: str = "amb les eines del [Laboratori de mates](../eines/index.md)",
+) -> str:
     """Requadre final amb un prompt d'IA per a cada tipus d'exercici i un per a problemes tipus PAU.
 
-    El bloc del final d'`exercicis_algebra.md` s'ha generat amb aquesta funció: si canvies el text, regenera-l'hi.
+    Els blocs del final d'`exercicis_algebra.md` i d'`exercicis_probabilitat.md` s'han generat amb aquesta funció:
+    si canvies el text, actualitza'ls-hi. `check` diu com es poden comprovar els resultats.
     """
     intro = (
         "Actua com a professor de Matemàtiques Aplicades a les Ciències Socials II de 2n de batxillerat "
@@ -342,8 +348,7 @@ def ai_practice_block(block: str, pages: tuple[str, str], topics: list[tuple[str
         parts += ["", f'    ??? note "{title}"', "", "        ```text", f"        {prompt}", "        ```"]
     parts += [
         "",
-        "    La IA es pot equivocar. Comprova els resultats amb les eines del "
-        "[Laboratori de mates](../eines/index.md) i, si tens dubtes, pregunta-ho a classe.",
+        f"    La IA es pot equivocar. Comprova els resultats {check} i, si tens dubtes, pregunta-ho a classe.",
     ]
     return "\n".join(parts)
 
