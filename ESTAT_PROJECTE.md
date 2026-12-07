@@ -69,6 +69,7 @@ Exàmens i solucionaris a Google Drive; fonts a `tmp/` i PDF a `output/pdf/`, ig
 
 ## Decisions pendents del professor
 
+- Revisar el bloc de probabilitat i estadística. Mentrestant, `docs/javascripts/avis-en-revisio.js` hi mostra l'avís «En construcció» (excepte a les eines, que ja en porten un); quan el professor el doni per revisat, cal eliminar el fitxer i la seva línia a `zensical.toml`.
 - Confirmar el nom de la prova de `pt1.md`.
 - Aplicar o no l'enunciat literal als problemes PAU de càlcul, que ara són adaptats.
 - Incorporar o no l'exercici 4, opció B, a) de la PAU 2025 ordinària, sèrie 4 (fàbrica de pasta, sistemes).

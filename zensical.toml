@@ -120,6 +120,7 @@ extra_javascript = [
   "javascripts/matrix-equation-isolator-loader.js?v=2",
   "javascripts/matrix-calculator-loader.js?v=1",
   "javascripts/navigation-hybrid.js?v=2",
+  "javascripts/avis-en-revisio.js?v=1",
 ]
 
 extra_css = [
