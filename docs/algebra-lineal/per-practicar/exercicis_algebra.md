@@ -4,7 +4,7 @@ En aquesta pàgina tens els enunciats del bloc d'àlgebra lineal i els problemes
 
 <div class="practice-actions" markdown="1">
 
-[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_algebra.pdf?v=3){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_algebra_lletra_gran.pdf?v=3){ target="_blank" rel="noopener" }
+[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_algebra.pdf?v=4){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_algebra_lletra_gran.pdf?v=4){ target="_blank" rel="noopener" }
 
 </div>
 
@@ -96,7 +96,9 @@ $$
 En aquests exercicis hauràs d'intercanviar files quan el pivot sigui zero o quan una altra fila ofereixi un pivot igual a $1$, i combinar files amb els dos coeficients per evitar fraccions.
 
 **4.4.**
-Resol pel mètode de Gauss i classifica el sistema:
+Resol pel mètode de Gauss i classifica cada sistema:
+
+**a)**
 
 $$
 \begin{cases}
@@ -106,7 +108,29 @@ x+4y+3z=-2
 \end{cases}
 $$
 
+**b)**
+
+$$
+\begin{cases}
+3y+2z=4\\
+2x+3y-z=9\\
+3x+2y+2z=5
+\end{cases}
+$$
+
+**c)**
+
+$$
+\begin{cases}
+2x+y+z=6\\
+4x+2y-z=3\\
+3x-2y+2z=14
+\end{cases}
+$$
+
 ??? example "Mostra la solució pas a pas de l'exercici 4.4"
+    **Apartat a)**
+
     La tercera equació té coeficient $1$ a la $x$. Si la posem a la primera fila, el pivot és $1$ i podem fer zeros sense fraccions:
 
     $$
@@ -203,20 +227,8 @@ $$
 
     El sistema és compatible determinat.
 
----
+    **Apartat b)**
 
-**4.5.**
-Resol pel mètode de Gauss i classifica el sistema:
-
-$$
-\begin{cases}
-3y+2z=4\\
-2x+3y-z=9\\
-3x+2y+2z=5
-\end{cases}
-$$
-
-??? example "Mostra la solució pas a pas de l'exercici 4.5"
     La primera equació no conté la $x$: el pivot és zero i hem de començar intercanviant files.
 
     $$
@@ -297,20 +309,8 @@ $$
 
     El sistema és compatible determinat.
 
----
+    **Apartat c)**
 
-**4.6.**
-Resol pel mètode de Gauss i classifica el sistema:
-
-$$
-\begin{cases}
-2x+y+z=6\\
-4x+2y-z=3\\
-3x-2y+2z=14
-\end{cases}
-$$
-
-??? example "Mostra la solució pas a pas de l'exercici 4.6"
     Fem zeros a la primera columna. Per a la tercera fila combinem els dos coeficients:
 
     $$
@@ -373,7 +373,7 @@ $$
 
 ---
 
-**4.7.**
+**4.5.**
 Resol pel mètode de Gauss i classifica el sistema. Si té infinites solucions, escriu-ne dues de particulars.
 
 $$
@@ -384,7 +384,7 @@ $$
 \end{cases}
 $$
 
-??? example "Mostra la solució pas a pas de l'exercici 4.7"
+??? example "Mostra la solució pas a pas de l'exercici 4.5"
     Cap coeficient de la $x$ no val $1$. Per no introduir fraccions, combinem cada fila amb la primera utilitzant els dos coeficients:
 
     $$
@@ -444,7 +444,7 @@ $$
 
 ---
 
-**4.8.**
+**4.6.**
 Resol pel mètode de Gauss i classifica el sistema:
 
 $$
@@ -455,7 +455,7 @@ $$
 \end{cases}
 $$
 
-??? example "Mostra la solució pas a pas de l'exercici 4.8"
+??? example "Mostra la solució pas a pas de l'exercici 4.6"
     La primera equació no conté la $x$, de manera que intercanviem les dues primeres files. Després eliminem la $x$ de la tercera fila amb els dos coeficients:
 
     $$
@@ -513,6 +513,490 @@ $$
     $$
 
     L'última fila representa $0=-5$, que és una contradicció. El sistema és **incompatible** i no té solució.
+
+---
+
+**4.7.**
+Resol pel mètode de Gauss i classifica cada sistema. Si té infinites solucions, escriu-ne dues de particulars.
+
+**a)**
+
+$$
+\begin{cases}
+3x+2y-z=-2\\
+2x-3y+2z=-2\\
+x+2y+3z=12
+\end{cases}
+$$
+
+**b)**
+
+$$
+\begin{cases}
+3x+2y-z=7\\
+2x+y+2z=4\\
+5x+3y+z=11
+\end{cases}
+$$
+
+**c)**
+
+$$
+\begin{cases}
+3x-y+2z=4\\
+x+2y-z=3\\
+5x+3y=9
+\end{cases}
+$$
+
+??? example "Mostra la solució pas a pas de l'exercici 4.7"
+    **Apartat a)**
+
+    La tercera equació té coeficient $1$ a la $x$. Si la posem a la primera fila, podem fer zeros sense fraccions:
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    3&2&-1&-2\\
+    2&-3&2&-2\\
+    1&2&3&12
+    \end{array}
+    \right)
+    \xrightarrow{F_1\leftrightarrow F_3}
+    \left(
+    \begin{array}{ccc|c}
+    1&2&3&12\\
+    2&-3&2&-2\\
+    3&2&-1&-2
+    \end{array}
+    \right)
+    $$
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    1&2&3&12\\
+    2&-3&2&-2\\
+    3&2&-1&-2
+    \end{array}
+    \right)
+    \xrightarrow{\substack{F_2=F_2-2F_1\\F_3=F_3-3F_1}}
+    \left(
+    \begin{array}{ccc|c}
+    1&2&3&12\\
+    0&-7&-4&-26\\
+    0&-4&-10&-38
+    \end{array}
+    \right)
+    $$
+
+    Simplifiquem la tercera fila dividint-la entre $-2$. Després eliminem el $2$ de la tercera fila amb els dos coeficients:
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    1&2&3&12\\
+    0&-7&-4&-26\\
+    0&-4&-10&-38
+    \end{array}
+    \right)
+    \xrightarrow{F_3=F_3/(-2)}
+    \left(
+    \begin{array}{ccc|c}
+    1&2&3&12\\
+    0&-7&-4&-26\\
+    0&2&5&19
+    \end{array}
+    \right)
+    $$
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    1&2&3&12\\
+    0&-7&-4&-26\\
+    0&2&5&19
+    \end{array}
+    \right)
+    \xrightarrow{F_3=7F_3+2F_2}
+    \left(
+    \begin{array}{ccc|c}
+    1&2&3&12\\
+    0&-7&-4&-26\\
+    0&0&27&81
+    \end{array}
+    \right)
+    $$
+
+    Resolem de baix cap amunt:
+
+    $$
+    27z=81\Rightarrow z=3,
+    $$
+
+    $$
+    -7y-4\cdot3=-26\Rightarrow y=2,
+    $$
+
+    $$
+    x+2\cdot2+3\cdot3=12\Rightarrow x=-1.
+    $$
+
+    $$
+    \boxed{(x,y,z)=(-1,2,3)}.
+    $$
+
+    El sistema és **compatible determinat**.
+
+    **Apartat b)**
+
+    Cap coeficient de la $x$ no val $1$. Combinem la segona i la tercera files amb la primera utilitzant els dos coeficients:
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    3&2&-1&7\\
+    2&1&2&4\\
+    5&3&1&11
+    \end{array}
+    \right)
+    \xrightarrow{\substack{F_2=3F_2-2F_1\\F_3=3F_3-5F_1}}
+    \left(
+    \begin{array}{ccc|c}
+    3&2&-1&7\\
+    0&-1&8&-2\\
+    0&-1&8&-2
+    \end{array}
+    \right)
+    $$
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    3&2&-1&7\\
+    0&-1&8&-2\\
+    0&-1&8&-2
+    \end{array}
+    \right)
+    \xrightarrow{F_3=F_3-F_2}
+    \left(
+    \begin{array}{ccc|c}
+    3&2&-1&7\\
+    0&-1&8&-2\\
+    0&0&0&0
+    \end{array}
+    \right)
+    $$
+
+    La fila de zeros indica que la tercera equació no aporta informació nova: és la suma de les dues primeres. Queden dues equacions per a tres incògnites.
+
+    Prenem $z=\lambda$, amb $\lambda\in\mathbb{R}$:
+
+    $$
+    -y+8\lambda=-2\Rightarrow y=2+8\lambda,
+    $$
+
+    $$
+    3x=7-2(2+8\lambda)+\lambda=3-15\lambda\Rightarrow x=1-5\lambda.
+    $$
+
+    $$
+    \boxed{(x,y,z)=(1-5\lambda,\,2+8\lambda,\,\lambda),\qquad \lambda\in\mathbb{R}.}
+    $$
+
+    El sistema és **compatible indeterminat**. Dues solucions particulars:
+
+    - si $\lambda=0$, $(x,y,z)=(1,2,0)$;
+    - si $\lambda=1$, $(x,y,z)=(-4,10,1)$.
+
+    **Apartat c)**
+
+    La segona equació té coeficient $1$ a la $x$. Intercanviem les dues primeres files i després fem zeros a la primera columna:
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    3&-1&2&4\\
+    1&2&-1&3\\
+    5&3&0&9
+    \end{array}
+    \right)
+    \xrightarrow{F_1\leftrightarrow F_2}
+    \left(
+    \begin{array}{ccc|c}
+    1&2&-1&3\\
+    3&-1&2&4\\
+    5&3&0&9
+    \end{array}
+    \right)
+    $$
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    1&2&-1&3\\
+    3&-1&2&4\\
+    5&3&0&9
+    \end{array}
+    \right)
+    \xrightarrow{\substack{F_2=F_2-3F_1\\F_3=F_3-5F_1}}
+    \left(
+    \begin{array}{ccc|c}
+    1&2&-1&3\\
+    0&-7&5&-5\\
+    0&-7&5&-6
+    \end{array}
+    \right)
+    $$
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    1&2&-1&3\\
+    0&-7&5&-5\\
+    0&-7&5&-6
+    \end{array}
+    \right)
+    \xrightarrow{F_3=F_3-F_2}
+    \left(
+    \begin{array}{ccc|c}
+    1&2&-1&3\\
+    0&-7&5&-5\\
+    0&0&0&-1
+    \end{array}
+    \right)
+    $$
+
+    L'última fila representa $0=-1$, que és una contradicció. El sistema és **incompatible** i no té solució.
+
+    | Apartat | Tipus de sistema | Solució |
+    |:--|:--|:--|
+    | **a)** | SCD | $(-1,2,3)$ |
+    | **b)** | SCI | $(1-5\lambda,\,2+8\lambda,\,\lambda)$ |
+    | **c)** | SI | No en té. |
+
+---
+
+**4.8.**
+Resol pel mètode de Gauss i classifica cada sistema. Si té infinites solucions, escriu-ne dues de particulars.
+
+**a)**
+
+$$
+\begin{cases}
+2x+3y-z=2\\
+5x+7y-3z=3\\
+3x+5y-z=6
+\end{cases}
+$$
+
+**b)**
+
+$$
+\begin{cases}
+2x-3y+z=-2\\
+3x+2y-2z=14\\
+5x-y+3z=0
+\end{cases}
+$$
+
+**c)**
+
+$$
+\begin{cases}
+y-2z=1\\
+x+3y+2z=6\\
+3x+7y+10z=16
+\end{cases}
+$$
+
+??? example "Mostra la solució pas a pas de l'exercici 4.8"
+    **Apartat a)**
+
+    Cap coeficient de la $x$ no val $1$. Per no introduir fraccions, combinem cada fila amb la primera utilitzant els dos coeficients:
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    2&3&-1&2\\
+    5&7&-3&3\\
+    3&5&-1&6
+    \end{array}
+    \right)
+    \xrightarrow{\substack{F_2=2F_2-5F_1\\F_3=2F_3-3F_1}}
+    \left(
+    \begin{array}{ccc|c}
+    2&3&-1&2\\
+    0&-1&-1&-4\\
+    0&1&1&6
+    \end{array}
+    \right)
+    $$
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    2&3&-1&2\\
+    0&-1&-1&-4\\
+    0&1&1&6
+    \end{array}
+    \right)
+    \xrightarrow{F_3=F_3+F_2}
+    \left(
+    \begin{array}{ccc|c}
+    2&3&-1&2\\
+    0&-1&-1&-4\\
+    0&0&0&2
+    \end{array}
+    \right)
+    $$
+
+    L'última fila representa $0=2$, que és una contradicció. El sistema és **incompatible** i no té solució.
+
+    **Apartat b)**
+
+    Tampoc no hi ha cap coeficient $1$ a la $x$. Combinem la segona i la tercera files amb la primera utilitzant els dos coeficients:
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    2&-3&1&-2\\
+    3&2&-2&14\\
+    5&-1&3&0
+    \end{array}
+    \right)
+    \xrightarrow{\substack{F_2=2F_2-3F_1\\F_3=2F_3-5F_1}}
+    \left(
+    \begin{array}{ccc|c}
+    2&-3&1&-2\\
+    0&13&-7&34\\
+    0&13&1&10
+    \end{array}
+    \right)
+    $$
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    2&-3&1&-2\\
+    0&13&-7&34\\
+    0&13&1&10
+    \end{array}
+    \right)
+    \xrightarrow{F_3=F_3-F_2}
+    \left(
+    \begin{array}{ccc|c}
+    2&-3&1&-2\\
+    0&13&-7&34\\
+    0&0&8&-24
+    \end{array}
+    \right)
+    $$
+
+    Resolem de baix cap amunt:
+
+    $$
+    8z=-24\Rightarrow z=-3,
+    $$
+
+    $$
+    13y-7(-3)=34\Rightarrow y=1,
+    $$
+
+    $$
+    2x-3\cdot1+(-3)=-2\Rightarrow x=2.
+    $$
+
+    $$
+    \boxed{(x,y,z)=(2,1,-3)}.
+    $$
+
+    El sistema és **compatible determinat**.
+
+    **Apartat c)**
+
+    La primera equació no conté la $x$: el pivot és zero. Si l'intercanviem amb la segona, a més, el pivot és $1$:
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    0&1&-2&1\\
+    1&3&2&6\\
+    3&7&10&16
+    \end{array}
+    \right)
+    \xrightarrow{F_1\leftrightarrow F_2}
+    \left(
+    \begin{array}{ccc|c}
+    1&3&2&6\\
+    0&1&-2&1\\
+    3&7&10&16
+    \end{array}
+    \right)
+    $$
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    1&3&2&6\\
+    0&1&-2&1\\
+    3&7&10&16
+    \end{array}
+    \right)
+    \xrightarrow{F_3=F_3-3F_1}
+    \left(
+    \begin{array}{ccc|c}
+    1&3&2&6\\
+    0&1&-2&1\\
+    0&-2&4&-2
+    \end{array}
+    \right)
+    $$
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    1&3&2&6\\
+    0&1&-2&1\\
+    0&-2&4&-2
+    \end{array}
+    \right)
+    \xrightarrow{F_3=F_3+2F_2}
+    \left(
+    \begin{array}{ccc|c}
+    1&3&2&6\\
+    0&1&-2&1\\
+    0&0&0&0
+    \end{array}
+    \right)
+    $$
+
+    La fila de zeros indica que la tercera equació no aporta informació nova. Queden dues equacions per a tres incògnites.
+
+    Prenem $z=\lambda$, amb $\lambda\in\mathbb{R}$:
+
+    $$
+    y-2\lambda=1\Rightarrow y=1+2\lambda,
+    $$
+
+    $$
+    x=6-3(1+2\lambda)-2\lambda=3-8\lambda.
+    $$
+
+    $$
+    \boxed{(x,y,z)=(3-8\lambda,\,1+2\lambda,\,\lambda),\qquad \lambda\in\mathbb{R}.}
+    $$
+
+    El sistema és **compatible indeterminat**. Dues solucions particulars:
+
+    - si $\lambda=0$, $(x,y,z)=(3,1,0)$;
+    - si $\lambda=1$, $(x,y,z)=(-5,3,1)$.
+
+    | Apartat | Tipus de sistema | Solució |
+    |:--|:--|:--|
+    | **a)** | SI | No en té. |
+    | **b)** | SCD | $(2,1,-3)$ |
+    | **c)** | SCI | $(3-8\lambda,\,1+2\lambda,\,\lambda)$ |
 
 ### Problemes de sistemes
 

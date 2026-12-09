@@ -42,7 +42,9 @@ $$
 En aquests exercicis hauràs d'intercanviar files quan el pivot sigui zero o quan una altra fila ofereixi un pivot igual a $1$, i combinar files amb els dos coeficients per evitar fraccions.
 
 **4.4.**
-Resol pel mètode de Gauss i classifica el sistema:
+Resol pel mètode de Gauss i classifica cada sistema:
+
+**a)**
 
 $$
 \begin{cases}
@@ -52,8 +54,7 @@ x+4y+3z=-2
 \end{cases}
 $$
 
-**4.5.**
-Resol pel mètode de Gauss i classifica el sistema:
+**b)**
 
 $$
 \begin{cases}
@@ -63,8 +64,7 @@ $$
 \end{cases}
 $$
 
-**4.6.**
-Resol pel mètode de Gauss i classifica el sistema:
+**c)**
 
 $$
 \begin{cases}
@@ -74,7 +74,7 @@ $$
 \end{cases}
 $$
 
-**4.7.**
+**4.5.**
 Resol pel mètode de Gauss i classifica el sistema. Si té infinites solucions, escriu-ne dues de particulars.
 
 $$
@@ -85,7 +85,7 @@ $$
 \end{cases}
 $$
 
-**4.8.**
+**4.6.**
 Resol pel mètode de Gauss i classifica el sistema:
 
 $$
@@ -93,6 +93,72 @@ $$
 2y+3z=4\\
 3x+2y+3z=5\\
 2x+4y+6z=7
+\end{cases}
+$$
+
+**4.7.**
+Resol pel mètode de Gauss i classifica cada sistema. Si té infinites solucions, escriu-ne dues de particulars.
+
+**a)**
+
+$$
+\begin{cases}
+3x+2y-z=-2\\
+2x-3y+2z=-2\\
+x+2y+3z=12
+\end{cases}
+$$
+
+**b)**
+
+$$
+\begin{cases}
+3x+2y-z=7\\
+2x+y+2z=4\\
+5x+3y+z=11
+\end{cases}
+$$
+
+**c)**
+
+$$
+\begin{cases}
+3x-y+2z=4\\
+x+2y-z=3\\
+5x+3y=9
+\end{cases}
+$$
+
+**4.8.**
+Resol pel mètode de Gauss i classifica cada sistema. Si té infinites solucions, escriu-ne dues de particulars.
+
+**a)**
+
+$$
+\begin{cases}
+2x+3y-z=2\\
+5x+7y-3z=3\\
+3x+5y-z=6
+\end{cases}
+$$
+
+**b)**
+
+$$
+\begin{cases}
+2x-3y+z=-2\\
+3x+2y-2z=14\\
+5x-y+3z=0
+\end{cases}
+$$
+
+**c)**
+
+$$
+\begin{cases}
+y-2z=1\\
+x+3y+2z=6\\
+3x+7y+10z=16
 \end{cases}
 $$
 
