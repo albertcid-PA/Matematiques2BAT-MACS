@@ -16,7 +16,7 @@ Totes verificades al web públic. Les anteriors al 19 de novembre de 2026 conste
 
 | Data | Commit | Canvi |
 |:--|:--|:--|
-| 9/12/2026 | `e394b9e` | Exercicis del mètode de Gauss reagrupats: 4.4 (tres SCD), 4.5 (SCI), 4.6 (SI) i els nous 4.7 i 4.8, amb un SCD, un SCI i un SI cadascun; els problemes 4.9–4.12 conserven la numeració. Reculls d'àlgebra regenerats (`?v=4`). Comprovat a `algebra-lineal/per-practicar/exercicis_algebra/` i als PDF públics. |
+| 9/12/2026 | `e394b9e`, `8621e1a` | Exercicis del mètode de Gauss reagrupats: 4.4 (tres SCD), 4.5 (SCI), 4.6 (SI) i els nous 4.7 i 4.8, amb un SCD, un SCI i un SI cadascun (el SCI del 4.8 c) té $z=2$ fixa i $y=\lambda$); els problemes 4.9–4.12 conserven la numeració. Reculls d'àlgebra regenerats (`?v=5`). Comprovat a `algebra-lineal/per-practicar/exercicis_algebra/` i als PDF públics. |
 | 7/12/2026 | `01b213a` | Avís «En construcció» a totes les pàgines del bloc de probabilitat i estadística, excepte les eines, mentre el professor el revisa. Comprovat a `probabilitat-estadistica/distribucions/02_distribucio-binomial/`. |
 | 4/12/2026 | `661f9d0` | Requadre «Genera exercicis nous amb una IA» a la pràctica de probabilitat i estadística; portada del recull actualitzada (PDF `?v=2`). Comprovat a `probabilitat-estadistica/per-practicar/exercicis_probabilitat/` i als PDF públics. |
 | 4/12/2026 | `e39ced9` | Pràctica de probabilitat i estadística en una sola pàgina, amb els problemes PAU al final, i recull d'enunciats en PDF (`?v=1`), ordinari i en lletra gran. Substitueix les pàgines `exercicis/` i `problemes-pau/`, que ja no existeixen. Comprovat a `probabilitat-estadistica/per-practicar/exercicis_probabilitat/` i als PDF públics. |
