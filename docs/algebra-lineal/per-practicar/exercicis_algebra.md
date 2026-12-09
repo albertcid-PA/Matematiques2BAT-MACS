@@ -4,7 +4,7 @@ En aquesta pàgina tens els enunciats del bloc d'àlgebra lineal i els problemes
 
 <div class="practice-actions" markdown="1">
 
-[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_algebra.pdf?v=4){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_algebra_lletra_gran.pdf?v=4){ target="_blank" rel="noopener" }
+[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_algebra.pdf?v=5){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_algebra_lletra_gran.pdf?v=5){ target="_blank" rel="noopener" }
 
 </div>
 
@@ -804,9 +804,9 @@ $$
 
 $$
 \begin{cases}
-y-2z=1\\
-x+3y+2z=6\\
-3x+7y+10z=16
+3x+6y-z=13\\
+x+2y-z=3\\
+5x+10y-7z=11
 \end{cases}
 $$
 
@@ -915,22 +915,22 @@ $$
 
     **Apartat c)**
 
-    La primera equació no conté la $x$: el pivot és zero. Si l'intercanviem amb la segona, a més, el pivot és $1$:
+    La segona equació té coeficient $1$ a la $x$. Intercanviem les dues primeres files:
 
     $$
     \left(
     \begin{array}{ccc|c}
-    0&1&-2&1\\
-    1&3&2&6\\
-    3&7&10&16
+    3&6&-1&13\\
+    1&2&-1&3\\
+    5&10&-7&11
     \end{array}
     \right)
     \xrightarrow{F_1\leftrightarrow F_2}
     \left(
     \begin{array}{ccc|c}
-    1&3&2&6\\
-    0&1&-2&1\\
-    3&7&10&16
+    1&2&-1&3\\
+    3&6&-1&13\\
+    5&10&-7&11
     \end{array}
     \right)
     $$
@@ -938,65 +938,67 @@ $$
     $$
     \left(
     \begin{array}{ccc|c}
-    1&3&2&6\\
-    0&1&-2&1\\
-    3&7&10&16
+    1&2&-1&3\\
+    3&6&-1&13\\
+    5&10&-7&11
     \end{array}
     \right)
-    \xrightarrow{F_3=F_3-3F_1}
+    \xrightarrow{\substack{F_2=F_2-3F_1\\F_3=F_3-5F_1}}
     \left(
     \begin{array}{ccc|c}
-    1&3&2&6\\
-    0&1&-2&1\\
-    0&-2&4&-2
+    1&2&-1&3\\
+    0&0&2&4\\
+    0&0&-2&-4
     \end{array}
     \right)
     $$
 
+    En fer zeros a la $x$, també ha desaparegut la $y$ de la segona i la tercera files: cap fila no té pivot a la columna de la $y$.
+
     $$
     \left(
     \begin{array}{ccc|c}
-    1&3&2&6\\
-    0&1&-2&1\\
-    0&-2&4&-2
+    1&2&-1&3\\
+    0&0&2&4\\
+    0&0&-2&-4
     \end{array}
     \right)
-    \xrightarrow{F_3=F_3+2F_2}
+    \xrightarrow{F_3=F_3+F_2}
     \left(
     \begin{array}{ccc|c}
-    1&3&2&6\\
-    0&1&-2&1\\
+    1&2&-1&3\\
+    0&0&2&4\\
     0&0&0&0
     \end{array}
     \right)
     $$
 
-    La fila de zeros indica que la tercera equació no aporta informació nova. Queden dues equacions per a tres incògnites.
-
-    Prenem $z=\lambda$, amb $\lambda\in\mathbb{R}$:
+    La fila de zeros indica que la tercera equació no aporta informació nova. Queden dues equacions per a tres incògnites, però la segona només conté la $z$:
 
     $$
-    y-2\lambda=1\Rightarrow y=1+2\lambda,
+    2z=4\Rightarrow z=2.
+    $$
+
+    La $z$ té un valor fix. La incògnita sense pivot és la $y$: prenem $y=\lambda$, amb $\lambda\in\mathbb{R}$:
+
+    $$
+    x+2\lambda-2=3\Rightarrow x=5-2\lambda.
     $$
 
     $$
-    x=6-3(1+2\lambda)-2\lambda=3-8\lambda.
+    \boxed{(x,y,z)=(5-2\lambda,\,\lambda,\,2),\qquad \lambda\in\mathbb{R}.}
     $$
 
-    $$
-    \boxed{(x,y,z)=(3-8\lambda,\,1+2\lambda,\,\lambda),\qquad \lambda\in\mathbb{R}.}
-    $$
+    El sistema és **compatible indeterminat**: totes les solucions tenen $z=2$. Dues solucions particulars:
 
-    El sistema és **compatible indeterminat**. Dues solucions particulars:
-
-    - si $\lambda=0$, $(x,y,z)=(3,1,0)$;
-    - si $\lambda=1$, $(x,y,z)=(-5,3,1)$.
+    - si $\lambda=0$, $(x,y,z)=(5,0,2)$;
+    - si $\lambda=1$, $(x,y,z)=(3,1,2)$.
 
     | Apartat | Tipus de sistema | Solució |
     |:--|:--|:--|
     | **a)** | SI | No en té. |
     | **b)** | SCD | $(2,1,-3)$ |
-    | **c)** | SCI | $(3-8\lambda,\,1+2\lambda,\,\lambda)$ |
+    | **c)** | SCI | $(5-2\lambda,\,\lambda,\,2)$ |
 
 ### Problemes de sistemes
 
