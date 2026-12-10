@@ -103,7 +103,7 @@ Resol pel mètode de Gauss i classifica cada sistema. Si té infinites solucions
 
 $$
 \begin{cases}
-3x+2y-z=-2\\
+-3x+2y+z=10\\
 2x-3y+2z=-2\\
 x+2y+3z=12
 \end{cases}
@@ -113,9 +113,9 @@ $$
 
 $$
 \begin{cases}
-3x+2y-z=7\\
-2x+y+2z=4\\
-5x+3y+z=11
+3x+2y-z=4\\
+-2x-y+z=-3\\
+-5x-3y+2z=-7
 \end{cases}
 $$
 
@@ -123,9 +123,9 @@ $$
 
 $$
 \begin{cases}
-3x-y+2z=4\\
-x+2y-z=3\\
-5x+3y=9
+-3x+y+2z=4\\
+x-2y+z=3\\
+-5x+5y=-1
 \end{cases}
 $$
 
@@ -137,8 +137,8 @@ Resol pel mètode de Gauss i classifica cada sistema. Si té infinites solucions
 $$
 \begin{cases}
 2x+3y-z=2\\
-5x+7y-3z=3\\
-3x+5y-z=6
+-3x-4y+2z=1\\
+-5x-7y+3z=0
 \end{cases}
 $$
 
@@ -147,8 +147,8 @@ $$
 $$
 \begin{cases}
 2x-3y+z=-2\\
-3x+2y-2z=14\\
-5x-y+3z=0
+-3x+2y-2z=2\\
+-5x+5y-z=-2
 \end{cases}
 $$
 
@@ -156,9 +156,9 @@ $$
 
 $$
 \begin{cases}
-3x+6y-z=13\\
+-3x-6y+5z=-5\\
 x+2y-z=3\\
-5x+10y-7z=11
+5x+10y-11z=3
 \end{cases}
 $$
 

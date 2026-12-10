@@ -4,7 +4,7 @@ En aquesta pàgina tens els enunciats del bloc d'àlgebra lineal i els problemes
 
 <div class="practice-actions" markdown="1">
 
-[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_algebra.pdf?v=5){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_algebra_lletra_gran.pdf?v=5){ target="_blank" rel="noopener" }
+[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_algebra.pdf?v=6){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_algebra_lletra_gran.pdf?v=6){ target="_blank" rel="noopener" }
 
 </div>
 
@@ -523,7 +523,7 @@ Resol pel mètode de Gauss i classifica cada sistema. Si té infinites solucions
 
 $$
 \begin{cases}
-3x+2y-z=-2\\
+-3x+2y+z=10\\
 2x-3y+2z=-2\\
 x+2y+3z=12
 \end{cases}
@@ -533,9 +533,9 @@ $$
 
 $$
 \begin{cases}
-3x+2y-z=7\\
-2x+y+2z=4\\
-5x+3y+z=11
+3x+2y-z=4\\
+-2x-y+z=-3\\
+-5x-3y+2z=-7
 \end{cases}
 $$
 
@@ -543,9 +543,9 @@ $$
 
 $$
 \begin{cases}
-3x-y+2z=4\\
-x+2y-z=3\\
-5x+3y=9
+-3x+y+2z=4\\
+x-2y+z=3\\
+-5x+5y=-1
 \end{cases}
 $$
 
@@ -557,7 +557,7 @@ $$
     $$
     \left(
     \begin{array}{ccc|c}
-    3&2&-1&-2\\
+    -3&2&1&10\\
     2&-3&2&-2\\
     1&2&3&12
     \end{array}
@@ -567,7 +567,7 @@ $$
     \begin{array}{ccc|c}
     1&2&3&12\\
     2&-3&2&-2\\
-    3&2&-1&-2
+    -3&2&1&10
     \end{array}
     \right)
     $$
@@ -577,53 +577,53 @@ $$
     \begin{array}{ccc|c}
     1&2&3&12\\
     2&-3&2&-2\\
-    3&2&-1&-2
+    -3&2&1&10
     \end{array}
     \right)
-    \xrightarrow{\substack{F_2=F_2-2F_1\\F_3=F_3-3F_1}}
+    \xrightarrow{\substack{F_2=F_2-2F_1\\F_3=F_3+3F_1}}
     \left(
     \begin{array}{ccc|c}
     1&2&3&12\\
     0&-7&-4&-26\\
-    0&-4&-10&-38
+    0&8&10&46
     \end{array}
     \right)
     $$
 
-    Simplifiquem la tercera fila dividint-la entre $-2$. Després eliminem el $2$ de la tercera fila amb els dos coeficients:
-
-    $$
-    \left(
-    \begin{array}{ccc|c}
-    1&2&3&12\\
-    0&-7&-4&-26\\
-    0&-4&-10&-38
-    \end{array}
-    \right)
-    \xrightarrow{F_3=F_3/(-2)}
-    \left(
-    \begin{array}{ccc|c}
-    1&2&3&12\\
-    0&-7&-4&-26\\
-    0&2&5&19
-    \end{array}
-    \right)
-    $$
+    Simplifiquem la tercera fila dividint-la entre $2$. Després eliminem el $4$ de la tercera fila amb els dos coeficients:
 
     $$
     \left(
     \begin{array}{ccc|c}
     1&2&3&12\\
     0&-7&-4&-26\\
-    0&2&5&19
+    0&8&10&46
     \end{array}
     \right)
-    \xrightarrow{F_3=7F_3+2F_2}
+    \xrightarrow{F_3=F_3/2}
     \left(
     \begin{array}{ccc|c}
     1&2&3&12\\
     0&-7&-4&-26\\
-    0&0&27&81
+    0&4&5&23
+    \end{array}
+    \right)
+    $$
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    1&2&3&12\\
+    0&-7&-4&-26\\
+    0&4&5&23
+    \end{array}
+    \right)
+    \xrightarrow{F_3=7F_3+4F_2}
+    \left(
+    \begin{array}{ccc|c}
+    1&2&3&12\\
+    0&-7&-4&-26\\
+    0&0&19&57
     \end{array}
     \right)
     $$
@@ -631,7 +631,7 @@ $$
     Resolem de baix cap amunt:
 
     $$
-    27z=81\Rightarrow z=3,
+    19z=57\Rightarrow z=3,
     $$
 
     $$
@@ -650,22 +650,22 @@ $$
 
     **Apartat b)**
 
-    Cap coeficient de la $x$ no val $1$. Combinem la segona i la tercera files amb la primera utilitzant els dos coeficients:
+    Cap coeficient de la $x$ no val $1$ ni $-1$. Combinem la segona i la tercera files amb la primera utilitzant els dos coeficients. Com que tenen signe contrari al de la primera fila, aquí sumem:
 
     $$
     \left(
     \begin{array}{ccc|c}
-    3&2&-1&7\\
-    2&1&2&4\\
-    5&3&1&11
+    3&2&-1&4\\
+    -2&-1&1&-3\\
+    -5&-3&2&-7
     \end{array}
     \right)
-    \xrightarrow{\substack{F_2=3F_2-2F_1\\F_3=3F_3-5F_1}}
+    \xrightarrow{\substack{F_2=3F_2+2F_1\\F_3=3F_3+5F_1}}
     \left(
     \begin{array}{ccc|c}
-    3&2&-1&7\\
-    0&-1&8&-2\\
-    0&-1&8&-2
+    3&2&-1&4\\
+    0&1&1&-1\\
+    0&1&1&-1
     \end{array}
     \right)
     $$
@@ -673,41 +673,41 @@ $$
     $$
     \left(
     \begin{array}{ccc|c}
-    3&2&-1&7\\
-    0&-1&8&-2\\
-    0&-1&8&-2
+    3&2&-1&4\\
+    0&1&1&-1\\
+    0&1&1&-1
     \end{array}
     \right)
     \xrightarrow{F_3=F_3-F_2}
     \left(
     \begin{array}{ccc|c}
-    3&2&-1&7\\
-    0&-1&8&-2\\
+    3&2&-1&4\\
+    0&1&1&-1\\
     0&0&0&0
     \end{array}
     \right)
     $$
 
-    La fila de zeros indica que la tercera equació no aporta informació nova: és la suma de les dues primeres. Queden dues equacions per a tres incògnites.
+    La fila de zeros indica que la tercera equació no aporta informació nova: és la segona menys la primera. Queden dues equacions per a tres incògnites.
 
     Prenem $z=\lambda$, amb $\lambda\in\mathbb{R}$:
 
     $$
-    -y+8\lambda=-2\Rightarrow y=2+8\lambda,
+    y+\lambda=-1\Rightarrow y=-1-\lambda,
     $$
 
     $$
-    3x=7-2(2+8\lambda)+\lambda=3-15\lambda\Rightarrow x=1-5\lambda.
+    3x=4-2(-1-\lambda)+\lambda=6+3\lambda\Rightarrow x=2+\lambda.
     $$
 
     $$
-    \boxed{(x,y,z)=(1-5\lambda,\,2+8\lambda,\,\lambda),\qquad \lambda\in\mathbb{R}.}
+    \boxed{(x,y,z)=(2+\lambda,\,-1-\lambda,\,\lambda),\qquad \lambda\in\mathbb{R}.}
     $$
 
     El sistema és **compatible indeterminat**. Dues solucions particulars:
 
-    - si $\lambda=0$, $(x,y,z)=(1,2,0)$;
-    - si $\lambda=1$, $(x,y,z)=(-4,10,1)$.
+    - si $\lambda=0$, $(x,y,z)=(2,-1,0)$;
+    - si $\lambda=1$, $(x,y,z)=(3,-2,1)$.
 
     **Apartat c)**
 
@@ -716,17 +716,17 @@ $$
     $$
     \left(
     \begin{array}{ccc|c}
-    3&-1&2&4\\
-    1&2&-1&3\\
-    5&3&0&9
+    -3&1&2&4\\
+    1&-2&1&3\\
+    -5&5&0&-1
     \end{array}
     \right)
     \xrightarrow{F_1\leftrightarrow F_2}
     \left(
     \begin{array}{ccc|c}
-    1&2&-1&3\\
-    3&-1&2&4\\
-    5&3&0&9
+    1&-2&1&3\\
+    -3&1&2&4\\
+    -5&5&0&-1
     \end{array}
     \right)
     $$
@@ -734,17 +734,17 @@ $$
     $$
     \left(
     \begin{array}{ccc|c}
-    1&2&-1&3\\
-    3&-1&2&4\\
-    5&3&0&9
+    1&-2&1&3\\
+    -3&1&2&4\\
+    -5&5&0&-1
     \end{array}
     \right)
-    \xrightarrow{\substack{F_2=F_2-3F_1\\F_3=F_3-5F_1}}
+    \xrightarrow{\substack{F_2=F_2+3F_1\\F_3=F_3+5F_1}}
     \left(
     \begin{array}{ccc|c}
-    1&2&-1&3\\
-    0&-7&5&-5\\
-    0&-7&5&-6
+    1&-2&1&3\\
+    0&-5&5&13\\
+    0&-5&5&14
     \end{array}
     \right)
     $$
@@ -752,27 +752,27 @@ $$
     $$
     \left(
     \begin{array}{ccc|c}
-    1&2&-1&3\\
-    0&-7&5&-5\\
-    0&-7&5&-6
+    1&-2&1&3\\
+    0&-5&5&13\\
+    0&-5&5&14
     \end{array}
     \right)
     \xrightarrow{F_3=F_3-F_2}
     \left(
     \begin{array}{ccc|c}
-    1&2&-1&3\\
-    0&-7&5&-5\\
-    0&0&0&-1
+    1&-2&1&3\\
+    0&-5&5&13\\
+    0&0&0&1
     \end{array}
     \right)
     $$
 
-    L'última fila representa $0=-1$, que és una contradicció. El sistema és **incompatible** i no té solució.
+    L'última fila representa $0=1$, que és una contradicció. El sistema és **incompatible** i no té solució.
 
     | Apartat | Tipus de sistema | Solució |
     |:--|:--|:--|
     | **a)** | SCD | $(-1,2,3)$ |
-    | **b)** | SCI | $(1-5\lambda,\,2+8\lambda,\,\lambda)$ |
+    | **b)** | SCI | $(2+\lambda,\,-1-\lambda,\,\lambda)$ |
     | **c)** | SI | No en té. |
 
 ---
@@ -785,8 +785,8 @@ Resol pel mètode de Gauss i classifica cada sistema. Si té infinites solucions
 $$
 \begin{cases}
 2x+3y-z=2\\
-5x+7y-3z=3\\
-3x+5y-z=6
+-3x-4y+2z=1\\
+-5x-7y+3z=0
 \end{cases}
 $$
 
@@ -795,8 +795,8 @@ $$
 $$
 \begin{cases}
 2x-3y+z=-2\\
-3x+2y-2z=14\\
-5x-y+3z=0
+-3x+2y-2z=2\\
+-5x+5y-z=-2
 \end{cases}
 $$
 
@@ -804,31 +804,31 @@ $$
 
 $$
 \begin{cases}
-3x+6y-z=13\\
+-3x-6y+5z=-5\\
 x+2y-z=3\\
-5x+10y-7z=11
+5x+10y-11z=3
 \end{cases}
 $$
 
 ??? example "Mostra la solució pas a pas de l'exercici 4.8"
     **Apartat a)**
 
-    Cap coeficient de la $x$ no val $1$. Per no introduir fraccions, combinem cada fila amb la primera utilitzant els dos coeficients:
+    Cap coeficient de la $x$ no val $1$ ni $-1$. Per no introduir fraccions, combinem cada fila amb la primera utilitzant els dos coeficients:
 
     $$
     \left(
     \begin{array}{ccc|c}
     2&3&-1&2\\
-    5&7&-3&3\\
-    3&5&-1&6
+    -3&-4&2&1\\
+    -5&-7&3&0
     \end{array}
     \right)
-    \xrightarrow{\substack{F_2=2F_2-5F_1\\F_3=2F_3-3F_1}}
+    \xrightarrow{\substack{F_2=2F_2+3F_1\\F_3=2F_3+5F_1}}
     \left(
     \begin{array}{ccc|c}
     2&3&-1&2\\
-    0&-1&-1&-4\\
-    0&1&1&6
+    0&1&1&8\\
+    0&1&1&10
     \end{array}
     \right)
     $$
@@ -837,15 +837,15 @@ $$
     \left(
     \begin{array}{ccc|c}
     2&3&-1&2\\
-    0&-1&-1&-4\\
-    0&1&1&6
+    0&1&1&8\\
+    0&1&1&10
     \end{array}
     \right)
-    \xrightarrow{F_3=F_3+F_2}
+    \xrightarrow{F_3=F_3-F_2}
     \left(
     \begin{array}{ccc|c}
     2&3&-1&2\\
-    0&-1&-1&-4\\
+    0&1&1&8\\
     0&0&0&2
     \end{array}
     \right)
@@ -855,22 +855,22 @@ $$
 
     **Apartat b)**
 
-    Tampoc no hi ha cap coeficient $1$ a la $x$. Combinem la segona i la tercera files amb la primera utilitzant els dos coeficients:
+    Tampoc no hi ha cap coeficient $1$ ni $-1$ a la $x$. Combinem la segona i la tercera files amb la primera utilitzant els dos coeficients:
 
     $$
     \left(
     \begin{array}{ccc|c}
     2&-3&1&-2\\
-    3&2&-2&14\\
-    5&-1&3&0
+    -3&2&-2&2\\
+    -5&5&-1&-2
     \end{array}
     \right)
-    \xrightarrow{\substack{F_2=2F_2-3F_1\\F_3=2F_3-5F_1}}
+    \xrightarrow{\substack{F_2=2F_2+3F_1\\F_3=2F_3+5F_1}}
     \left(
     \begin{array}{ccc|c}
     2&-3&1&-2\\
-    0&13&-7&34\\
-    0&13&1&10
+    0&-5&-1&-2\\
+    0&-5&3&-14
     \end{array}
     \right)
     $$
@@ -879,16 +879,16 @@ $$
     \left(
     \begin{array}{ccc|c}
     2&-3&1&-2\\
-    0&13&-7&34\\
-    0&13&1&10
+    0&-5&-1&-2\\
+    0&-5&3&-14
     \end{array}
     \right)
     \xrightarrow{F_3=F_3-F_2}
     \left(
     \begin{array}{ccc|c}
     2&-3&1&-2\\
-    0&13&-7&34\\
-    0&0&8&-24
+    0&-5&-1&-2\\
+    0&0&4&-12
     \end{array}
     \right)
     $$
@@ -896,11 +896,11 @@ $$
     Resolem de baix cap amunt:
 
     $$
-    8z=-24\Rightarrow z=-3,
+    4z=-12\Rightarrow z=-3,
     $$
 
     $$
-    13y-7(-3)=34\Rightarrow y=1,
+    -5y-(-3)=-2\Rightarrow y=1,
     $$
 
     $$
@@ -920,17 +920,17 @@ $$
     $$
     \left(
     \begin{array}{ccc|c}
-    3&6&-1&13\\
+    -3&-6&5&-5\\
     1&2&-1&3\\
-    5&10&-7&11
+    5&10&-11&3
     \end{array}
     \right)
     \xrightarrow{F_1\leftrightarrow F_2}
     \left(
     \begin{array}{ccc|c}
     1&2&-1&3\\
-    3&6&-1&13\\
-    5&10&-7&11
+    -3&-6&5&-5\\
+    5&10&-11&3
     \end{array}
     \right)
     $$
@@ -939,16 +939,16 @@ $$
     \left(
     \begin{array}{ccc|c}
     1&2&-1&3\\
-    3&6&-1&13\\
-    5&10&-7&11
+    -3&-6&5&-5\\
+    5&10&-11&3
     \end{array}
     \right)
-    \xrightarrow{\substack{F_2=F_2-3F_1\\F_3=F_3-5F_1}}
+    \xrightarrow{\substack{F_2=F_2+3F_1\\F_3=F_3-5F_1}}
     \left(
     \begin{array}{ccc|c}
     1&2&-1&3\\
     0&0&2&4\\
-    0&0&-2&-4
+    0&0&-6&-12
     \end{array}
     \right)
     $$
@@ -960,10 +960,10 @@ $$
     \begin{array}{ccc|c}
     1&2&-1&3\\
     0&0&2&4\\
-    0&0&-2&-4
+    0&0&-6&-12
     \end{array}
     \right)
-    \xrightarrow{F_3=F_3+F_2}
+    \xrightarrow{F_3=F_3+3F_2}
     \left(
     \begin{array}{ccc|c}
     1&2&-1&3\\
