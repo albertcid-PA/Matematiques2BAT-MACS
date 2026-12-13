@@ -196,11 +196,13 @@ Quan una funció descriu una magnitud real, com un nombre de persones, un benefi
     $$
 
 !!! example "Exemple"
+    Calculem la derivada de
+
     $$
     f(x)=x^4+\ln(x).
     $$
 
-    Per tant,
+    Apliquem la regla de la suma:
 
     $$
     f'(x)=(x^4)'+(\ln x)'=4x^3+\frac{1}{x}.
@@ -216,11 +218,13 @@ Quan una funció descriu una magnitud real, com un nombre de persones, un benefi
     $$
 
 !!! example "Exemple"
+    Calculem la derivada de
+
     $$
     f(x)=6x^4.
     $$
 
-    Per tant,
+    La constant es manté i derivem la potència:
 
     $$
     f'(x)=6(x^4)'=6\cdot4x^3=24x^3.
@@ -236,6 +240,8 @@ Quan una funció descriu una magnitud real, com un nombre de persones, un benefi
     $$
 
 !!! example "Exemple"
+    Calculem la derivada de
+
     $$
     f(x)=x^3 4^x.
     $$
@@ -270,6 +276,8 @@ Quan una funció descriu una magnitud real, com un nombre de persones, un benefi
     $$
 
 !!! example "Exemple"
+    Calculem la derivada de
+
     $$
     f(x)=\frac{x^3}{4^x}.
     $$
@@ -307,6 +315,8 @@ Quan una funció descriu una magnitud real, com un nombre de persones, un benefi
     També podem escriure la composició com $u(v(x))=(u\circ v)(x)$.
 
 !!! example "Exemple 1"
+    Calculem la derivada de
+
     $$
     h(x)=2^{x^2+3}.
     $$
@@ -334,6 +344,8 @@ Quan una funció descriu una magnitud real, com un nombre de persones, un benefi
     $$
 
 !!! example "Exemple 2"
+    Calculem la derivada de
+
     $$
     h(x)=\ln\sqrt{4x^2+1}.
     $$

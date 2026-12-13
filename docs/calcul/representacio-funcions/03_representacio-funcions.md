@@ -170,7 +170,7 @@ El canvi de signe de $f'$ permet classificar els candidats: de $+$ a $-$ hi ha u
 ## 3. Exemple complet: funció polinòmica
 
 !!! example "Exemple 1. Representació d'una funció polinòmica"
-    Estudiem
+    Representem la funció
 
     $$
     f(x)=x^3-3x^2-9x+27.
@@ -291,7 +291,7 @@ El canvi de signe de $f'$ permet classificar els candidats: de $+$ a $-$ hi ha u
 ## 4. Exemple complet: funció racional
 
 !!! example "Exemple 2. Representació d'una funció racional"
-    Estudiem
+    Representem la funció
 
     $$
     f(x)=\frac{x^2-x-2}{x^2-3x+2}.
@@ -450,7 +450,7 @@ El canvi de signe de $f'$ permet classificar els candidats: de $+$ a $-$ hi ha u
     </figure>
 
 !!! example "Exemple 3. Funció racional amb branques infinites"
-    Estudiem
+    Representem la funció
 
     $$
     g(x)=\frac{-x^2}{x-2}.
@@ -589,7 +589,7 @@ El canvi de signe de $f'$ permet classificar els candidats: de $+$ a $-$ hi ha u
 En aquestes funcions el domini i els límits acostumen a determinar bona part de la gràfica.
 
 !!! example "Exemple 4. Representació d'una funció irracional"
-    Estudiem
+    Representem la funció
 
     $$
     f(x)=\sqrt{x+2}.
@@ -657,7 +657,7 @@ En aquestes funcions el domini i els límits acostumen a determinar bona part de
     </figure>
 
 !!! example "Exemple 5. Representació d'una funció exponencial"
-    Estudiem
+    Representem la funció
 
     $$
     g(x)=e^{-x}.
@@ -708,7 +708,7 @@ En aquestes funcions el domini i els límits acostumen a determinar bona part de
     </figure>
 
 !!! example "Exemple 6. Representació d'una funció logarítmica"
-    Estudiem
+    Representem la funció
 
     $$
     h(x)=\ln(x-2).

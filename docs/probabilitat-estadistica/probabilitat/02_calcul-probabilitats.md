@@ -20,7 +20,11 @@ Segons la **llei dels grans nombres**, quan repetim l'experiment moltes vegades,
     |:---|:---:|:---:|:---:|:---:|
     | Freqüència | $210$ | $140$ | $95$ | $55$ |
 
-    Estimem la probabilitat de cada color:
+    Estima la probabilitat de cada color, la de treure blau o verd i la de no treure groc.
+
+    **Resolució**
+
+    Estimem la probabilitat de cada color amb la freqüència relativa:
 
     $$
     \begin{aligned}

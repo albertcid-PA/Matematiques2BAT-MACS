@@ -49,7 +49,7 @@ Les transformacions elementals que podem utilitzar són les mateixes que en el m
 ## 3. Càlcul d'una inversa
 
 !!! example "Exemple. Inversa pel mètode de Gauss-Jordan"
-    Considerem
+    Calculem la inversa de la matriu
 
     $$
     A=

@@ -253,7 +253,7 @@ Les funcions polinòmiques i les funcions racionals són contínues en els punts
 En un punt on canvia l'expressió d'una funció a trossos, calculem sempre els dos límits laterals. El límit existeix si coincideixen.
 
 !!! example "Exemple 2. Límits laterals diferents"
-    Sigui
+    Estudiem si existeix el límit en $x=1$ de la funció
 
     $$
     f(x)=

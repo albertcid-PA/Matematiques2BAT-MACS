@@ -4,7 +4,7 @@ En aquest tema aprendrem a descriure situacions en què intervé l'atzar, a calc
 
 <div class="practice-actions" markdown="1">
 
-[**Descarrega 6. Probabilitat i teorema de Bayes**](../../assets/apunts/tema_6_probabilitat_teorema_bayes.pdf?v=1){ target="_blank" rel="noopener" }
+[**Descarrega 6. Probabilitat i teorema de Bayes**](../../assets/apunts/tema_6_probabilitat_teorema_bayes.pdf?v=2){ target="_blank" rel="noopener" }
 
 </div>
 

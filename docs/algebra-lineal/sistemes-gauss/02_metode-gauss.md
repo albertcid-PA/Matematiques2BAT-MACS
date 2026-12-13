@@ -378,7 +378,7 @@ Si en la posició del pivot hi ha un zero, busquem una fila inferior que tingui 
 ## 6. Sistema compatible indeterminat
 
 !!! example "Exemple 3. Una equació redundant"
-    Considerem
+    Resolem el sistema
 
     $$
     \begin{cases}
@@ -447,7 +447,7 @@ Si en la posició del pivot hi ha un zero, busquem una fila inferior que tingui 
 ## 7. Sistema incompatible
 
 !!! example "Exemple 4. Una contradicció"
-    Considerem ara
+    Resolem el sistema
 
     $$
     \begin{cases}

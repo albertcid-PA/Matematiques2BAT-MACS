@@ -60,7 +60,7 @@ La classificació més segura es fa amb el canvi de signe de $f'$:
     En $f(x)=x^3$ tenim $f'(0)=0$, però la funció és creixent a tots dos costats de $0$. Per tant, $(0,0)$ no és ni un màxim ni un mínim. Sempre cal comprovar el canvi de signe de $f'$.
 
 !!! example "Exemple 1. Creixement, decreixement i extrems d'una funció polinòmica"
-    Estudiem
+    Estudiem el creixement, el decreixement i els extrems relatius de
 
     $$
     f(x)=x^3-3x^2-9x+5.

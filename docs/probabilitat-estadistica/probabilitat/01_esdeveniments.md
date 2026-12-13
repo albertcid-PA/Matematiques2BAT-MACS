@@ -42,7 +42,9 @@ A partir de dos esdeveniments $A$ i $B$ en podem formar d'altres. La part pintad
 | $A-B=A\cap\overline{B}$ | $A$ però no $B$ | passa $A$ i no passa $B$ |
 
 !!! example "Operacions en el llançament d'un dau"
-    Llancem un dau de sis cares i considerem els esdeveniments $A$: «surt un nombre parell» i $B$: «surt un nombre més gran que $3$».
+    Llancem un dau de sis cares i considerem els esdeveniments $A$: «surt un nombre parell» i $B$: «surt un nombre més gran que $3$». Troba $A\cup B$, $A\cap B$, $\overline{A}$ i $A-B$.
+
+    **Resolució**
 
     Escrivim els elements de cada esdeveniment:
 

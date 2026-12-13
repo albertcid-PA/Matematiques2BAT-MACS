@@ -161,7 +161,7 @@ Cada element del producte s'obté multiplicant una fila de la primera matriu per
     \end{array}
     $$
 
-    Per tant, les files de $QP$ corresponen als magatzems $M_1$, $M_2$ i $M_3$, i les columnes indiquen el cost total amb els proveïdors A i B:
+    Volem saber quant costen, en total, els productes de cada magatzem amb cada proveïdor. Calculem $QP$: les files corresponen als magatzems $M_1$, $M_2$ i $M_3$, i les columnes indiquen el cost total amb els proveïdors A i B:
 
     $$
     QP=
@@ -246,7 +246,9 @@ $$
 Quan només ens demanen alguns elements desconeguts d'una matriu, no sempre cal efectuar tot el producte. Podem calcular únicament les posicions on apareixen les incògnites i igualar-les amb els elements corresponents de la matriu resultat.
 
 !!! example "Exemple: càlcul només dels elements necessaris"
-    Considerem les matrius d'ordre $3\times2$
+    **Enunciat**
+
+    Considerem les matrius
 
     $$
     A=
@@ -264,7 +266,7 @@ Quan només ens demanen alguns elements desconeguts d'una matriu, no sempre cal 
     \end{pmatrix}
     $$
 
-    Sabem que
+    Determina els valors de $x$ i $y$ perquè es compleixi
 
     $$
     A^tX=
@@ -274,7 +276,9 @@ Quan només ens demanen alguns elements desconeguts d'una matriu, no sempre cal 
     \end{pmatrix}
     $$
 
-    Volem determinar només els elements $x$ i $y$ de $X$. Primer transponem $A$:
+    **Resolució**
+
+    Primer transposem $A$:
 
     $$
     A^t=
@@ -394,7 +398,7 @@ $$
     Una potència d'una matriu representa un producte repetit: $A^n$ no s'obté elevant cada element d'$A$ a $n$. Com que la matriu s'ha de poder multiplicar per ella mateixa, les potències només estan definides per a matrius quadrades.
 
 !!! example "Exemple: càlcul successiu de les potències"
-    Considerem
+    Calculem $A^2$, $A^3$ i $A^4$, en què
 
     $$
     A=
@@ -404,7 +408,7 @@ $$
     \end{pmatrix}
     $$
 
-    Primer calculem $A^2$:
+    Comencem per $A^2$:
 
     $$
     A^2=A\cdot A
