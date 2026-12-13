@@ -4,7 +4,7 @@ En aquest tema aprendrem a treure conclusions sobre tota una població a partir 
 
 <div class="practice-actions" markdown="1">
 
-[**Descarrega 8. Inferència estadística**](../../assets/apunts/tema_8_inferencia_estadistica.pdf?v=1){ target="_blank" rel="noopener" }
+[**Descarrega 8. Inferència estadística**](../../assets/apunts/tema_8_inferencia_estadistica.pdf?v=2){ target="_blank" rel="noopener" }
 
 </div>
 

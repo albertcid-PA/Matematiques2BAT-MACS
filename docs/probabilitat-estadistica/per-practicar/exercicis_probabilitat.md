@@ -4,7 +4,7 @@ En aquesta pàgina tens els enunciats del bloc de probabilitat i estadística i 
 
 <div class="practice-actions" markdown="1">
 
-[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_probabilitat.pdf?v=2){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_probabilitat_lletra_gran.pdf?v=2){ target="_blank" rel="noopener" }
+[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_probabilitat.pdf?v=3){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_probabilitat_lletra_gran.pdf?v=3){ target="_blank" rel="noopener" }
 
 </div>
 
@@ -1228,8 +1228,8 @@ Una ruleta té quatre sectors iguals numerats de l'$1$ al $4$. La fem girar dues
     $$
 
     <figure markdown="span">
-      ![Diagrama de barres de la funció de probabilitat, amb barres cada vegada més altes de l'1 al 4, i funció de distribució en forma d'escala](../../img/distribucions/fig_7_12_ruleta_maxim.svg?v=1){ width="680" }
-      <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/distribucions/fig_7_12_ruleta_maxim.tex">Figura 7.12.</a></strong> Funció de probabilitat i funció de distribució de l'exercici 7.2.</figcaption>
+      ![Diagrama de barres de la funció de probabilitat, amb barres cada vegada més altes de l'1 al 4, i funció de distribució en forma d'escala](../../img/distribucions/fig_7_13_ruleta_maxim.svg?v=1){ width="680" }
+      <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/distribucions/fig_7_13_ruleta_maxim.tex">Figura 7.13.</a></strong> Funció de probabilitat i funció de distribució de l'exercici 7.2.</figcaption>
     </figure>
 
     **c)** La primera probabilitat és el valor de $F$ en $2$ i la segona és la del contrari:
@@ -1526,8 +1526,8 @@ Cada vegada que la Júlia truca a un concurs de ràdio, la probabilitat que entr
 La figura mostra els diagrames de barres de tres distribucions binomials amb $n=8$.
 
 <figure markdown="span">
-  ![Tres diagrames de barres: en A les barres més altes són al 5 i al 6; en B, a l'1 i al 2; en C, la barra més alta és al 4 i el diagrama és simètric](../../img/distribucions/fig_7_13_tres_binomials.svg?v=1){ width="680" }
-  <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/distribucions/fig_7_13_tres_binomials.tex">Figura 7.13.</a></strong> Distribucions de l'exercici 7.11.</figcaption>
+  ![Tres diagrames de barres: en A les barres més altes són al 5 i al 6; en B, a l'1 i al 2; en C, la barra més alta és al 4 i el diagrama és simètric](../../img/distribucions/fig_7_14_tres_binomials.svg?v=1){ width="680" }
+  <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/distribucions/fig_7_14_tres_binomials.tex">Figura 7.14.</a></strong> Distribucions de l'exercici 7.11.</figcaption>
 </figure>
 
 **a)** Relaciona cada diagrama amb la seva distribució: $B(8;\,0{,}2)$, $B(8;\,0{,}5)$ i $B(8;\,0{,}7)$. Justifica-ho.
@@ -1653,8 +1653,8 @@ Sigui $Z\sim N(0,1)$. Troba el valor de $z$ en cada cas:
 La figura mostra les campanes de tres variables normals, $A$, $B$ i $C$.
 
 <figure markdown="span">
-  ![Tres campanes: A té el màxim en 10 i és estreta i alta; B té el màxim en 10 i és ampla i baixa; C té el màxim en 14 i la mateixa forma que B](../../img/distribucions/fig_7_14_tres_normals.svg?v=1){ width="560" }
-  <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/distribucions/fig_7_14_tres_normals.tex">Figura 7.14.</a></strong> Distribucions de l'exercici 7.14.</figcaption>
+  ![Tres campanes: A té el màxim en 10 i és estreta i alta; B té el màxim en 10 i és ampla i baixa; C té el màxim en 14 i la mateixa forma que B](../../img/distribucions/fig_7_15_tres_normals.svg?v=1){ width="560" }
+  <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/distribucions/fig_7_15_tres_normals.tex">Figura 7.15.</a></strong> Distribucions de l'exercici 7.14.</figcaption>
 </figure>
 
 **a)** Les distribucions són $N(10,1)$, $N(10,2)$ i $N(14,2)$. Quina correspon a cada campana?

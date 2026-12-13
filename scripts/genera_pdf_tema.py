@@ -281,6 +281,9 @@ def table(lines):
         return "\n".join(["\\begin{center}", "\\begin{tabularx}{\\linewidth}{%s}" % spec, *cos,
                           "\\end{tabularx}", "\\end{center}"])
     mida = "\\footnotesize\\setlength{\\tabcolsep}{3.5pt}" if n >= 6 else "\\small" if n >= 4 else ""
+    if len(rows) > 30:
+        # La taula de la normal ha de cabre en una pàgina amb el text i la figura que la presenten
+        mida += "\\renewcommand{\\arraystretch}{1.05}"
     return "\n".join(["\\begin{center}", mida, "\\sbox{\\caixataula}{%",
                       "\\begin{tabular}{%s}" % "".join(aligns), *cos, "\\end{tabular}}%",
                       "\\informataula", "\\adjustbox{max width=\\linewidth}{\\usebox{\\caixataula}}",

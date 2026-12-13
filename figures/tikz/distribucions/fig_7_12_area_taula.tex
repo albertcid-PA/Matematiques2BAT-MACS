@@ -1,0 +1,30 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{blau}{HTML}{3F51B5}
+\definecolor{verd}{HTML}{2E9D5B}
+\definecolor{vermell}{HTML}{D32F2F}
+\definecolor{taronja}{HTML}{D97706}
+\definecolor{guia}{HTML}{6B7280}
+% Funció de densitat de la normal de mitjana #1 i desviació típica #2
+\pgfmathdeclarefunction{gauss}{2}{%
+  \pgfmathparse{exp(-((x-#1)^2)/(2*#2^2))/(#2*sqrt(2*pi))}}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=8cm, height=4.4cm,
+    axis lines=middle, axis y line=none, axis line style={black!55}, tick style={black!55}, clip=false,
+    xmin=-3.5, xmax=3.7, ymin=0, ymax=0.43,
+    xtick={0,1.2}, xticklabels={$0$,$z$},
+    xticklabel style={text height=1.6ex, text depth=0.4ex},
+  ]
+    \addplot[draw=none, fill=blau!28, domain=-3.4:1.2, samples=90] {gauss(0,1)} \closedcycle;
+    \addplot[blau, very thick, domain=-3.4:3.4, samples=120] {gauss(0,1)};
+    \addplot[blau, thick] coordinates {(1.2,0) (1.2,0.1942)};
+    \node[font=\small] at (axis cs:0,0.13) {$P(Z\leq z)$};
+  \end{axis}
+\end{tikzpicture}
+\end{document}
