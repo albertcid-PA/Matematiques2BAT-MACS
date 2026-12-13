@@ -4,7 +4,7 @@ En aquest tema aprendrem a descriure amb un model els resultats numèrics d'un e
 
 <div class="practice-actions" markdown="1">
 
-[**Descarrega 7. Distribucions de probabilitat**](../../assets/apunts/tema_7_distribucions_probabilitat.pdf?v=3){ target="_blank" rel="noopener" }
+[**Descarrega 7. Distribucions de probabilitat**](../../assets/apunts/tema_7_distribucions_probabilitat.pdf?v=4){ target="_blank" rel="noopener" }
 
 </div>
 

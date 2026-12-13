@@ -5,8 +5,8 @@ La taula dona $P(Z\leq z)$, l'àrea a l'esquerra de $z$, quan $Z\sim N(0,1)$ i $
 Si $z$ és més gran que $3{,}59$, $P(Z\leq z)$ és pràcticament $1$. La lectura de la taula i el càlcul de les altres àrees són a [Distribució normal](03_distribucio-normal.md#3-distribucio-normal-estandard-i-taula).
 
 <figure markdown="span">
-  ![Campana de la normal estàndard amb l'àrea a l'esquerra de z pintada](../../img/distribucions/fig_7_12_area_taula.svg?v=1){ width="320" }
-  <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/distribucions/fig_7_12_area_taula.tex">Figura 7.12.</a></strong> Àrea que dona la taula.</figcaption>
+  ![Campana de la normal estàndard amb l'àrea a l'esquerra de z pintada i, al costat, la fórmula que dona aquesta àrea com una integral](../../img/distribucions/fig_7_12_area_taula.svg?v=2){ width="600" }
+  <figcaption><strong><a href="https://github.com/albertcid-PA/Matematiques2BAT-MACS/blob/main/figures/tikz/distribucions/fig_7_12_area_taula.tex">Figura 7.12.</a></strong> Àrea que dona la taula i fórmula que la defineix.</figcaption>
 </figure>
 
 <div class="normal-table" markdown="1">

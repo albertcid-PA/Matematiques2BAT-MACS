@@ -26,5 +26,7 @@
     \addplot[blau, thick] coordinates {(1.2,0) (1.2,0.1942)};
     \node[font=\small] at (axis cs:0,0.13) {$P(Z\leq z)$};
   \end{axis}
+  % Fórmula de l'àrea
+  \node[anchor=west] at (7,1.5) {$\displaystyle P(Z\leq z)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{z} e^{-\frac{x^2}{2}}\,dx$};
 \end{tikzpicture}
 \end{document}
