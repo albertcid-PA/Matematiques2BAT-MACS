@@ -115,16 +115,37 @@ def escriu_md() -> None:
     RECULL_MD.write_text(pagina_recull(), encoding="utf-8", newline="\n")
 
 
+# A l'edició en lletra gran, l'enunciat d'un exercici no se separa del seu primer apartat.
+ESTIL_LLETRA_GRAN = """
+<style>
+@media print {
+  body:has(.pdf-lletra-gran) .md-typeset .lg-exercici + p { break-after: avoid; }
+}
+</style>
+"""
+
+SISTEMA_O_MATRIU = re.compile(r"\\begin\{(cases|pmatrix)\}.*?\\end\{\1\}", re.DOTALL)
+
+
+def amplia_fraccions(bloc: re.Match) -> str:
+    """Escriu les fraccions d'un sistema o d'una matriu a mida completa i en separa les files."""
+    if r"\frac" not in bloc[0]:
+        return bloc[0]
+    text = bloc[0].replace(r"\frac", r"\dfrac")
+    return re.sub(r"\\\\(?:\[[^\]]*\])?", lambda _: r"\\[0.7em]", text)
+
+
 def pagina_lletra_gran(text: str) -> str:
     from genera_pdf_recull_calcul_lletra_gran import STYLE
 
     text = text.replace(TITOL, TITOL.replace("}", " .pdf-lletra-gran}"), 1)
+    text = SISTEMA_O_MATRIU.sub(amplia_fraccions, text)
     linies = []
     for linia in text.splitlines():
         if EXERCICI.match(linia):
             linies += ['<div class="lg-exercici"></div>', ""]
         linies.append(linia)
-    return STYLE + "\n" + "\n".join(linies) + "\n"
+    return STYLE + ESTIL_LLETRA_GRAN + "\n" + "\n".join(linies) + "\n"
 
 
 def executa(*args) -> None:
