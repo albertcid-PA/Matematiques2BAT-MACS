@@ -4,7 +4,7 @@ En aquesta pàgina tens els enunciats del bloc d'àlgebra lineal i els problemes
 
 <div class="practice-actions" markdown="1">
 
-[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_algebra.pdf?v=7){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_algebra_lletra_gran.pdf?v=7){ target="_blank" rel="noopener" }
+[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_algebra.pdf?v=8){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_algebra_lletra_gran.pdf?v=8){ target="_blank" rel="noopener" }
 
 </div>
 
@@ -93,7 +93,7 @@ $$
 
 ### Mètode de Gauss
 
-En aquests exercicis hauràs d'intercanviar files quan el pivot sigui zero o quan una altra fila ofereixi un pivot igual a $1$, i combinar files amb els dos coeficients per evitar fraccions.
+En aquests exercicis hauràs d'intercanviar files quan el pivot sigui zero o quan una altra fila ofereixi un pivot igual a $1$, i combinar files amb els dos coeficients per evitar fraccions. Al 4.8, a més, caldrà eliminar primer les fraccions i els decimals de les equacions.
 
 **4.4.**
 Resol pel mètode de Gauss i classifica cada sistema:
@@ -778,14 +778,14 @@ $$
 ---
 
 **4.8.**
-Resol pel mètode de Gauss i classifica cada sistema. Si té infinites solucions, escriu-ne dues de particulars.
+Resol pel mètode de Gauss i classifica cada sistema. Abans d'escriure la matriu ampliada, transforma les equacions perquè tots els nombres siguin enters. Si el sistema té infinites solucions, escriu-ne dues de particulars.
 
 **a)**
 
 $$
 \begin{cases}
-2x+3y-z=2\\
--3x-4y+2z=1\\
+\frac13x+\frac12y-\frac16z=\frac13\\
+-0{,}3x-0{,}4y+0{,}2z=0{,}1\\
 -5x-7y+3z=0
 \end{cases}
 $$
@@ -794,8 +794,8 @@ $$
 
 $$
 \begin{cases}
-2x-3y+z=-2\\
--3x+2y-2z=2\\
+\frac12x-\frac34y+\frac14z=-\frac12\\
+-0{,}75x+0{,}5y-0{,}5z=0{,}5\\
 -5x+5y-z=-2
 \end{cases}
 $$
@@ -804,8 +804,8 @@ $$
 
 $$
 \begin{cases}
--3x-6y+5z=-5\\
-x+2y-z=3\\
+-0{,}6x-1{,}2y+z=-1\\
+\frac16x+\frac13y-\frac16z=\frac12\\
 5x+10y-11z=3
 \end{cases}
 $$
@@ -813,7 +813,23 @@ $$
 ??? example "Mostra la solució pas a pas de l'exercici 4.8"
     **Apartat a)**
 
-    Cap coeficient de la $x$ no val $1$ ni $-1$. Per no introduir fraccions, combinem cada fila amb la primera utilitzant els dos coeficients:
+    A la primera equació, el mcm dels denominadors $3$, $2$ i $6$ és $6$: la multipliquem per $6$. A la segona, els nombres tenen una xifra decimal: la multipliquem per $10$.
+
+    $$
+    \begin{cases}
+    \frac13x+\frac12y-\frac16z=\frac13\\
+    -0{,}3x-0{,}4y+0{,}2z=0{,}1\\
+    -5x-7y+3z=0
+    \end{cases}
+    \xrightarrow{\substack{E_1=6E_1\\E_2=10E_2}}
+    \begin{cases}
+    2x+3y-z=2\\
+    -3x-4y+2z=1\\
+    -5x-7y+3z=0
+    \end{cases}
+    $$
+
+    Ja podem escriure la matriu ampliada amb nombres enters. Cap coeficient de la $x$ no val $1$ ni $-1$. Per no introduir fraccions, combinem cada fila amb la primera utilitzant els dos coeficients:
 
     $$
     \left(
@@ -855,7 +871,39 @@ $$
 
     **Apartat b)**
 
-    Tampoc no hi ha cap coeficient $1$ ni $-1$ a la $x$. Combinem la segona i la tercera files amb la primera utilitzant els dos coeficients:
+    A la primera equació, el mcm dels denominadors $2$ i $4$ és $4$: la multipliquem per $4$. A la segona, hi ha nombres amb fins a dues xifres decimals: la multipliquem per $100$.
+
+    $$
+    \begin{cases}
+    \frac12x-\frac34y+\frac14z=-\frac12\\
+    -0{,}75x+0{,}5y-0{,}5z=0{,}5\\
+    -5x+5y-z=-2
+    \end{cases}
+    \xrightarrow{\substack{E_1=4E_1\\E_2=100E_2}}
+    \begin{cases}
+    2x-3y+z=-2\\
+    -75x+50y-50z=50\\
+    -5x+5y-z=-2
+    \end{cases}
+    $$
+
+    Tots els termes de la segona equació són divisibles entre $25$. La simplifiquem:
+
+    $$
+    \begin{cases}
+    2x-3y+z=-2\\
+    -75x+50y-50z=50\\
+    -5x+5y-z=-2
+    \end{cases}
+    \xrightarrow{E_2=\frac{1}{25}E_2}
+    \begin{cases}
+    2x-3y+z=-2\\
+    -3x+2y-2z=2\\
+    -5x+5y-z=-2
+    \end{cases}
+    $$
+
+    Tampoc no hi ha cap coeficient $1$ ni $-1$ a la $x$. Escrivim la matriu ampliada i combinem la segona i la tercera files amb la primera utilitzant els dos coeficients:
 
     $$
     \left(
@@ -915,7 +963,39 @@ $$
 
     **Apartat c)**
 
-    La segona equació té coeficient $1$ a la $x$. Intercanviem les dues primeres files:
+    A la primera equació, hi ha nombres amb una xifra decimal: la multipliquem per $10$. A la segona, el mcm dels denominadors $6$, $3$ i $2$ és $6$: la multipliquem per $6$.
+
+    $$
+    \begin{cases}
+    -0{,}6x-1{,}2y+z=-1\\
+    \frac16x+\frac13y-\frac16z=\frac12\\
+    5x+10y-11z=3
+    \end{cases}
+    \xrightarrow{\substack{E_1=10E_1\\E_2=6E_2}}
+    \begin{cases}
+    -6x-12y+10z=-10\\
+    x+2y-z=3\\
+    5x+10y-11z=3
+    \end{cases}
+    $$
+
+    Tots els termes de la primera equació són divisibles entre $2$. La simplifiquem:
+
+    $$
+    \begin{cases}
+    -6x-12y+10z=-10\\
+    x+2y-z=3\\
+    5x+10y-11z=3
+    \end{cases}
+    \xrightarrow{E_1=\frac12E_1}
+    \begin{cases}
+    -3x-6y+5z=-5\\
+    x+2y-z=3\\
+    5x+10y-11z=3
+    \end{cases}
+    $$
+
+    La segona equació té coeficient $1$ a la $x$. Escrivim la matriu ampliada i intercanviem les dues primeres files:
 
     $$
     \left(

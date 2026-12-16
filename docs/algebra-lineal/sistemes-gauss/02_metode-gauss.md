@@ -188,12 +188,13 @@ Aquestes transformacions no canvien les solucions del sistema.
 
 !!! tip "Passos del mètode de Gauss"
     1. Ordena les incògnites sempre de la mateixa manera.
-    2. Escriu la matriu ampliada, sense oblidar els zeros.
-    3. Tria el primer coeficient no nul com a **pivot**.
-    4. Fes zeros sota el pivot. Si una divisió produeix fraccions, utilitza una combinació lineal de files.
-    5. Passa a la columna següent i repeteix el procés. Si el pivot és zero, permuta les files.
-    6. Quan el sistema estigui esglaonat, resol-lo de baix cap amunt.
-    7. Classifica el sistema i justifica la resposta.
+    2. Si alguna equació té fraccions o decimals, multiplica-la per un nombre que els elimini.
+    3. Escriu la matriu ampliada, sense oblidar els zeros.
+    4. Tria el primer coeficient no nul com a **pivot**.
+    5. Fes zeros sota el pivot. Si una divisió produeix fraccions, utilitza una combinació lineal de files.
+    6. Passa a la columna següent i repeteix el procés. Si el pivot és zero, permuta les files.
+    7. Quan el sistema estigui esglaonat, resol-lo de baix cap amunt.
+    8. Classifica el sistema i justifica la resposta.
 
 No cal convertir els pivots en $1$. Sovint és preferible conservar nombres enters per evitar fraccions durant l'esglaonament.
 
@@ -375,9 +376,144 @@ Si en la posició del pivot hi ha un zero, busquem una fila inferior que tingui 
     \boxed{(x,y,z)=(1,2,3)}
     $$
 
-## 6. Sistema compatible indeterminat
+## 6. Equacions amb fraccions o decimals
 
-!!! example "Exemple 3. Una equació redundant"
+Si una equació té fraccions o decimals, la transformem en una d'equivalent amb nombres enters **abans d'escriure la matriu ampliada**:
+
+| L'equació té | Multipliquem tots els termes per |
+|---|---|
+| Fraccions | El mínim comú múltiple (mcm) dels denominadors. |
+| Decimals | $10$, $100$, $1000$…, segons el nombre més gran de xifres decimals que hi hagi. |
+
+Si després tots els termes tenen un divisor comú, podem simplificar l'equació dividint-la entre aquest nombre.
+
+!!! example "Exemple 3. Una equació amb fraccions i una altra amb decimals"
+    Resolem el sistema
+
+    $$
+    \begin{cases}
+    \frac12x+\frac13y-z=3\\
+    0{,}25x+0{,}5y+z=1\\
+    2x-y+z=0
+    \end{cases}
+    $$
+
+    A la primera equació, el mcm dels denominadors $2$ i $3$ és $6$: la multipliquem per $6$. A la segona, hi ha nombres amb fins a dues xifres decimals: la multipliquem per $100$.
+
+    $$
+    \begin{cases}
+    \frac12x+\frac13y-z=3\\
+    0{,}25x+0{,}5y+z=1\\
+    2x-y+z=0
+    \end{cases}
+    \xrightarrow{\substack{E_1=6E_1\\E_2=100E_2}}
+    \begin{cases}
+    3x+2y-6z=18\\
+    25x+50y+100z=100\\
+    2x-y+z=0
+    \end{cases}
+    $$
+
+    Tots els termes de la segona equació són divisibles entre $25$. La simplifiquem:
+
+    $$
+    \begin{cases}
+    3x+2y-6z=18\\
+    25x+50y+100z=100\\
+    2x-y+z=0
+    \end{cases}
+    \xrightarrow{E_2=\frac{1}{25}E_2}
+    \begin{cases}
+    3x+2y-6z=18\\
+    x+2y+4z=4\\
+    2x-y+z=0
+    \end{cases}
+    $$
+
+    Ara ja podem escriure la matriu ampliada només amb nombres enters. Permutem les dues primeres files per tenir un pivot igual a $1$:
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    3&2&-6&18\\
+    1&2&4&4\\
+    2&-1&1&0
+    \end{array}
+    \right)
+    \xrightarrow{F_1\leftrightarrow F_2}
+    \left(
+    \begin{array}{ccc|c}
+    1&2&4&4\\
+    3&2&-6&18\\
+    2&-1&1&0
+    \end{array}
+    \right)
+    $$
+
+    Fem zeros sota el primer pivot:
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    1&2&4&4\\
+    3&2&-6&18\\
+    2&-1&1&0
+    \end{array}
+    \right)
+    \xrightarrow{\substack{F_2=F_2-3F_1\\F_3=F_3-2F_1}}
+    \left(
+    \begin{array}{ccc|c}
+    1&2&4&4\\
+    0&-4&-18&6\\
+    0&-5&-7&-8
+    \end{array}
+    \right)
+    $$
+
+    Per fer zero sota el segon pivot, combinem files:
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    1&2&4&4\\
+    0&-4&-18&6\\
+    0&-5&-7&-8
+    \end{array}
+    \right)
+    \xrightarrow{F_3=4F_3-5F_2}
+    \left(
+    \begin{array}{ccc|c}
+    1&2&4&4\\
+    0&-4&-18&6\\
+    0&0&62&-62
+    \end{array}
+    \right)
+    $$
+
+    Resolem de baix cap amunt:
+
+    $$
+    z=-1,
+    \qquad
+    y=3,
+    \qquad
+    x=2.
+    $$
+
+    Per tant,
+
+    $$
+    \boxed{(x,y,z)=(2,3,-1)}
+    $$
+
+    Hem pogut determinar totes les incògnites i la solució és única. El sistema és **compatible determinat**.
+
+!!! warning "Multiplica tots els termes"
+    Cal multiplicar tots els termes dels dos membres, també els que ja són enters. A la primera equació de l'exemple, $-z$ passa a ser $-6z$ i el terme independent $3$ passa a ser $18$.
+
+## 7. Sistema compatible indeterminat
+
+!!! example "Exemple 4. Una equació redundant"
     Resolem el sistema
 
     $$
@@ -444,9 +580,9 @@ Si en la posició del pivot hi ha un zero, busquem una fila inferior que tingui 
 
     El sistema té infinites solucions i és **compatible indeterminat**.
 
-## 7. Sistema incompatible
+## 8. Sistema incompatible
 
-!!! example "Exemple 4. Una contradicció"
+!!! example "Exemple 5. Una contradicció"
     Resolem el sistema
 
     $$
@@ -471,7 +607,7 @@ Si en la posició del pivot hi ha un zero, busquem una fila inferior que tingui 
 
     L'última fila representa l'equació impossible $0=1$. Per tant, el sistema no té cap solució i és **incompatible**.
 
-## 8. Lectura final del sistema esglaonat
+## 9. Lectura final del sistema esglaonat
 
 | Forma obtinguda després de Gauss | Interpretació | Classificació |
 |---|---|:---:|
@@ -486,11 +622,12 @@ Si en la posició del pivot hi ha un zero, busquem una fila inferior que tingui 
     - **SCI:** «Queda una incògnita lliure; per tant, el sistema té infinites solucions.»
     - **SI:** «Apareix una igualtat impossible; per tant, el sistema no té solució.»
 
-## 9. Errors habituals
+## 10. Errors habituals
 
 !!! warning "Revisa aquests punts"
     - Fer una operació només en alguns termes d'una fila.
     - Oblidar un coeficient $0$ quan una incògnita no apareix.
+    - Eliminar fraccions o decimals multiplicant només alguns termes de l'equació.
     - Oblidar el terme independent, situat a la dreta de la barra.
     - Multiplicar o dividir una fila per $0$.
     - Aturar-se en obtenir la forma esglaonada sense fer la substitució enrere.

@@ -39,7 +39,7 @@ $$
 
 ### Mètode de Gauss
 
-En aquests exercicis hauràs d'intercanviar files quan el pivot sigui zero o quan una altra fila ofereixi un pivot igual a $1$, i combinar files amb els dos coeficients per evitar fraccions.
+En aquests exercicis hauràs d'intercanviar files quan el pivot sigui zero o quan una altra fila ofereixi un pivot igual a $1$, i combinar files amb els dos coeficients per evitar fraccions. Al 4.8, a més, caldrà eliminar primer les fraccions i els decimals de les equacions.
 
 **4.4.**
 Resol pel mètode de Gauss i classifica cada sistema:
@@ -130,14 +130,14 @@ x-2y+z=3\\
 $$
 
 **4.8.**
-Resol pel mètode de Gauss i classifica cada sistema. Si té infinites solucions, escriu-ne dues de particulars.
+Resol pel mètode de Gauss i classifica cada sistema. Abans d'escriure la matriu ampliada, transforma les equacions perquè tots els nombres siguin enters. Si el sistema té infinites solucions, escriu-ne dues de particulars.
 
 **a)**
 
 $$
 \begin{cases}
-2x+3y-z=2\\
--3x-4y+2z=1\\
+\frac13x+\frac12y-\frac16z=\frac13\\
+-0{,}3x-0{,}4y+0{,}2z=0{,}1\\
 -5x-7y+3z=0
 \end{cases}
 $$
@@ -146,8 +146,8 @@ $$
 
 $$
 \begin{cases}
-2x-3y+z=-2\\
--3x+2y-2z=2\\
+\frac12x-\frac34y+\frac14z=-\frac12\\
+-0{,}75x+0{,}5y-0{,}5z=0{,}5\\
 -5x+5y-z=-2
 \end{cases}
 $$
@@ -156,8 +156,8 @@ $$
 
 $$
 \begin{cases}
--3x-6y+5z=-5\\
-x+2y-z=3\\
+-0{,}6x-1{,}2y+z=-1\\
+\frac16x+\frac13y-\frac16z=\frac12\\
 5x+10y-11z=3
 \end{cases}
 $$
