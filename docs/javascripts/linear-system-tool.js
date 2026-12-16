@@ -2,6 +2,7 @@
   "use strict";
 
   const VARIABLE_TEX = ["x", "y", "z"];
+  const EQUATION_NAMES = ["A la primera equació", "A la segona equació", "A la tercera equació"];
   const PARAMETER_TEX = ["\\lambda", "\\mu", "\\nu"];
 
   function bigintGcd(a, b) {
@@ -36,8 +37,13 @@
       if (other.n === 0n) throw new Error("No es pot dividir entre zero.");
       return new Fraction(this.n * other.d, this.d * other.n);
     }
-    neg() { return new Fraction(-this.n, this.d); }
-    abs() { return new Fraction(this.n < 0n ? -this.n : this.n, this.d); }
+    neg() { return new Fraction(-this.n, this.d).withDecimals(this.decimals); }
+    abs() { return this.n < 0n ? this.neg() : this; }
+    // Xifres decimals amb què s'ha introduït el nombre; es perden en operar-hi.
+    withDecimals(decimals) {
+      if (decimals) this.decimals = decimals;
+      return this;
+    }
     isZero() { return this.n === 0n; }
     isOne() { return this.n === this.d; }
     isMinusOne() { return this.n === -this.d; }
@@ -46,6 +52,10 @@
       if (this.d === 1n) return this.n.toString();
       const sign = this.n < 0n ? "-" : "";
       const numerator = this.n < 0n ? -this.n : this.n;
+      if (this.decimals) {
+        const digits = (numerator * 10n ** BigInt(this.decimals) / this.d).toString().padStart(this.decimals + 1, "0");
+        return `${sign}${digits.slice(0, -this.decimals)}{,}${digits.slice(-this.decimals)}`;
+      }
       return `${sign}\\frac{${numerator.toString()}}{${this.d.toString()}}`;
     }
   }
@@ -67,7 +77,7 @@
     if (parts.length === 1) return new Fraction(sign * BigInt(parts[0]));
     const denominator = 10n ** BigInt(parts[1].length);
     const numerator = BigInt(parts[0]) * denominator + BigInt(parts[1]);
-    return new Fraction(sign * numerator, denominator);
+    return new Fraction(sign * numerator, denominator).withDecimals(parts[1].replace(/0+$/, "").length);
   }
 
   function parseFraction(value) {
@@ -137,13 +147,6 @@
     return `F_{${targetIndex + 1}}=${first}${operator}${second}`;
   }
 
-  function fractionCombinationLabel(targetIndex, pivotIndex, multiplier) {
-    const operator = multiplier.n < 0n ? "+" : "-";
-    const absolute = multiplier.abs();
-    const scalar = absolute.isOne() ? "" : absolute.toTex();
-    return `F_{${targetIndex + 1}}=F_{${targetIndex + 1}}${operator}${scalar}F_{${pivotIndex + 1}}`;
-  }
-
   function commonIntegerDivisor(row, size) {
     if (!row.slice(0, size).some((value) => !value.isZero())) return 1n;
     if (!row.every((value) => value.isInteger())) return 1n;
@@ -158,6 +161,71 @@
     return labels.length === 1 ? labels[0] : `\\substack{${labels.join("\\\\")}}`;
   }
 
+  function joinList(items) {
+    return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} i ${items[items.length - 1]}`;
+  }
+
+  // Deixa totes les equacions amb nombres enters abans d'escriure la matriu:
+  // potència de 10 si hi ha decimals, mcm si hi ha fraccions i simplificació final.
+  function clearDenominators(source, size) {
+    const matrix = cloneMatrix(source);
+    const operations = [];
+    const multipliedRows = new Set();
+
+    function applyToRows(title, closing, describeRow) {
+      const before = cloneMatrix(matrix);
+      const explanations = [];
+      const labels = [];
+      before.forEach((row, index) => {
+        const change = describeRow(row, index);
+        if (!change) return;
+        matrix[index] = row.map((value) => value.mul(change.factor));
+        explanations.push(`${EQUATION_NAMES[index]}, ${change.explanation}`);
+        labels.push(`E_{${index + 1}}=${change.factor.toTex()}E_{${index + 1}}`);
+      });
+      if (!labels.length) return;
+      operations.push({
+        title,
+        explanation: explanations.concat(closing).join(" "),
+        label: stackedLabels(labels),
+        before,
+        after: cloneMatrix(matrix),
+      });
+    }
+
+    const equivalence = "El sistema obtingut és equivalent a l'anterior.";
+
+    applyToRows("Eliminem els decimals", equivalence, (row, index) => {
+      const decimals = Math.max(...row.map((value) => value.decimals || 0));
+      if (!decimals) return null;
+      multipliedRows.add(index);
+      const power = 10n ** BigInt(decimals);
+      const digits = decimals === 1 ? "una xifra decimal" : `fins a ${decimals} xifres decimals`;
+      return { factor: new Fraction(power), explanation: `hi ha nombres amb ${digits}: multipliquem tots els termes per $${power}$.` };
+    });
+
+    applyToRows("Eliminem els denominadors", equivalence, (row, index) => {
+      const denominators = Array.from(new Set(row.filter((value) => !value.isInteger()).map((value) => value.d)));
+      if (!denominators.length) return null;
+      multipliedRows.add(index);
+      const multiple = denominators.reduce((result, value) => result / bigintGcd(result, value) * value, 1n);
+      const reason = denominators.length === 1
+        ? `el denominador és $${multiple}$`
+        : `el mcm dels denominadors ${joinList(denominators.map((value) => `$${value}$`))} és $${multiple}$`;
+      return { factor: new Fraction(multiple), explanation: `${reason}: multipliquem tots els termes per $${multiple}$.` };
+    });
+
+    applyToRows("Simplifiquem les equacions", [], (row, index) => {
+      if (!multipliedRows.has(index)) return null;
+      const divisor = commonIntegerDivisor(row, size);
+      if (divisor <= 1n) return null;
+      return { factor: new Fraction(1n, divisor), explanation: `tots els termes són divisibles entre $${divisor}$.` };
+    });
+
+    return { matrix, operations };
+  }
+
+  // La matriu d'entrada només conté nombres enters (vegeu clearDenominators).
   function makeEchelon(source, size) {
     const matrix = cloneMatrix(source);
     const operations = [];
@@ -190,28 +258,18 @@
         if (matrix[row][column].isZero()) continue;
         const pivot = matrix[pivotRow][column];
         const entry = matrix[row][column];
-        let label;
-
-        if (pivot.isInteger() && entry.isInteger()) {
-          const divisor = bigintGcd(pivot.n, entry.n) || 1n;
-          let alpha = pivot.n / divisor;
-          let beta = entry.n / divisor;
-          if (alpha < 0n) {
-            alpha = -alpha;
-            beta = -beta;
-          }
-          const alphaFraction = new Fraction(alpha);
-          const betaFraction = new Fraction(beta);
-          matrix[row] = matrix[row].map((value, index) => value.mul(alphaFraction).sub(matrix[pivotRow][index].mul(betaFraction)));
-          label = combinationLabel(row, pivotRow, alpha, beta);
-        } else {
-          const multiplier = entry.div(pivot);
-          matrix[row] = matrix[row].map((value, index) => value.sub(matrix[pivotRow][index].mul(multiplier)));
-          label = fractionCombinationLabel(row, pivotRow, multiplier);
+        const divisor = bigintGcd(pivot.n, entry.n) || 1n;
+        let alpha = pivot.n / divisor;
+        let beta = entry.n / divisor;
+        if (alpha < 0n) {
+          alpha = -alpha;
+          beta = -beta;
         }
-
+        const alphaFraction = new Fraction(alpha);
+        const betaFraction = new Fraction(beta);
+        matrix[row] = matrix[row].map((value, index) => value.mul(alphaFraction).sub(matrix[pivotRow][index].mul(betaFraction)));
         changedRows.push(row);
-        labels.push(label);
+        labels.push(combinationLabel(row, pivotRow, alpha, beta));
       }
 
       if (changedRows.length) {
@@ -356,13 +414,31 @@
   }
 
   function analyzeSystem(source, size) {
-    const echelon = makeEchelon(source, size);
+    const cleared = clearDenominators(source, size);
+    const echelon = makeEchelon(cleared.matrix, size);
     const matrix = echelon.matrix;
-    const steps = [{
+    const steps = [];
+
+    if (cleared.operations.length) {
+      steps.push({
+        title: "Escrivim el sistema",
+        explanation: "Hi ha nombres que no són enters. Abans d'escriure la matriu, transformem les equacions per treballar només amb enters.",
+        tex: systemTex(source, size),
+      });
+      cleared.operations.forEach((operation) => {
+        steps.push({
+          title: operation.title,
+          explanation: operation.explanation,
+          tex: `${systemTex(operation.before, size)}\\xrightarrow{${operation.label}}${systemTex(operation.after, size)}`,
+        });
+      });
+    }
+
+    steps.push({
       title: "Escrivim la matriu ampliada",
       explanation: "Mantenim el mateix ordre de les incògnites a totes les files.",
-      tex: `${systemTex(source, size)}\\quad\\Longleftrightarrow\\quad${matrixTex(source, size)}`,
-    }];
+      tex: `${systemTex(cleared.matrix, size)}\\quad\\Longleftrightarrow\\quad${matrixTex(cleared.matrix, size)}`,
+    });
 
     echelon.operations.forEach((operation) => {
       steps.push({
@@ -499,7 +575,8 @@
       let source = input.value.trim();
       if (source.startsWith("-") || source.startsWith("+")) setSignedInput(input, source);
       source = input.value.trim();
-      return parseFraction(source).mul(parseFraction(input.dataset.sign || "1"));
+      const value = parseFraction(source);
+      return input.dataset.sign === "-1" ? value.neg() : value;
     }
 
     function setExample(kind) {

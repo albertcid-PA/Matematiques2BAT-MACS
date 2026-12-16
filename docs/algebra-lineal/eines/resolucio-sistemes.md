@@ -5,7 +5,7 @@
 
     Pots mostrar els passos d'un en un per comparar-los amb el teu procediment.
 
-<div id="linear-system-tool" class="fa-tool ls-tool" data-entry-layout="system" data-system-size="2" data-tool-url="../../../javascripts/linear-system-tool.js?v=5">
+<div id="linear-system-tool" class="fa-tool ls-tool" data-entry-layout="system" data-system-size="2" data-tool-url="../../../javascripts/linear-system-tool.js?v=6">
   <noscript>
     <p class="fa-message fa-message--error">Cal activar el JavaScript del navegador per utilitzar aquesta eina.</p>
   </noscript>
@@ -78,7 +78,7 @@
 </div>
 
 !!! note "Criteri de càlcul"
-    L'eina treballa de manera exacta. Quan és possible, combina files per evitar fraccions i conserva els resultats en forma fraccionària en lloc d'utilitzar aproximacions decimals.
+    L'eina treballa de manera exacta. Si una equació té decimals, la multiplica per $10$, $100$, $1000$…; si té fraccions, la multiplica pel mínim comú múltiple (mcm) dels denominadors. Així, la matriu ampliada només conté nombres enters. Si la solució no és entera, l'expressa en forma de fracció.
 
 !!! warning "Abast de l'eina"
     L'eina només admet sistemes lineals numèrics $2\times2$ i $3\times3$. No resol sistemes amb paràmetres en els coeficients o en els termes independents.
