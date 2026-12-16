@@ -5,7 +5,7 @@
 
     Pots mostrar els passos d'un en un per comparar-los amb el teu procediment.
 
-<div id="linear-system-tool" class="fa-tool ls-tool" data-entry-layout="system" data-system-size="2" data-tool-url="../../../javascripts/linear-system-tool.js?v=4">
+<div id="linear-system-tool" class="fa-tool ls-tool" data-entry-layout="system" data-system-size="2" data-tool-url="../../../javascripts/linear-system-tool.js?v=5">
   <noscript>
     <p class="fa-message fa-message--error">Cal activar el JavaScript del navegador per utilitzar aquesta eina.</p>
   </noscript>

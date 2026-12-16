@@ -154,6 +154,10 @@
     return divisor || 1n;
   }
 
+  function stackedLabels(labels) {
+    return labels.length === 1 ? labels[0] : `\\substack{${labels.join("\\\\")}}`;
+  }
+
   function makeEchelon(source, size) {
     const matrix = cloneMatrix(source);
     const operations = [];
@@ -178,9 +182,12 @@
         });
       }
 
+      // Totes les combinacions que usen el mateix pivot es fan en un sol pas.
+      const before = cloneMatrix(matrix);
+      const changedRows = [];
+      const labels = [];
       for (let row = pivotRow + 1; row < size; row += 1) {
         if (matrix[row][column].isZero()) continue;
-        const before = cloneMatrix(matrix);
         const pivot = matrix[pivotRow][column];
         const entry = matrix[row][column];
         let label;
@@ -203,27 +210,44 @@
           label = fractionCombinationLabel(row, pivotRow, multiplier);
         }
 
+        changedRows.push(row);
+        labels.push(label);
+      }
+
+      if (changedRows.length) {
+        const several = changedRows.length > 1;
+        const rowNumbers = changedRows.map((row) => row + 1).join(" i ");
         operations.push({
-          title: "Anul·lem un coeficient",
-          explanation: `Fem zero a la fila ${row + 1}, columna ${column + 1}.`,
-          label,
+          title: several ? "Anul·lem dos coeficients alhora" : "Anul·lem un coeficient",
+          explanation: several
+            ? `Fem zeros a les files ${rowNumbers} de la columna ${column + 1}.`
+            : `Fem zero a la fila ${rowNumbers}, columna ${column + 1}.`,
+          label: stackedLabels(labels),
           before,
           after: cloneMatrix(matrix),
         });
+      }
 
+      const simplifyBefore = cloneMatrix(matrix);
+      const simplifications = [];
+      changedRows.forEach((row) => {
         const divisor = commonIntegerDivisor(matrix[row], size);
-        if (divisor > 1n) {
-          const simplifyBefore = cloneMatrix(matrix);
-          const divisorFraction = new Fraction(divisor);
-          matrix[row] = matrix[row].map((value) => value.div(divisorFraction));
-          operations.push({
-            title: "Simplifiquem una fila",
-            explanation: `Tots els termes de la fila ${row + 1} són divisibles entre ${divisor.toString()}.`,
-            label: `F_{${row + 1}}=\\frac{1}{${divisor.toString()}}F_{${row + 1}}`,
-            before: simplifyBefore,
-            after: cloneMatrix(matrix),
-          });
-        }
+        if (divisor <= 1n) return;
+        const divisorFraction = new Fraction(divisor);
+        matrix[row] = matrix[row].map((value) => value.div(divisorFraction));
+        simplifications.push({
+          explanation: `Tots els termes de la fila ${row + 1} són divisibles entre ${divisor.toString()}.`,
+          label: `F_{${row + 1}}=\\frac{1}{${divisor.toString()}}F_{${row + 1}}`,
+        });
+      });
+      if (simplifications.length) {
+        operations.push({
+          title: simplifications.length > 1 ? "Simplifiquem dues files" : "Simplifiquem una fila",
+          explanation: simplifications.map((item) => item.explanation).join(" "),
+          label: stackedLabels(simplifications.map((item) => item.label)),
+          before: simplifyBefore,
+          after: cloneMatrix(matrix),
+        });
       }
       pivotRow += 1;
     }
