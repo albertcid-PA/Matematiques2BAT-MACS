@@ -16,6 +16,8 @@ Totes verificades al web públic. Les anteriors al 19 de novembre de 2026 conste
 
 | Data | Commit | Canvi |
 |:--|:--|:--|
+| 16/12/2026 | `b5a2cb7` | Eina de resolució de sistemes: les operacions que usen el mateix pivot es fan en un sol pas (`?v=5`). Comprovat a `algebra-lineal/eines/resolucio-sistemes/`. |
+| 16/12/2026 | `245da9f` | Apartats del 4.12 reordenats (SCI, SI, SCD), amb la solució i els reculls d'àlgebra regenerats (`?v=7`). Comprovat a `algebra-lineal/per-practicar/exercicis_algebra/` i als PDF públics. |
 | 13/12/2026 | `01605b8` | Fórmula de l'àrea, com a integral, al costat de la gràfica de la taula de la normal (figura 7.12), amb el PDF del tema 7 regenerat (`?v=4`). Comprovat a `probabilitat-estadistica/distribucions/07_taula-normal/` i al PDF públic. |
 | 13/12/2026 | `b9c7faf` | Gràfica de l'àrea (figura 7.12) sobre la taula de la normal; les figures dels exercicis del tema 7 passen a 7.13–7.15. PDF dels vuit temes i reculls de probabilitat (`?v=3`) regenerats. Comprovat a `probabilitat-estadistica/distribucions/07_taula-normal/` i als PDF públics. |
 | 13/12/2026 | `26b86a6` | Enunciat explícit als exemples de teoria que no deien què es demanava (temes 1, 2, 4, 5 i 6), amb els PDF dels apunts regenerats. Comprovat a `algebra-lineal/matrius/02_operacions/`, a les altres vuit pàgines modificades i als cinc PDF públics. |
