@@ -204,7 +204,7 @@ git config core.hooksPath .githooks
 
 Executar `build --clean` amb el servidor engegat buida `site/` un moment i pot donar errors 404 temporals; si `site/` queda buida, torna a compilar. Els criteris de la revisió al navegador i del commit són a «Comprovació local» i «Git i publicació» d'[AGENTS.md](AGENTS.md).
 
-El flux [`.github/workflows/docs.yml`](.github/workflows/docs.yml) instal·la Zensical, compila i publica a GitHub Pages. Si un desplegament falla per un error de GitHub en publicar l'artefacte, torna a executar el flux; si el reintent duplica l'artefacte `github-pages`, llança una execució nova amb `workflow_dispatch`.
+El flux [`.github/workflows/docs.yml`](.github/workflows/docs.yml) instal·la Zensical, compila i publica a GitHub Pages. Si GitHub no troba l'artefacte acabat de pujar, el flux ho reintenta sol fins a dues vegades (després de 30 i de 90 segons). Si el tercer intent també falla, torna a executar el flux; si el reintent duplica l'artefacte `github-pages`, llança una execució nova amb `workflow_dispatch`.
 
 Git i el `push` funcionen des de la carpeta de treball tant amb Claude Code com amb Codex. Si el `push` falla per autenticació, no canviïs credencials ni la configuració global: informa'n el professor perquè l'executi des d'un terminal propi. Si el remot ha avançat, integra'n abans els canvis.
 

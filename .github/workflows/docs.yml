@@ -15,7 +15,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.intent1.outputs.page_url || steps.intent2.outputs.page_url || steps.intent3.outputs.page_url }}
 
     runs-on: ubuntu-latest
 
@@ -42,6 +42,28 @@ jobs:
         with:
           path: site
 
+      # GitHub de vegades encara no troba l'artefacte acabat de pujar
+      # («No artifacts named "github-pages" were found»): s'espera i es reintenta.
       - name: Publica el web
-        id: deployment
+        id: intent1
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Espera abans del segon intent
+        if: steps.intent1.outcome == 'failure'
+        run: sleep 30
+
+      - name: Publica el web (segon intent)
+        id: intent2
+        if: steps.intent1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Espera abans del tercer intent
+        if: steps.intent2.outcome == 'failure'
+        run: sleep 90
+
+      - name: Publica el web (tercer intent)
+        id: intent3
+        if: steps.intent2.outcome == 'failure'
         uses: actions/deploy-pages@v5

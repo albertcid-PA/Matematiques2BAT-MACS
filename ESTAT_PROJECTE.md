@@ -95,6 +95,6 @@ Exàmens i solucionaris a Google Drive; fonts a `tmp/` i PDF a `output/pdf/`, ig
 | PDF del tema 6 | El títol de la portada ocupa dues línies i la primera surt massa espaiada, perquè `apunts.sty` el justifica. Corregir-ho obliga a regenerar els PDF de tots els temes. |
 | PDF del tema 2 | La figura 2.18 queda sola a la darrera pàgina. |
 | Taula de l'exemple 3 del tema 2 | Té vuit columnes i es desplaça horitzontalment a 1280 px. |
-| Desplegament a GitHub Pages | El 16 de desembre de 2026 va fallar diverses vegades amb «No artifacts named "github-pages" were found», tot i que l'artefacte s'havia pujat. Es resol llançant una execució nova amb `workflow_dispatch`; de vegades en calen unes quantes. |
+| Desplegament a GitHub Pages | El 16 de desembre de 2026 va fallar diverses vegades amb «No artifacts named "github-pages" were found», tot i que l'artefacte s'havia pujat. El flux ara ho reintenta sol fins a dues vegades, però encara no s'ha vist actuar en una fallada real. Si tot i així falla, llança una execució nova amb `workflow_dispatch`; de vegades en calen unes quantes. |
 | Emmagatzematge de GitHub Actions | Comprovació de l'espai dels artefactes pendent des del 29 d'octubre de 2026. |
 | Converses antigues | La recuperació de context de l'1 de novembre de 2026 és parcial; les recomanacions de repartir feina entre models eren propostes de l'assistent, no criteris del professor. Abans d'esborrar converses de Codex, conservar-ne els adjunts o acords no recuperats. |
