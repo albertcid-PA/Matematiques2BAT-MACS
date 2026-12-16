@@ -4,7 +4,7 @@ En aquesta pàgina tens els enunciats del bloc d'àlgebra lineal i els problemes
 
 <div class="practice-actions" markdown="1">
 
-[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_algebra.pdf?v=6){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_algebra_lletra_gran.pdf?v=6){ target="_blank" rel="noopener" }
+[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_algebra.pdf?v=7){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_algebra_lletra_gran.pdf?v=7){ target="_blank" rel="noopener" }
 
 </div>
 
@@ -1324,11 +1324,11 @@ En una factura de la llum, l'energia es cobra per trams horaris: $0{,}30\,€$ e
 **4.12.**
 Una compra al supermercat costa $100\,€$ sense IVA. Inclou productes bàsics, amb un IVA del $4\,\%$, altres aliments, amb un IVA del $10\,\%$, i productes de neteja, amb un IVA del $21\,\%$. L'import sense IVA dels aliments al $10\,\%$ supera en $30\,€$ el dels productes bàsics. En cada apartat, afegeix només la dada indicada a les dues condicions anteriors, resol el sistema pel mètode de Gauss, classifica'l i interpreta'n el resultat.
 
-**a)** El tiquet indica que l'import total, IVA inclòs, és de $112{,}10\,€$.
+**a)** Una promoció descompta el $20\,\%$ de l'import dels aliments al $10\,\%$ i el $10\,\%$ de l'import dels productes de neteja, sense IVA. El tiquet indica que l'estalvi total és de $13\,€$.
 
-**b)** Una promoció descompta el $20\,\%$ de l'import dels aliments al $10\,\%$ i el $10\,\%$ de l'import dels productes de neteja, sense IVA. El tiquet indica que l'estalvi total és de $13\,€$.
+**b)** Un altre tiquet, amb les mateixes condicions inicials i la mateixa promoció, indica que l'estalvi total és de $14\,€$.
 
-**c)** Un altre tiquet, amb les mateixes condicions inicials i la mateixa promoció, indica que l'estalvi total és de $14\,€$.
+**c)** Sense cap promoció, el tiquet indica que l'import total, IVA inclòs, és de $112{,}10\,€$.
 
 ??? example "Mostra la solució pas a pas de l'exercici 4.12"
     Anomenem $x$, $y$ i $z$ els imports sense IVA, en euros, dels productes bàsics, dels aliments al $10\,\%$ i dels productes de neteja, respectivament.
@@ -1352,6 +1352,66 @@ Una compra al supermercat costa $100\,€$ sense IVA. Inclou productes bàsics, 
     $$
 
     **Apartat a)**
+
+    L'estalvi és $0{,}20y+0{,}10z=13$. Multiplicant per $10$, obtenim $2y+z=130$:
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    1&1&1&100\\
+    0&2&1&130\\
+    0&2&1&130
+    \end{array}
+    \right)
+    \xrightarrow{F_3=F_3-F_2}
+    \left(
+    \begin{array}{ccc|c}
+    1&1&1&100\\
+    0&2&1&130\\
+    0&0&0&0
+    \end{array}
+    \right)
+    $$
+
+    La fila de zeros indica que la dada no aporta informació nova: es dedueix de les dues condicions inicials. Prenem $x=\lambda$:
+
+    $$
+    y=30+\lambda,
+    \qquad
+    z=100-\lambda-(30+\lambda)=70-2\lambda.
+    $$
+
+    $$
+    \boxed{(x,y,z)=(\lambda,\,30+\lambda,\,70-2\lambda)}
+    $$
+
+    El sistema és **compatible indeterminat**: no es pot saber com es reparteix la compra. En el context, cap import no pot ser negatiu, de manera que $0\leq\lambda\leq35$.
+
+    **Apartat b)**
+
+    Ara l'estalvi dona $2y+z=140$:
+
+    $$
+    \left(
+    \begin{array}{ccc|c}
+    1&1&1&100\\
+    0&2&1&130\\
+    0&2&1&140
+    \end{array}
+    \right)
+    \xrightarrow{F_3=F_3-F_2}
+    \left(
+    \begin{array}{ccc|c}
+    1&1&1&100\\
+    0&2&1&130\\
+    0&0&0&10
+    \end{array}
+    \right)
+    $$
+
+    L'última fila representa $0=10$, que és una contradicció. El sistema és **incompatible**: aquest tiquet no és coherent amb les condicions inicials i, per tant, conté algun error.
+
+    **Apartat c)**
 
     Amb IVA, cada import es multiplica per $1{,}04$, $1{,}10$ o $1{,}21$:
 
@@ -1403,71 +1463,11 @@ Una compra al supermercat costa $100\,€$ sense IVA. Inclou productes bàsics, 
 
     **Comprovació:** $1{,}04\cdot20+1{,}10\cdot50+1{,}21\cdot30=20{,}80+55+36{,}30=112{,}10\,€$.
 
-    **Apartat b)**
-
-    L'estalvi és $0{,}20y+0{,}10z=13$. Multiplicant per $10$, obtenim $2y+z=130$:
-
-    $$
-    \left(
-    \begin{array}{ccc|c}
-    1&1&1&100\\
-    0&2&1&130\\
-    0&2&1&130
-    \end{array}
-    \right)
-    \xrightarrow{F_3=F_3-F_2}
-    \left(
-    \begin{array}{ccc|c}
-    1&1&1&100\\
-    0&2&1&130\\
-    0&0&0&0
-    \end{array}
-    \right)
-    $$
-
-    La fila de zeros indica que la dada no aporta informació nova: es dedueix de les dues condicions inicials. Prenem $x=\lambda$:
-
-    $$
-    y=30+\lambda,
-    \qquad
-    z=100-\lambda-(30+\lambda)=70-2\lambda.
-    $$
-
-    $$
-    \boxed{(x,y,z)=(\lambda,\,30+\lambda,\,70-2\lambda)}
-    $$
-
-    El sistema és **compatible indeterminat**: no es pot saber com es reparteix la compra. En el context, cap import no pot ser negatiu, de manera que $0\leq\lambda\leq35$.
-
-    **Apartat c)**
-
-    Ara l'estalvi dona $2y+z=140$:
-
-    $$
-    \left(
-    \begin{array}{ccc|c}
-    1&1&1&100\\
-    0&2&1&130\\
-    0&2&1&140
-    \end{array}
-    \right)
-    \xrightarrow{F_3=F_3-F_2}
-    \left(
-    \begin{array}{ccc|c}
-    1&1&1&100\\
-    0&2&1&130\\
-    0&0&0&10
-    \end{array}
-    \right)
-    $$
-
-    L'última fila representa $0=10$, que és una contradicció. El sistema és **incompatible**: aquest tiquet no és coherent amb les condicions inicials i, per tant, conté algun error.
-
     | Dada afegida | Tipus de sistema | Interpretació |
     |:--|:--|:--|
-    | Total amb IVA de $112{,}10\,€$ | SCD | Hi ha una única distribució de la compra. |
     | Estalvi de $13\,€$ | SCI | La dada és redundant: no determina la distribució de la compra. |
     | Estalvi de $14\,€$ | SI | La dada contradiu les condicions inicials. |
+    | Total amb IVA de $112{,}10\,€$ | SCD | Hi ha una única distribució de la compra. |
 
 ## Tema 5. Matrius
 
