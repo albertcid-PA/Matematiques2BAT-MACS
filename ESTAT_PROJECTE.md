@@ -16,6 +16,7 @@ Totes verificades al web públic. Les anteriors al 19 de novembre de 2026 conste
 
 | Data | Commit | Canvi |
 |:--|:--|:--|
+| 16/12/2026 | `c3374fa` | Eina de resolució de sistemes: passos previs a la matriu que eliminen els decimals (potència de 10) i les fraccions (mcm dels denominadors) i simplifiquen les equacions (`?v=6`). Comprovat a `algebra-lineal/eines/resolucio-sistemes/`. |
 | 16/12/2026 | `b5a2cb7` | Eina de resolució de sistemes: les operacions que usen el mateix pivot es fan en un sol pas (`?v=5`). Comprovat a `algebra-lineal/eines/resolucio-sistemes/`. |
 | 16/12/2026 | `245da9f` | Apartats del 4.12 reordenats (SCI, SI, SCD), amb la solució i els reculls d'àlgebra regenerats (`?v=7`). Comprovat a `algebra-lineal/per-practicar/exercicis_algebra/` i als PDF públics. |
 | 13/12/2026 | `01605b8` | Fórmula de l'àrea, com a integral, al costat de la gràfica de la taula de la normal (figura 7.12), amb el PDF del tema 7 regenerat (`?v=4`). Comprovat a `probabilitat-estadistica/distribucions/07_taula-normal/` i al PDF públic. |
