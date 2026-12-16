@@ -16,6 +16,7 @@ Totes verificades al web públic. Les anteriors al 19 de novembre de 2026 conste
 
 | Data | Commit | Canvi |
 |:--|:--|:--|
+| 16/12/2026 | `7efe723` | Equacions amb fraccions o decimals: apartat 6 nou amb l'exemple 3 a la teoria del mètode de Gauss (PDF del tema 4, `?v=6`) i els tres sistemes del 4.8, amb les solucions i els reculls d'àlgebra regenerats (`?v=8`). Comprovat a `algebra-lineal/sistemes-gauss/02_metode-gauss/`, a `algebra-lineal/per-practicar/exercicis_algebra/` i als PDF públics. |
 | 16/12/2026 | `c3374fa` | Eina de resolució de sistemes: passos previs a la matriu que eliminen els decimals (potència de 10) i les fraccions (mcm dels denominadors) i simplifiquen les equacions (`?v=6`). Comprovat a `algebra-lineal/eines/resolucio-sistemes/`. |
 | 16/12/2026 | `b5a2cb7` | Eina de resolució de sistemes: les operacions que usen el mateix pivot es fan en un sol pas (`?v=5`). Comprovat a `algebra-lineal/eines/resolucio-sistemes/`. |
 | 16/12/2026 | `245da9f` | Apartats del 4.12 reordenats (SCI, SI, SCD), amb la solució i els reculls d'àlgebra regenerats (`?v=7`). Comprovat a `algebra-lineal/per-practicar/exercicis_algebra/` i als PDF públics. |
