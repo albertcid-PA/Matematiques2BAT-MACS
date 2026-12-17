@@ -282,6 +282,17 @@ $$
 
     Volem saber quant costen, en total, els productes de cada magatzem amb cada proveïdor. Calculem $QT$: les files corresponen als magatzems $M_1$, $M_2$ i $M_3$, i les columnes indiquen el cost total, en euros, amb els proveïdors A i B:
 
+    Cada casella s'obté multiplicant una fila de $Q$ per una columna de $T$ i sumant els resultats:
+
+    $$
+    QT=
+    \begin{pmatrix}
+    10\cdot3+5\cdot5+8\cdot4&10\cdot4+5\cdot4+8\cdot5\\
+    6\cdot3+9\cdot5+4\cdot4&6\cdot4+9\cdot4+4\cdot5\\
+    7\cdot3+3\cdot5+6\cdot4&7\cdot4+3\cdot4+6\cdot5
+    \end{pmatrix}
+    $$
+
     $$
     QT=
     \begin{array}{cc}
@@ -296,13 +307,7 @@ $$
     \end{array}
     $$
 
-    Per exemple, la casella de la fila $M_1$ i la columna del proveïdor B és
-
-    $$
-    10\cdot4+5\cdot4+8\cdot5=100
-    $$
-
-    Així, $100\,€$ és el cost total dels productes del magatzem $M_1$ si es compren al proveïdor B.
+    Per exemple, la casella de la fila $M_1$ i la columna B s'obté amb la fila de $M_1$ a $Q$ i la columna del proveïdor B a $T$: $10\cdot4+5\cdot4+8\cdot5=100$. Així, $100\,€$ és el cost total dels productes del magatzem $M_1$ si es compren al proveïdor B.
 
 ## 4. Càlcul d'elements desconeguts
 
