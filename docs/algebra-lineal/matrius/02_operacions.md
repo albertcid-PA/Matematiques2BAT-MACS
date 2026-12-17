@@ -15,6 +15,50 @@ Les operacions amb matrius tenen condicions pròpies. Abans de calcular, cal com
     A-B=(a_{ij}-b_{ij})_{m\times n}.
     $$
 
+Per exemple, si
+
+$$
+A=
+\begin{pmatrix}
+2&-1&0\\
+3&4&-2
+\end{pmatrix},
+\qquad
+B=
+\begin{pmatrix}
+1&5&-3\\
+0&-2&6
+\end{pmatrix},
+$$
+
+les dues matrius són d'ordre $2\times3$ i podem operar element a element:
+
+$$
+A+B=
+\begin{pmatrix}
+2+1&-1+5&0+(-3)\\
+3+0&4+(-2)&-2+6
+\end{pmatrix}
+=
+\begin{pmatrix}
+3&4&-3\\
+3&2&4
+\end{pmatrix}
+$$
+
+$$
+A-B=
+\begin{pmatrix}
+2-1&-1-5&0-(-3)\\
+3-0&4-(-2)&-2-6
+\end{pmatrix}
+=
+\begin{pmatrix}
+1&-6&3\\
+3&6&-8
+\end{pmatrix}
+$$
+
 !!! note "Interpretació de la suma i la resta"
     La suma permet **agrupar dades de les mateixes categories** i la resta permet **comparar dues situacions** o calcular-ne la variació. El resultat conserva el significat de les files i les columnes de les matrius inicials.
 
@@ -91,6 +135,25 @@ $$
 \lambda A=(\lambda a_{ij})_{m\times n}.
 $$
 
+Per exemple,
+
+$$
+3\begin{pmatrix}
+2&-1\\
+0&4
+\end{pmatrix}
+=
+\begin{pmatrix}
+3\cdot2&3\cdot(-1)\\
+3\cdot0&3\cdot4
+\end{pmatrix}
+=
+\begin{pmatrix}
+6&-3\\
+0&12
+\end{pmatrix}
+$$
+
 !!! note "Interpretació del factor"
     Multiplicar una matriu per un nombre significa aplicar el mateix factor a totes les dades. Per exemple, multiplicar per $1{,}10$ representa un augment del $10\,\%$, mentre que multiplicar per $0{,}80$ representa una reducció del $20\,\%$.
 
@@ -122,68 +185,6 @@ $$
     Si $A$ és d'ordre $m\times n$ i $B$ és d'ordre $n\times p$, el producte $AB$ és d'ordre $m\times p$.
 
 Cada element del producte s'obté multiplicant una fila de la primera matriu per una columna de la segona i sumant els resultats.
-
-!!! note "Com s'interpreta el resultat?"
-    Les **files del resultat** conserven el significat de les files de la primera matriu i les **columnes del resultat** conserven el significat de les columnes de la segona.
-
-    Cada parella formada per una fila de la primera matriu i una columna de la segona produeix una casella del resultat. Les categories comunes —les columnes de la primera matriu i les files de la segona— són les que permeten relacionar les dades.
-
-!!! example "Magatzems, productes i proveïdors"
-    La matriu $Q$ indica les quantitats de tres productes que necessiten tres magatzems. Les etiquetes laterals identifiquen els magatzems i les superiors, els productes:
-
-    $$
-    Q=
-    \begin{array}{cc}
-    &\begin{matrix}\overset{\displaystyle\mathclap{P_1}}{\hphantom{10}}&\overset{\displaystyle\mathclap{P_2}}{\hphantom{5}}&\overset{\displaystyle\mathclap{P_3}}{\hphantom{8}}\end{matrix}\\[0.5mm]
-    \begin{array}{c}M_1\\M_2\\M_3\end{array}
-    &
-    \begin{pmatrix}
-    10&5&8\\
-    6&9&4\\
-    7&3&6
-    \end{pmatrix}
-    \end{array}
-    $$
-
-    La matriu $P$ recull el preu unitari de cada producte segons dos proveïdors. Les files corresponen als productes i les columnes, als proveïdors A i B:
-
-    $$
-    P=
-    \begin{array}{cc}
-    &\begin{matrix}\overset{\displaystyle\mathclap{\text{A}}}{\hphantom{3}}&\overset{\displaystyle\mathclap{\text{B}}}{\hphantom{4}}\end{matrix}\\[0.5mm]
-    \begin{array}{c}P_1\\P_2\\P_3\end{array}
-    &
-    \begin{pmatrix}
-    3&4\\
-    5&4\\
-    4&5
-    \end{pmatrix}
-    \end{array}
-    $$
-
-    Volem saber quant costen, en total, els productes de cada magatzem amb cada proveïdor. Calculem $QP$: les files corresponen als magatzems $M_1$, $M_2$ i $M_3$, i les columnes indiquen el cost total amb els proveïdors A i B:
-
-    $$
-    QP=
-    \begin{array}{cc}
-    &\begin{matrix}\overset{\displaystyle\mathclap{C_A}}{\hphantom{87}}&\overset{\displaystyle\mathclap{C_B}}{\hphantom{100}}\end{matrix}\\[0.5mm]
-    \begin{array}{c}M_1\\M_2\\M_3\end{array}
-    &
-    \begin{pmatrix}
-    87&100\\
-    79&80\\
-    60&70
-    \end{pmatrix}
-    \end{array}
-    $$
-
-    Per exemple, la casella de la fila $M_1$ i la columna del proveïdor B és
-
-    $$
-    10\cdot4+5\cdot4+8\cdot5=100
-    $$
-
-    Així, $100\,€$ és el cost total dels productes del magatzem $M_1$ si es compren al proveïdor B.
 
 Algebraicament, si
 
@@ -240,6 +241,68 @@ $$
 
 !!! tip "Files per columnes"
     Per calcular l'element situat a la fila $i$ i la columna $j$ del producte, utilitza la fila $i$ de la primera matriu i la columna $j$ de la segona.
+
+!!! note "Com s'interpreta el resultat?"
+    Les **files del resultat** conserven el significat de les files de la primera matriu i les **columnes del resultat** conserven el significat de les columnes de la segona.
+
+    Cada parella formada per una fila de la primera matriu i una columna de la segona produeix una casella del resultat. Les categories comunes —les columnes de la primera matriu i les files de la segona— són les que permeten relacionar les dades.
+
+!!! example "Magatzems, productes i proveïdors"
+    La matriu $Q$ indica les quantitats de tres productes que necessiten tres magatzems. Les etiquetes laterals identifiquen els magatzems i les superiors, els productes:
+
+    $$
+    Q=
+    \begin{array}{cc}
+    &\begin{matrix}\overset{\displaystyle\mathclap{P_1}}{\hphantom{10}}&\overset{\displaystyle\mathclap{P_2}}{\hphantom{5}}&\overset{\displaystyle\mathclap{P_3}}{\hphantom{8}}\end{matrix}\\[0.5mm]
+    \begin{array}{c}M_1\\M_2\\M_3\end{array}
+    &
+    \begin{pmatrix}
+    10&5&8\\
+    6&9&4\\
+    7&3&6
+    \end{pmatrix}
+    \end{array}
+    $$
+
+    La matriu $T$ recull les tarifes, és a dir, el preu unitari en euros de cada producte segons dos proveïdors. Les files corresponen als productes i les columnes, als proveïdors A i B:
+
+    $$
+    T=
+    \begin{array}{cc}
+    &\begin{matrix}\overset{\displaystyle\mathclap{\text{A}}}{\hphantom{3}}&\overset{\displaystyle\mathclap{\text{B}}}{\hphantom{4}}\end{matrix}\\[0.5mm]
+    \begin{array}{c}P_1\\P_2\\P_3\end{array}
+    &
+    \begin{pmatrix}
+    3&4\\
+    5&4\\
+    4&5
+    \end{pmatrix}
+    \end{array}
+    $$
+
+    Volem saber quant costen, en total, els productes de cada magatzem amb cada proveïdor. Calculem $QT$: les files corresponen als magatzems $M_1$, $M_2$ i $M_3$, i les columnes indiquen el cost total, en euros, amb els proveïdors A i B:
+
+    $$
+    QT=
+    \begin{array}{cc}
+    &\begin{matrix}\overset{\displaystyle\mathclap{\text{A}}}{\hphantom{87}}&\overset{\displaystyle\mathclap{\text{B}}}{\hphantom{100}}\end{matrix}\\[0.5mm]
+    \begin{array}{c}M_1\\M_2\\M_3\end{array}
+    &
+    \begin{pmatrix}
+    87&100\\
+    79&80\\
+    60&70
+    \end{pmatrix}
+    \end{array}
+    $$
+
+    Per exemple, la casella de la fila $M_1$ i la columna del proveïdor B és
+
+    $$
+    10\cdot4+5\cdot4+8\cdot5=100
+    $$
+
+    Així, $100\,€$ és el cost total dels productes del magatzem $M_1$ si es compren al proveïdor B.
 
 ## 4. Càlcul d'elements desconeguts
 
@@ -354,29 +417,7 @@ $$
 
 Per tant, $AB\neq BA$.
 
-## 6. Propietats de les operacions
-
-Sempre que les dimensions permetin efectuar les operacions, es compleixen les propietats següents:
-
-| Operació | Propietat | Expressió |
-|---|---|---|
-| Suma | Commutativa | $A+B=B+A$ |
-| Suma | Associativa | $(A+B)+C=A+(B+C)$ |
-| Suma | Element neutre | $A+O=O+A=A$ |
-| Suma | Matriu oposada | $A+(-A)=O$ |
-| Producte per un nombre | Distributiva respecte de la suma de matrius | $\lambda(A+B)=\lambda A+\lambda B$ |
-| Producte per un nombre | Distributiva respecte de la suma de nombres | $(\lambda+\mu)A=\lambda A+\mu A$ |
-| Producte per un nombre | Associativa | $\lambda(\mu A)=(\lambda\mu)A$ |
-| Producte de matrius | Associativa | $(AB)C=A(BC)$ |
-| Producte de matrius | Distributiva per l'esquerra | $A(B+C)=AB+AC$ |
-| Producte de matrius | Distributiva per la dreta | $(A+B)C=AC+BC$ |
-| Producte de matrius | Element neutre | $AI=IA=A$ |
-| Producte de matrius | No commutativa, en general | $AB\neq BA$ |
-
-!!! warning "El producte no és commutatiu"
-    No podem canviar l'ordre dels factors. En particular, d'una igualtat com $AX=B$ no podem passar indistintament a $X=BA^{-1}$: cal tenir en compte a quin costat multiplica cada matriu.
-
-## 7. Potències d'una matriu
+## 6. Potències d'una matriu
 
 Si $A$ és quadrada, podem definir
 
@@ -484,3 +525,34 @@ $$
     0&1
     \end{pmatrix}
     $$
+
+## 7. Propietats de les operacions
+
+!!! note "Una primera idea de la matriu inversa"
+    Amb matrius no podem dividir. En lloc de dividir, algunes matrius quadrades tenen una **matriu inversa**, que escrivim $A^{-1}$ i que compleix
+
+    $$
+    AA^{-1}=A^{-1}A=I.
+    $$
+
+    Fa un paper semblant al de l'invers d'un nombre: igual que $2\cdot\frac12=1$, el producte d'una matriu per la seva inversa és la matriu identitat. No totes les matrius quadrades en tenen. Com es calcula i quan existeix ho veurem a la pàgina [Matriu inversa](03_matriu-inversa.md).
+
+Sempre que les dimensions permetin efectuar les operacions, es compleixen les propietats següents:
+
+| Operació | Propietat | Expressió |
+|---|---|---|
+| Suma | Commutativa | $A+B=B+A$ |
+| Suma | Associativa | $(A+B)+C=A+(B+C)$ |
+| Suma | Element neutre | $A+O=O+A=A$ |
+| Suma | Matriu oposada | $A+(-A)=O$ |
+| Producte per un nombre | Distributiva respecte de la suma de matrius | $\lambda(A+B)=\lambda A+\lambda B$ |
+| Producte per un nombre | Distributiva respecte de la suma de nombres | $(\lambda+\mu)A=\lambda A+\mu A$ |
+| Producte per un nombre | Associativa | $\lambda(\mu A)=(\lambda\mu)A$ |
+| Producte de matrius | Associativa | $(AB)C=A(BC)$ |
+| Producte de matrius | Distributiva per l'esquerra | $A(B+C)=AB+AC$ |
+| Producte de matrius | Distributiva per la dreta | $(A+B)C=AC+BC$ |
+| Producte de matrius | Element neutre | $AI=IA=A$ |
+| Producte de matrius | No commutativa, en general | $AB\neq BA$ |
+
+!!! warning "El producte no és commutatiu"
+    No podem canviar l'ordre dels factors. En particular, d'una igualtat com $AX=B$ no podem passar indistintament a $X=BA^{-1}$: cal tenir en compte a quin costat multiplica cada matriu.

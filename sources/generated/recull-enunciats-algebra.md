@@ -224,6 +224,16 @@ $$
 
 **d)** Escriu la matriu $E=(e_{ij})_{2\times3}$ que compleix $e_{ij}=2i-j$ i la seva transposada.
 
+**e)** Escriu un exemple de cadascuna de les matrius següents i indica'n l'ordre amb un subíndex:
+
+1. una matriu columna d'ordre $3\times1$;
+2. la matriu nul·la d'ordre $2\times3$;
+3. una matriu diagonal d'ordre $3$ que no sigui escalar;
+4. la matriu identitat d'ordre $3$;
+5. una matriu triangular superior d'ordre $3$.
+
+**f)** Quins elements formen la diagonal principal de $C$? I la de $D$?
+
 **5.2.**
 **a)** Calcula $x$, $y$, $z$ i $t$ perquè es compleixi la igualtat
 
@@ -497,6 +507,16 @@ A=\begin{pmatrix}1&2\\1&3\end{pmatrix}
 B=\begin{pmatrix}1&0\\-3&2\end{pmatrix}
 \qquad
 C=\begin{pmatrix}3&2\\1&9\end{pmatrix}
+$$
+
+**d)** $AXB=C$, on
+
+$$
+A=\begin{pmatrix}2&1\\1&1\end{pmatrix}
+\qquad
+B=\begin{pmatrix}1&2\\0&1\end{pmatrix}
+\qquad
+C=\begin{pmatrix}4&6\\3&5\end{pmatrix}
 $$
 
 **5.18.**

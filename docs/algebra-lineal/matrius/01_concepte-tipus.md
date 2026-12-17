@@ -101,27 +101,44 @@ aleshores $x=3$ i $y=5$.
 
 ## 3. Tipus de matrius
 
+!!! note "Subíndexs i ordre de les matrius"
+    Quan volem indicar l'ordre d'una **matriu rectangular**, necessitem dos nombres: $A_{m\times n}$ representa una matriu amb $m$ files i $n$ columnes. Per exemple, una matriu amb $2$ files i $3$ columnes és
+
+    $$
+    A_{2\times3}=
+    \begin{pmatrix}
+    5&0&-2\\
+    1&4&3
+    \end{pmatrix}
+    $$
+
+    En una **matriu quadrada**, com que el nombre de files i de columnes coincideix, podem utilitzar un sol subíndex: $B_n$ representa una matriu d'ordre $n\times n$. Per exemple, una matriu amb $2$ files i $2$ columnes és d'ordre $2\times2$ i també en diem matriu quadrada d'ordre $2$:
+
+    $$
+    B_{2\times2}=B_2=
+    \begin{pmatrix}
+    1&-3\\
+    2&6
+    \end{pmatrix}
+    $$
+
+    Aquest mateix conveni s'utilitza en notacions com $O_n$ per a la matriu nul·la quadrada i $I_n$ per a la matriu identitat d'ordre $n$.
+
+!!! abstract "Definició: diagonal principal"
+    La **diagonal principal** d'una matriu quadrada $A_n$ està formada pels elements $a_{11},a_{22},\ldots,a_{nn}$ que van del cantó superior esquerre al cantó inferior dret. Per exemple, la diagonal principal de la matriu $B_2$ anterior està formada pels elements $1$ i $6$.
+
 Les matrius es poden classificar segons la forma o segons els seus elements.
 
 | Tipus | Característica | Exemple |
 |---|---|---|
-| Matriu fila | Té una sola fila. | $\begin{pmatrix}1&-2&3\end{pmatrix}$ |
-| Matriu columna | Té una sola columna. | $\begin{pmatrix}1\\-2\\3\end{pmatrix}$ |
-| Matriu rectangular | El nombre de files és diferent del nombre de columnes. | $\begin{pmatrix}1&0&2\\3&-1&4\end{pmatrix}$ |
-| Matriu quadrada | Té el mateix nombre de files que de columnes. | $\begin{pmatrix}1&2\\3&4\end{pmatrix}$ |
-| Matriu nul·la | Tots els elements són $0$. | $O=\begin{pmatrix}0&0\\0&0\end{pmatrix}$ |
-| Matriu diagonal | És quadrada i tots els elements que no són a la diagonal principal són $0$. | $\begin{pmatrix}2&0\\0&-1\end{pmatrix}$ |
-| Matriu escalar | És diagonal i tots els elements de la diagonal principal són iguals. | $\begin{pmatrix}3&0\\0&3\end{pmatrix}$ |
+| Matriu fila | Té una sola fila. | ${F_{1\times3}=\begin{pmatrix}1&-2&3\end{pmatrix}}$ |
+| Matriu columna | Té una sola columna. | ${C_{3\times1}=\begin{pmatrix}1\\-2\\3\end{pmatrix}}$ |
+| Matriu rectangular | El nombre de files és diferent del nombre de columnes. | ${R_{2\times3}=\begin{pmatrix}1&0&2\\3&-1&4\end{pmatrix}}$ |
+| Matriu quadrada | Té el mateix nombre de files que de columnes. | ${Q_2=\begin{pmatrix}1&2\\3&4\end{pmatrix}}$ |
+| Matriu nul·la | Tots els elements són $0$. | ${O_2=\begin{pmatrix}0&0\\0&0\end{pmatrix}}$ |
+| Matriu diagonal | És quadrada i tots els elements que no són a la diagonal principal són $0$. | ${D_2=\begin{pmatrix}2&0\\0&-1\end{pmatrix}}$ |
+| Matriu escalar | És diagonal i tots els elements de la diagonal principal són iguals. | ${E_2=\begin{pmatrix}3&0\\0&3\end{pmatrix}}$ |
 | Matriu identitat | És escalar i els elements de la diagonal principal són $1$. | ${I_2=\begin{pmatrix}1&0\\0&1\end{pmatrix}}$<br>${I_3=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}}$ |
-
-Una matriu quadrada d'ordre $n$ té $n$ files i $n$ columnes. La seva diagonal principal està formada pels elements $a_{11},a_{22},\ldots,a_{nn}$.
-
-!!! note "Subíndexs i ordre de les matrius"
-    Quan volem indicar l'ordre d'una **matriu rectangular**, necessitem dos nombres: $A_{m\times n}$ representa una matriu amb $m$ files i $n$ columnes.
-
-    En una **matriu quadrada**, com que el nombre de files i de columnes coincideix, podem adoptar el conveni d'utilitzar un sol subíndex: $A_n$ representarà una matriu d'ordre $n\times n$. Per exemple, $A_3$ és una matriu quadrada d'ordre $3$, mentre que $B_{2\times3}$ és una matriu rectangular d'ordre $2\times3$. També podem trobar la notació completa $A_{n\times n}$.
-
-    Aquest mateix conveni s'utilitza en notacions com $O_n$ per a la matriu nul·la quadrada i $I_n$ per a la matriu identitat d'ordre $n$.
 
 ### 3.1 Matrius triangulars
 

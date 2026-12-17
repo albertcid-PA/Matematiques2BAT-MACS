@@ -4,7 +4,7 @@ En aquesta pàgina tens els enunciats del bloc d'àlgebra lineal i els problemes
 
 <div class="practice-actions" markdown="1">
 
-[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_algebra.pdf?v=9){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_algebra_lletra_gran.pdf?v=9){ target="_blank" rel="noopener" }
+[**Descarrega els enunciats en PDF**](../../assets/exercicis/recull_enunciats_algebra.pdf?v=10){ target="_blank" rel="noopener" } · [edició en lletra gran](../../assets/exercicis/recull_enunciats_algebra_lletra_gran.pdf?v=10){ target="_blank" rel="noopener" }
 
 </div>
 
@@ -1577,6 +1577,16 @@ $$
 
 **d)** Escriu la matriu $E=(e_{ij})_{2\times3}$ que compleix $e_{ij}=2i-j$ i la seva transposada.
 
+**e)** Escriu un exemple de cadascuna de les matrius següents i indica'n l'ordre amb un subíndex:
+
+1. una matriu columna d'ordre $3\times1$;
+2. la matriu nul·la d'ordre $2\times3$;
+3. una matriu diagonal d'ordre $3$ que no sigui escalar;
+4. la matriu identitat d'ordre $3$;
+5. una matriu triangular superior d'ordre $3$.
+
+**f)** Quins elements formen la diagonal principal de $C$? I la de $D$?
+
 ??? example "Mostra la solució pas a pas de l'exercici 5.1"
     **Apartat a)**
 
@@ -1630,6 +1640,38 @@ $$
     $$
 
     $E$ és d'ordre $2\times3$ i $E^t$, d'ordre $3\times2$.
+
+    **Apartat e)**
+
+    Quan la matriu és rectangular, l'ordre necessita dos nombres: $M_{m\times n}$. Quan és quadrada, n'hi ha prou amb un: $M_n$ vol dir d'ordre $n\times n$. Per exemple:
+
+    $$
+    M_{3\times1}=\begin{pmatrix}2\\-1\\5\end{pmatrix}
+    \qquad
+    O_{2\times3}=\begin{pmatrix}0&0&0\\0&0&0\end{pmatrix}
+    $$
+
+    $$
+    N_3=\begin{pmatrix}2&0&0\\0&-1&0\\0&0&5\end{pmatrix}
+    \qquad
+    I_3=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}
+    \qquad
+    T_3=\begin{pmatrix}1&3&-2\\0&4&6\\0&0&-5\end{pmatrix}
+    $$
+
+    - $N_3$ és diagonal perquè tots els elements de fora de la diagonal principal són $0$, i no és escalar perquè els elements de la diagonal no són tots iguals.
+    - $T_3$ és triangular superior perquè tots els elements per sota de la diagonal principal són $0$.
+    - La matriu nul·la i la identitat d'un ordre donat són úniques. Les altres tres són exemples: n'hi ha moltes més de vàlides.
+
+    **Apartat f)**
+
+    La diagonal principal està formada pels elements $a_{11},a_{22},a_{33}$, que van del cantó superior esquerre al cantó inferior dret:
+
+    $$
+    c_{11}=1,\quad c_{22}=0,\quad c_{33}=3;
+    \qquad
+    d_{11}=1,\quad d_{22}=-2,\quad d_{33}=4.
+    $$
 
 ---
 
@@ -3301,6 +3343,16 @@ B=\begin{pmatrix}1&0\\-3&2\end{pmatrix}
 C=\begin{pmatrix}3&2\\1&9\end{pmatrix}
 $$
 
+**d)** $AXB=C$, on
+
+$$
+A=\begin{pmatrix}2&1\\1&1\end{pmatrix}
+\qquad
+B=\begin{pmatrix}1&2\\0&1\end{pmatrix}
+\qquad
+C=\begin{pmatrix}4&6\\3&5\end{pmatrix}
+$$
+
 ??? example "Mostra la solució pas a pas de l'exercici 5.17"
     **Apartat a)**
 
@@ -3473,8 +3525,115 @@ $$
 
     **Comprovació:** $A^tX+B=\begin{pmatrix}2&2\\4&7\end{pmatrix}+\begin{pmatrix}1&0\\-3&2\end{pmatrix}=\begin{pmatrix}3&2\\1&9\end{pmatrix}=C$.
 
+    **Apartat d)**
+
+    $A$ multiplica $X$ per l'esquerra i $B$, per la dreta. Multipliquem els dos membres per $A^{-1}$ per l'esquerra i per $B^{-1}$ per la dreta:
+
+    $$
+    AXB=C
+    \quad\Longrightarrow\quad
+    A^{-1}AXBB^{-1}=A^{-1}CB^{-1}
+    \quad\Longrightarrow\quad
+    X=A^{-1}CB^{-1}.
+    $$
+
+    Calculem $A^{-1}$ pel mètode de Gauss-Jordan. Posem a dalt la fila que comença per $1$:
+
+    $$
+    \left(
+    \begin{array}{cc|cc}
+    2&1&1&0\\
+    1&1&0&1
+    \end{array}
+    \right)
+    \xrightarrow{F_1\leftrightarrow F_2}
+    \left(
+    \begin{array}{cc|cc}
+    1&1&0&1\\
+    2&1&1&0
+    \end{array}
+    \right)
+    \xrightarrow{F_2=F_2-2F_1}
+    \left(
+    \begin{array}{cc|cc}
+    1&1&0&1\\
+    0&-1&1&-2
+    \end{array}
+    \right)
+    $$
+
+    $$
+    \xrightarrow{F_1=F_1+F_2}
+    \left(
+    \begin{array}{cc|cc}
+    1&0&1&-1\\
+    0&-1&1&-2
+    \end{array}
+    \right)
+    \xrightarrow{F_2=-F_2}
+    \left(
+    \begin{array}{cc|cc}
+    1&0&1&-1\\
+    0&1&-1&2
+    \end{array}
+    \right)
+    $$
+
+    I també $B^{-1}$:
+
+    $$
+    \left(
+    \begin{array}{cc|cc}
+    1&2&1&0\\
+    0&1&0&1
+    \end{array}
+    \right)
+    \xrightarrow{F_1=F_1-2F_2}
+    \left(
+    \begin{array}{cc|cc}
+    1&0&1&-2\\
+    0&1&0&1
+    \end{array}
+    \right)
+    $$
+
+    Per tant,
+
+    $$
+    A^{-1}=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}
+    \qquad
+    B^{-1}=\begin{pmatrix}1&-2\\0&1\end{pmatrix}
+    $$
+
+    Fem els productes respectant l'ordre. Primer $A^{-1}C$:
+
+    $$
+    A^{-1}C=
+    \begin{pmatrix}1&-1\\-1&2\end{pmatrix}
+    \begin{pmatrix}4&6\\3&5\end{pmatrix}
+    =
+    \begin{pmatrix}4-3&6-5\\-4+6&-6+10\end{pmatrix}
+    =
+    \begin{pmatrix}1&1\\2&4\end{pmatrix}
+    $$
+
+    I després multipliquem per $B^{-1}$ per la dreta:
+
+    $$
+    X=\left(A^{-1}C\right)B^{-1}=
+    \begin{pmatrix}1&1\\2&4\end{pmatrix}
+    \begin{pmatrix}1&-2\\0&1\end{pmatrix}
+    =
+    \begin{pmatrix}1&-2+1\\2&-4+4\end{pmatrix}
+    =
+    \begin{pmatrix}1&-1\\2&0\end{pmatrix}
+    $$
+
+    **Comprovació:** $AX=\begin{pmatrix}4&-2\\3&-1\end{pmatrix}$ i $AXB=\begin{pmatrix}4&8-2\\3&6-1\end{pmatrix}=\begin{pmatrix}4&6\\3&5\end{pmatrix}=C$.
+
+
     !!! warning "Error habitual"
-        No escriguis $(A-3)X$ ni $X(A-1)$: no es pot restar un nombre a una matriu. Cal escriure la matriu identitat, $3I$ o $I$, abans de treure factor comú. A l'apartat c), compte a no fer servir $A$ en lloc de $A^t$: són matrius diferents i donen un resultat diferent.
+        No escriguis $(A-3)X$ ni $X(A-1)$: no es pot restar un nombre a una matriu. Cal escriure la matriu identitat, $3I$ o $I$, abans de treure factor comú. A l'apartat c), compte a no fer servir $A$ en lloc de $A^t$: són matrius diferents i donen un resultat diferent. A l'apartat d), no escriguis $X=A^{-1}B^{-1}C$: com que $B$ multiplica per la dreta, $B^{-1}$ també s'ha de multiplicar per la dreta.
 
 ---
 
