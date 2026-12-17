@@ -6,7 +6,7 @@ Punt de continuació del treball. Reflecteix l'estat actual, no la història: el
 
 - **Darrer torn:** Claude Code, 18 de desembre de 2026.
 - **Canvis sense commit:** cap.
-- **Tasca en curs:** cap. La revisió de la teoria i els exercicis de matrius és publicada i verificada (`c769ee1`).
+- **Tasca en curs:** cap. La revisió de la teoria i els exercicis de matrius és publicada i verificada (`c769ee1`, `30ecf0b`).
 - **Decisions pendents del professor:** vegeu «Decisions pendents».
 - **Pròxim pas:** el que indiqui el professor.
 
@@ -16,6 +16,7 @@ Totes verificades al web públic. Les anteriors al 19 de novembre de 2026 conste
 
 | Data | Commit | Canvi |
 |:--|:--|:--|
+| 18/12/2026 | `30ecf0b` | Càlcul de les sis caselles de $QT$ a l'exemple de magatzems d'«Operacions amb matrius», amb el PDF del tema 5 regenerat (`?v=7`). Comprovat a `algebra-lineal/matrius/02_operacions/` i al PDF públic. |
 | 18/12/2026 | `c769ee1` | Tema 5: subíndexs i diagonal principal abans de la taula de tipus, amb el nom i l'ordre de cada matriu; exemples numèrics de suma, resta i producte per un nombre; producte explicat abans del context (matriu de tarifes $T$); potències abans de les propietats; primera idea de la inversa. Exercicis nous 5.1 e) i f) i 5.17 d) ($AXB=C$). PDF del tema 5 (`?v=6`) i reculls d'àlgebra (`?v=10`) regenerats. Comprovat a `algebra-lineal/matrius/01_concepte-tipus/`, `02_operacions/`, `per-practicar/exercicis_algebra/` i als tres PDF públics. |
 | 16/12/2026 | `45aab4d` | Recull d'àlgebra en lletra gran: fraccions a mida completa als sistemes i a les matrius, i enunciats que no se separen del primer apartat. Reculls d'àlgebra (`?v=9`) i de probabilitat (`?v=4`, sense canvis visibles) regenerats. Comprovat als quatre PDF públics. |
 | 16/12/2026 | `7efe723` | Equacions amb fraccions o decimals: apartat 6 nou amb l'exemple 3 a la teoria del mètode de Gauss (PDF del tema 4, `?v=6`) i els tres sistemes del 4.8, amb les solucions i els reculls d'àlgebra regenerats (`?v=8`). Comprovat a `algebra-lineal/sistemes-gauss/02_metode-gauss/`, a `algebra-lineal/per-practicar/exercicis_algebra/` i als PDF públics. |
