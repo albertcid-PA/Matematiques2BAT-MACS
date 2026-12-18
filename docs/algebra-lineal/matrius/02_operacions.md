@@ -309,94 +309,7 @@ $$
 
     Per exemple, la casella de la fila $M_1$ i la columna B s'obté amb la fila de $M_1$ a $Q$ i la columna del proveïdor B a $T$: $10\cdot4+5\cdot4+8\cdot5=100$. Així, $100\,€$ és el cost total dels productes del magatzem $M_1$ si es compren al proveïdor B.
 
-## 4. Càlcul d'elements desconeguts
-
-Quan només ens demanen alguns elements desconeguts d'una matriu, no sempre cal efectuar tot el producte. Podem calcular únicament les posicions on apareixen les incògnites i igualar-les amb els elements corresponents de la matriu resultat.
-
-!!! example "Exemple: càlcul només dels elements necessaris"
-    **Enunciat**
-
-    Considerem les matrius
-
-    $$
-    A=
-    \begin{pmatrix}
-    1&2\\
-    0&-1\\
-    3&1
-    \end{pmatrix}
-    \qquad
-    X=
-    \begin{pmatrix}
-    x&1\\
-    2&-1\\
-    y&0
-    \end{pmatrix}
-    $$
-
-    Determina els valors de $x$ i $y$ perquè es compleixi
-
-    $$
-    A^tX=
-    \begin{pmatrix}
-    7&1\\
-    2&3
-    \end{pmatrix}
-    $$
-
-    **Resolució**
-
-    Primer transposem $A$:
-
-    $$
-    A^t=
-    \begin{pmatrix}
-    1&0&3\\
-    2&-1&1
-    \end{pmatrix}
-    $$
-
-    Com que $x$ i $y$ només apareixen a la primera columna de $X$, calculem únicament les posicions $(1,1)$ i $(2,1)$ de $A^tX$:
-
-    $$
-    (A^tX)_{11}
-    =
-    \begin{pmatrix}1&0&3\end{pmatrix}
-    \begin{pmatrix}x\\2\\y\end{pmatrix}
-    =x+3y
-    $$
-
-    $$
-    (A^tX)_{21}
-    =
-    \begin{pmatrix}2&-1&1\end{pmatrix}
-    \begin{pmatrix}x\\2\\y\end{pmatrix}
-    =2x+y-2
-    $$
-
-    Igualem aquestes dues posicions amb els elements corresponents de la matriu resultat:
-
-    $$
-    \begin{cases}
-    x+3y=7\\
-    2x+y-2=2
-    \end{cases}
-    \quad\Longleftrightarrow\quad
-    \begin{cases}
-    x+3y=7\\
-    2x+y=4
-    \end{cases}
-    $$
-
-    Resolent el sistema, obtenim
-
-    $$
-    \boxed{x=1,\qquad y=2}
-    $$
-
-    Només hem calculat dues posicions del producte perquè eren les úniques necessàries per trobar les dues incògnites.
-
-## 5. L'ordre dels factors és important
+## 4. L'ordre dels factors és important
 
 En general, el producte de matrius no és commutatiu:
 
@@ -422,7 +335,7 @@ $$
 
 Per tant, $AB\neq BA$.
 
-## 6. Potències d'una matriu
+## 5. Potències d'una matriu
 
 Si $A$ és quadrada, podem definir
 
@@ -531,6 +444,93 @@ $$
     \end{pmatrix}
     $$
 
+## 6. Càlcul d'elements desconeguts
+
+Quan només ens demanen alguns elements desconeguts d'una matriu, no sempre cal efectuar tot el producte. Podem calcular únicament les posicions on apareixen les incògnites i igualar-les amb els elements corresponents de la matriu resultat.
+
+!!! example "Exemple: càlcul només dels elements necessaris"
+    **Enunciat**
+
+    Considerem les matrius
+
+    $$
+    A=
+    \begin{pmatrix}
+    1&2\\
+    0&-1\\
+    3&1
+    \end{pmatrix}
+    \qquad
+    X=
+    \begin{pmatrix}
+    x&1\\
+    2&-1\\
+    y&0
+    \end{pmatrix}
+    $$
+
+    Determina els valors de $x$ i $y$ perquè es compleixi
+
+    $$
+    A^tX=
+    \begin{pmatrix}
+    7&1\\
+    2&3
+    \end{pmatrix}
+    $$
+
+    **Resolució**
+
+    Primer transposem $A$:
+
+    $$
+    A^t=
+    \begin{pmatrix}
+    1&0&3\\
+    2&-1&1
+    \end{pmatrix}
+    $$
+
+    Com que $x$ i $y$ només apareixen a la primera columna de $X$, calculem únicament les posicions $(1,1)$ i $(2,1)$ de $A^tX$:
+
+    $$
+    (A^tX)_{11}
+    =
+    \begin{pmatrix}1&0&3\end{pmatrix}
+    \begin{pmatrix}x\\2\\y\end{pmatrix}
+    =x+3y
+    $$
+
+    $$
+    (A^tX)_{21}
+    =
+    \begin{pmatrix}2&-1&1\end{pmatrix}
+    \begin{pmatrix}x\\2\\y\end{pmatrix}
+    =2x+y-2
+    $$
+
+    Igualem aquestes dues posicions amb els elements corresponents de la matriu resultat:
+
+    $$
+    \begin{cases}
+    x+3y=7\\
+    2x+y-2=2
+    \end{cases}
+    \quad\Longleftrightarrow\quad
+    \begin{cases}
+    x+3y=7\\
+    2x+y=4
+    \end{cases}
+    $$
+
+    Resolent el sistema, obtenim
+
+    $$
+    \boxed{x=1,\qquad y=2}
+    $$
+
+    Només hem calculat dues posicions del producte perquè eren les úniques necessàries per trobar les dues incògnites.
+
 ## 7. Propietats de les operacions
 
 !!! note "Una primera idea de la matriu inversa"
@@ -544,20 +544,33 @@ $$
 
 Sempre que les dimensions permetin efectuar les operacions, es compleixen les propietats següents:
 
-| Operació | Propietat | Expressió |
-|---|---|---|
-| Suma | Commutativa | $A+B=B+A$ |
-| Suma | Associativa | $(A+B)+C=A+(B+C)$ |
-| Suma | Element neutre | $A+O=O+A=A$ |
-| Suma | Matriu oposada | $A+(-A)=O$ |
-| Producte per un nombre | Distributiva respecte de la suma de matrius | $\lambda(A+B)=\lambda A+\lambda B$ |
-| Producte per un nombre | Distributiva respecte de la suma de nombres | $(\lambda+\mu)A=\lambda A+\mu A$ |
-| Producte per un nombre | Associativa | $\lambda(\mu A)=(\lambda\mu)A$ |
-| Producte de matrius | Associativa | $(AB)C=A(BC)$ |
-| Producte de matrius | Distributiva per l'esquerra | $A(B+C)=AB+AC$ |
-| Producte de matrius | Distributiva per la dreta | $(A+B)C=AC+BC$ |
-| Producte de matrius | Element neutre | $AI=IA=A$ |
-| Producte de matrius | No commutativa, en general | $AB\neq BA$ |
+| Propietat | Suma | Producte per un nombre | Producte de matrius |
+|---|---|---|---|
+| **Commutativa** | $A+B=B+A$ | $\lambda A=A\lambda$ | No es compleix, en general:<br>$AB\neq BA$ |
+| **Associativa** | $(A+B)+C$<br>${}=A+(B+C)$ | $\lambda(\mu A)=(\lambda\mu)A$ | $(AB)C=A(BC)$ |
+| **Element neutre** | Matriu nul·la, $O$:<br>$A+O=O+A=A$ | Nombre $1$:<br>$1A=A1=A$ | Matriu identitat, $I$:<br>$AI=IA=A$ |
+| **Oposada o inversa** | Matriu oposada:<br>$A+(-A)=O$ | — | Matriu inversa, si existeix:<br>$AA^{-1}=A^{-1}A=I$ |
+| **Distributiva** | — | Respecte de la suma de matrius:<br>$\lambda(A+B)=\lambda A+\lambda B$<br>Respecte de la suma de nombres:<br>$(\lambda+\mu)A=\lambda A+\mu A$ | Respecte de la suma de matrius, per l'esquerra:<br>$A(B+C)=AB+AC$<br>Respecte de la suma de matrius, per la dreta:<br>$(A+B)C=AC+BC$ |
 
 !!! warning "El producte no és commutatiu"
-    No podem canviar l'ordre dels factors. En particular, d'una igualtat com $AX=B$ no podem passar indistintament a $X=BA^{-1}$: cal tenir en compte a quin costat multiplica cada matriu.
+    No podem canviar l'ordre dels factors. Per exemple, si $A$ té inversa i volem aïllar $X$ de l'equació $AX=B$, hem de multiplicar tots dos membres per $A^{-1}$ pel mateix costat. Com que $A$ és a l'esquerra de $X$, multipliquem per l'esquerra.
+
+    **Correcte:** $A^{-1}$ queda a l'esquerra de $B$.
+
+    $$
+    AX=B
+    \quad\Longrightarrow\quad
+    A^{-1}AX=A^{-1}B
+    \quad\Longrightarrow\quad
+    X=A^{-1}B
+    $$
+
+    **Incorrecte:** $A^{-1}$ queda a la dreta de $B$.
+
+    $$
+    AX=B
+    \quad\Longrightarrow\quad
+    \cancel{X=BA^{-1}}
+    $$
+
+    En general, $A^{-1}B\neq BA^{-1}$.

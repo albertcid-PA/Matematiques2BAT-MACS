@@ -4,7 +4,7 @@ En aquest tema aprendrem a representar informació mitjançant matrius, a operar
 
 <div class="practice-actions" markdown="1">
 
-[**Descarrega 5. Matrius**](../../assets/apunts/tema_5_matrius.pdf?v=7){ target="_blank" rel="noopener" }
+[**Descarrega 5. Matrius**](../../assets/apunts/tema_5_matrius.pdf?v=8){ target="_blank" rel="noopener" }
 
 </div>
 

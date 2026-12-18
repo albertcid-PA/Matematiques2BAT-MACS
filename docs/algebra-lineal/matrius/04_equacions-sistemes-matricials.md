@@ -2,27 +2,74 @@
 
 En una equació matricial, la incògnita és una matriu. Per aïllar-la utilitzem les operacions matricials i, quan cal, la matriu inversa.
 
-En tots els exemples d'aquesta pàgina, les matrius incògnites i les matrius conegudes són d'ordre $2\times2$.
+En els exemples d'aquesta pàgina, llevat dels de l'apartat «Resolució de sistemes amb la matriu inversa», les matrius incògnites i les matrius conegudes són d'ordre $2\times2$.
 
 !!! note "Recordatori de les propietats"
     Sempre que les dimensions siguin compatibles, podem aplicar aquestes propietats:
 
-    | Operació | Propietat | Expressió |
-    |---|---|---|
-    | Suma | Commutativa | $A+B=B+A$ |
-    | Suma | Associativa | $(A+B)+C=A+(B+C)$ |
-    | Suma | Element neutre | $A+O=A$ |
-    | Suma | Matriu oposada | $A+(-A)=O$ |
-    | Producte per un nombre | Distributiva | $\lambda(A+B)=\lambda A+\lambda B$ |
-    | Producte per un nombre | Associativa | $\lambda(\mu A)=(\lambda\mu)A$ |
-    | Producte de matrius | Associativa | $(AB)C=A(BC)$ |
-    | Producte de matrius | Distributives | $A(B+C)=AB+AC$ i $(A+B)C=AC+BC$ |
-    | Producte de matrius | Element neutre | $AI=IA=A$ |
-    | Inversa | Definició | $A^{-1}A=AA^{-1}=I$ |
-    | Inversa d'un producte | Canvi d'ordre | $(AB)^{-1}=B^{-1}A^{-1}$ |
-    | Producte de matrius | No commutativa, en general | $AB\neq BA$ |
+    | Propietat | Suma | Producte per un nombre | Producte de matrius |
+    |---|---|---|---|
+    | **Commutativa** | $A+B=B+A$ | $\lambda A=A\lambda$ | No es compleix, en general:<br>$AB\neq BA$ |
+    | **Associativa** | $(A+B)+C$<br>${}=A+(B+C)$ | $\lambda(\mu A)=(\lambda\mu)A$ | $(AB)C=A(BC)$ |
+    | **Element neutre** | Matriu nul·la, $O$:<br>$A+O=O+A=A$ | Nombre $1$:<br>$1A=A1=A$ | Matriu identitat, $I$:<br>$AI=IA=A$ |
+    | **Oposada o inversa** | Matriu oposada:<br>$A+(-A)=O$ | — | Matriu inversa, si existeix:<br>$AA^{-1}=A^{-1}A=I$ |
+    | **Distributiva** | — | Respecte de la suma de matrius:<br>$\lambda(A+B)=\lambda A+\lambda B$<br>Respecte de la suma de nombres:<br>$(\lambda+\mu)A=\lambda A+\mu A$ | Respecte de la suma de matrius, per l'esquerra:<br>$A(B+C)=AB+AC$<br>Respecte de la suma de matrius, per la dreta:<br>$(A+B)C=AC+BC$ |
 
-    Com que el producte de matrius no és commutatiu, si multipliquem un membre d'una equació per l'esquerra o per la dreta, hem de multiplicar l'altre membre pel mateix costat i conservar l'ordre dels factors.
+!!! warning "Compte amb l'ordre dels factors"
+    El producte de matrius no és commutatiu. Per això, quan multipliquem els dos membres d'una equació per una mateixa matriu, l'hem de posar al mateix costat en tots dos: o bé a l'esquerra de tots dos, o bé a la dreta de tots dos.
+
+    Per exemple, si $A$ té inversa, per aïllar $X$ de $AX=B$ multipliquem per $A^{-1}$:
+
+    **Correcte:** posem $A^{-1}$ a l'esquerra en tots dos membres.
+
+    $$
+    A^{-1}AX=A^{-1}B
+    \quad\Longrightarrow\quad
+    IX=A^{-1}B
+    \quad\Longrightarrow\quad
+    X=A^{-1}B
+    $$
+
+    **Incorrecte:** posem $A^{-1}$ a l'esquerra en un membre i a la dreta en l'altre.
+
+    $$
+    \cancel{A^{-1}AX=BA^{-1}}
+    $$
+
+!!! note "Treure factor comú"
+    Treure factor comú és aplicar la propietat distributiva al revés. Ho fem servir quan la incògnita $X$ apareix en més d'un terme. Només podem treure $X$ factor comú si és **al mateix costat en tots els termes**, i l'hem de deixar en aquest costat.
+
+    **Correcte:** $X$ és a la dreta en tots dos termes i la traiem per la dreta.
+
+    $$
+    AX+BX=(A+B)X
+    $$
+
+    **Correcte:** $X$ és a l'esquerra en tots dos termes i la traiem per l'esquerra.
+
+    $$
+    XA+XB=X(A+B)
+    $$
+
+    **Incorrecte:** $X$ és a la dreta en un terme i a l'esquerra en l'altre. No la podem treure factor comú.
+
+    $$
+    \cancel{AX+XB=(A+B)X}
+    $$
+
+    Si un terme és $X$ multiplicada per un nombre, abans hi escrivim la matriu identitat, perquè no podem sumar ni restar un nombre a una matriu.
+
+    **Correcte:** com que $3X=3IX$,
+
+    $$
+    AX-3X=AX-3IX=(A-3I)X
+    $$
+
+    **Incorrecte:** $A-3$ no té sentit, perquè $A$ és una matriu i $3$ és un nombre.
+
+    $$
+    \cancel{AX-3X=(A-3)X}
+    $$
 
 ## 1. Equacions matricials
 
@@ -277,7 +324,114 @@ $$
     \end{pmatrix}
     $$
 
-### 1.5 Resolució d'una equació matricial per coeficients
+### 1.5 Equacions amb la incògnita en més d'un terme
+
+Quan $X$ apareix en més d'un terme, primer reunim aquests termes en un membre i traiem $X$ factor comú. Després, si la matriu que multiplica $X$ és invertible, aïllem $X$ amb la seva inversa:
+
+$$
+AX-3X=B
+\quad\Longrightarrow\quad
+(A-3I)X=B
+\quad\Longrightarrow\quad
+X=(A-3I)^{-1}B.
+$$
+
+!!! example "Exemple 5. Treure factor comú"
+    Resolem $AX-3X=B$, en què
+
+    $$
+    A=
+    \begin{pmatrix}
+    4&2\\
+    1&6
+    \end{pmatrix}
+    \qquad
+    B=
+    \begin{pmatrix}
+    1&4\\
+    1&5
+    \end{pmatrix}
+    $$
+
+    Escrivim $3X=3IX$ i traiem $X$ factor comú per la dreta:
+
+    $$
+    AX-3IX=B
+    \quad\Longrightarrow\quad
+    (A-3I)X=B
+    $$
+
+    Calculem $A-3I$:
+
+    $$
+    A-3I=
+    \begin{pmatrix}
+    4&2\\
+    1&6
+    \end{pmatrix}
+    -
+    \begin{pmatrix}
+    3&0\\
+    0&3
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+    1&2\\
+    1&3
+    \end{pmatrix}
+    $$
+
+    La inversa, obtinguda pel mètode de Gauss-Jordan, és
+
+    $$
+    (A-3I)^{-1}=
+    \begin{pmatrix}
+    3&-2\\
+    -1&1
+    \end{pmatrix}
+    $$
+
+    Com que $A-3I$ és a l'esquerra de $X$, multipliquem tots dos membres per l'esquerra:
+
+    $$
+    X=(A-3I)^{-1}B=
+    \begin{pmatrix}
+    3&-2\\
+    -1&1
+    \end{pmatrix}
+    \begin{pmatrix}
+    1&4\\
+    1&5
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+    1&2\\
+    0&1
+    \end{pmatrix}
+    $$
+
+    Comprovem el resultat a l'equació inicial:
+
+    $$
+    AX-3X=
+    \begin{pmatrix}
+    4&10\\
+    1&8
+    \end{pmatrix}
+    -
+    \begin{pmatrix}
+    3&6\\
+    0&3
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+    1&4\\
+    1&5
+    \end{pmatrix}
+    =B
+    $$
+
+### 1.6 Resolució d'una equació matricial per coeficients
 
 També podem resoldre una equació matricial escrivint els elements desconeguts de $X$ com a incògnites. Si $X$ és d'ordre $2\times2$, posem
 
@@ -301,7 +455,7 @@ Després efectuem les operacions matricials i utilitzem la igualtat de matrius: 
     4. Iguala els elements que ocupen la mateixa posició.
     5. Resol les equacions obtingudes i reconstrueix la matriu $X$.
 
-!!! example "Exemple 5. Determinació dels coeficients de la matriu incògnita"
+!!! example "Exemple 6. Determinació dels coeficients de la matriu incògnita"
     Resolem directament per coeficients
 
     $$
@@ -416,7 +570,7 @@ on $a$, $b$, $c$ i $d$ són nombres reals; $A$ i $B$ són matrius conegudes, i $
 
 Com que $X$ i $Y$ només estan multiplicades per nombres reals, podem aplicar els mateixos mètodes d'**eliminació** i **substitució** que en un sistema lineal. Cada operació s'ha de fer sobre la matriu sencera.
 
-!!! example "Exemple 6. Sistema de dues equacions amb dues matrius incògnites"
+!!! example "Exemple 7. Sistema de dues equacions amb dues matrius incògnites"
     Resolem el sistema
 
     $$
@@ -556,10 +710,12 @@ $$
 \boxed{X=A^{-1}B}
 $$
 
+El procediment és el mateix per a un sistema de tres equacions amb tres incògnites: $A$ és d'ordre $3\times3$, i $X$ i $B$ són columnes de tres elements.
+
 !!! warning "Quan es pot aplicar aquest mètode?"
     Només podem resoldre el sistema d'aquesta manera si la matriu de coeficients és invertible. Si $A$ no té inversa, cal aplicar el mètode de Gauss per decidir si el sistema és SCI o SI.
 
-!!! example "Exemple 7. Resolució d'un sistema amb la matriu inversa"
+!!! example "Exemple 8. Sistema de dues equacions amb la matriu inversa"
     Resolem el sistema
 
     $$
@@ -717,4 +873,176 @@ $$
     2\cdot2+1=5
     \qquad\text{i}\qquad
     2-1=1
+    $$
+
+!!! example "Exemple 9. Sistema de tres equacions amb la matriu inversa"
+    Resolem el sistema
+
+    $$
+    \begin{cases}
+    x+y+z=4\\
+    x+2y+3z=9\\
+    2x+3y+5z=16
+    \end{cases}
+    $$
+
+    Escrivim el sistema en forma matricial, $AX=B$:
+
+    $$
+    \begin{pmatrix}
+    1&1&1\\
+    1&2&3\\
+    2&3&5
+    \end{pmatrix}
+    \begin{pmatrix}
+    x\\
+    y\\
+    z
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+    4\\
+    9\\
+    16
+    \end{pmatrix}
+    $$
+
+    Calculem $A^{-1}$ mitjançant el mètode de Gauss-Jordan. Comencem amb la matriu ampliada $(A\mid I)$ i fem zeros sota el primer pivot:
+
+    $$
+    \left(
+    \begin{array}{ccc|ccc}
+    1&1&1&1&0&0\\
+    1&2&3&0&1&0\\
+    2&3&5&0&0&1
+    \end{array}
+    \right)
+    \xrightarrow{\substack{F_2=F_2-F_1\\F_3=F_3-2F_1}}
+    \left(
+    \begin{array}{ccc|ccc}
+    1&1&1&1&0&0\\
+    0&1&2&-1&1&0\\
+    0&1&3&-2&0&1
+    \end{array}
+    \right)
+    $$
+
+    Fem zero sota el segon pivot:
+
+    $$
+    \left(
+    \begin{array}{ccc|ccc}
+    1&1&1&1&0&0\\
+    0&1&2&-1&1&0\\
+    0&1&3&-2&0&1
+    \end{array}
+    \right)
+    \xrightarrow{F_3=F_3-F_2}
+    \left(
+    \begin{array}{ccc|ccc}
+    1&1&1&1&0&0\\
+    0&1&2&-1&1&0\\
+    0&0&1&-1&-1&1
+    \end{array}
+    \right)
+    $$
+
+    Ara fem zeros damunt del tercer pivot:
+
+    $$
+    \left(
+    \begin{array}{ccc|ccc}
+    1&1&1&1&0&0\\
+    0&1&2&-1&1&0\\
+    0&0&1&-1&-1&1
+    \end{array}
+    \right)
+    \xrightarrow{\substack{F_1=F_1-F_3\\F_2=F_2-2F_3}}
+    \left(
+    \begin{array}{ccc|ccc}
+    1&1&0&2&1&-1\\
+    0&1&0&1&3&-2\\
+    0&0&1&-1&-1&1
+    \end{array}
+    \right)
+    $$
+
+    Finalment, fem zero damunt del segon pivot:
+
+    $$
+    \left(
+    \begin{array}{ccc|ccc}
+    1&1&0&2&1&-1\\
+    0&1&0&1&3&-2\\
+    0&0&1&-1&-1&1
+    \end{array}
+    \right)
+    \xrightarrow{F_1=F_1-F_2}
+    \left(
+    \begin{array}{ccc|ccc}
+    1&0&0&1&-2&1\\
+    0&1&0&1&3&-2\\
+    0&0&1&-1&-1&1
+    \end{array}
+    \right)
+    $$
+
+    La part esquerra ja és la identitat. Per tant,
+
+    $$
+    A^{-1}=
+    \begin{pmatrix}
+    1&-2&1\\
+    1&3&-2\\
+    -1&-1&1
+    \end{pmatrix}
+    $$
+
+    Apliquem $X=A^{-1}B$, amb $A^{-1}$ a l'esquerra de $B$:
+
+    $$
+    \begin{pmatrix}
+    x\\
+    y\\
+    z
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+    1&-2&1\\
+    1&3&-2\\
+    -1&-1&1
+    \end{pmatrix}
+    \begin{pmatrix}
+    4\\
+    9\\
+    16
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+    4-18+16\\
+    4+27-32\\
+    -4-9+16
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+    2\\
+    -1\\
+    3
+    \end{pmatrix}
+    $$
+
+    Per tant,
+
+    $$
+    \boxed{x=2,\qquad y=-1,\qquad z=3}
+    $$
+
+    Comprovem el resultat en el sistema inicial:
+
+    $$
+    \begin{aligned}
+    2+(-1)+3&=4\\
+    2+2\cdot(-1)+3\cdot3&=9\\
+    2\cdot2+3\cdot(-1)+5\cdot3&=16
+    \end{aligned}
     $$
